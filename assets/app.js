@@ -61,6 +61,7 @@
       th.querySelector(".arrow")?.remove();
       if (th.dataset.sort === sortKey) th.insertAdjacentHTML("beforeend", `<span class="arrow"> ${sortDir > 0 ? "▲" : "▼"}</span>`);
     });
+    state.visible = rows;
     $("#rows").innerHTML = rows.map(rowHtml).join("");
     $("#empty").hidden = rows.length > 0;
     const nSii = rows.filter((r) => r.market === "上市").length;
@@ -90,6 +91,29 @@
           href="detail.html?m=${month}&id=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">整理資料</a></td>
       <td class="c"><a href="${esc(r.src_url)}" target="_blank" rel="noopener">觀測站</a></td>
     </tr>`;
+  }
+
+  // ── 匯出 Excel（目前畫面上篩選、排序後的資料） ─────────────────────
+  function exportExcel() {
+    if (!window.XLSX) { alert("Excel 元件載入失敗，請重新整理頁面再試"); return; }
+    const base = location.href.replace(/[^/]*$/, "");
+    const head = ["公告主旨", "公告日期時間", "公司代號", "公司簡稱", "上市櫃", "市場產業別", "觸發條件", "重點摘要",
+      "自有股數(集中)增加", "私募股數增加", "設定質權股數增加", "備註", "網頁整理資料", "觀測站原始資料連結"];
+    const rows = [head], links = [];
+    (state.visible || []).forEach((r, i) => {
+      const month = r.announce_time.slice(0, 3) + r.announce_time.slice(4, 6);
+      const tidyUrl = `${base}detail.html?m=${month}&id=${encodeURIComponent(r.id)}`;
+      rows.push([r.subject, r.announce_time, r.co_id, r.co_name, r.market, r.industry,
+        r.conditions.join("、"), r.summary, r.net["1"], r.net["3"], r.net["5"],
+        state.notes[r.co_id]?.text || "", "整理資料", "觀測站"]);
+      links.push([i + 1, 12, tidyUrl], [i + 1, 13, r.src_url]);
+    });
+    const period = document.querySelector("input[name=period]:checked").value === "current"
+      ? currentMonthKey() : `${$("#monthFrom").value}-${$("#monthTo").value}`;
+    ExcelExport.download(`內部人持股異動_${period}_${ExcelExport.stamp()}.xlsx`, [{
+      name: "符合條件總表", rows, links,
+      widths: [30, 19, 8, 12, 7, 16, 18, 16, 16, 12, 16, 30, 12, 12],
+    }]);
   }
 
   // ── 備註：滑鼠移過顯示、點擊編輯 ─────────────────────────────────────
@@ -256,6 +280,7 @@
       if (noteUnsaved()) { queueSave(); e.preventDefault(); e.returnValue = ""; }
     });
 
+    $("#btnExport").addEventListener("click", exportExcel);
     $("#btnSettings").addEventListener("click", () => openSettings());
     $("#tokenCancel").addEventListener("click", () => $("#dlgSettings").close());
     $("#tokenClear").addEventListener("click", () => {

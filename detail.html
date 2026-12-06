@@ -10,6 +10,7 @@
 <header class="top">
   <h1>網頁整理資料</h1>
   <div class="spacer"></div>
+  <button id="btnExport" type="button" hidden>⬇ 匯出 Excel</button>
   <button id="btnUnread" type="button" hidden>標為未讀</button>
 </header>
 <main>
@@ -35,8 +36,10 @@
   </div>
   <p style="color:var(--muted);font-size:12px">黃色底 = 本月增加中，自有股數(集中)、私募股數、設定質權股數不為 0 的項目。</p>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/store.js"></script>
+<script src="assets/excel.js"></script>
 <script>
 (async function () {
   const $ = (s) => document.querySelector(s);
@@ -79,6 +82,40 @@
       <td class="nums">${col(p.after, [])}</td>
     </tr>`).join("");
   $("#tidy").hidden = false;
+
+  // 匯出 Excel：每位內部人 5 列，對應原始頁面每格裡的 5 個項目
+  const ownLabel = rec.market === "上櫃" ? "自有股數(櫃檯)" : "自有股數(集中)";
+  const L_BEFORE = ["選任當時持有股數", "上月實際持有股數", "截至上月底保留運用決定權信託股數", "截至上月底累計設質", "截至上月底累計持有私募股票股數"];
+  const L_INC = [ownLabel, "自有股數(其它原因－不含私募)", "私募股數", "保留運用決定權信託股數", "設定質權股數"];
+  const L_DEC = [ownLabel, "自有股數(其它原因－不含私募)", "私募股數", "保留運用決定權信託股數", "解除質權股數"];
+  const L_AFTER = ["本月實際自有持有股數", "截至本月底分戶集保股數", "截至本月底保留運用決定權信託股數", "截至本月底累計設質", "截至本月底累計持有私募股票股數"];
+  const exportBtn = $("#btnExport");
+  exportBtn.hidden = false;
+  exportBtn.addEventListener("click", () => {
+    if (!window.XLSX) { alert("Excel 元件載入失敗，請重新整理頁面再試"); return; }
+    const ym = `${rec.data_year}${String(rec.data_month).padStart(2, "0")}`;
+    const rows = [
+      [`${rec.co_id} ${rec.co_name}（${rec.market}・${rec.industry}）`],
+      ["公告日期時間", rec.announce_time, "公告主旨", rec.subject],
+      ["資料年月", ym, "觸發條件", rec.conditions.join("、"), "重點摘要", rec.summary || ""],
+      ["淨額：自有股數(集中)", rec.net["1"], "私募股數", rec.net["3"], "設定質權股數", rec.net["5"]],
+      ["觀測站原始資料", rec.src_url],
+      [],
+      ["身分別 & 姓名", "上月項目", "股數", "本月增加項目", "股數", "本月減少項目", "股數", "本月項目", "股數"],
+    ];
+    const merges = [];
+    rec.tidy.forEach((p) => {
+      const start = rows.length;
+      for (let i = 0; i < 5; i++) {
+        rows.push([i === 0 ? p.label : "", L_BEFORE[i], p.before[i], L_INC[i], p.inc[i], L_DEC[i], p.dec[i], L_AFTER[i], p.after[i]]);
+      }
+      merges.push({ s: { r: start, c: 0 }, e: { r: start + 4, c: 0 } });
+    });
+    ExcelExport.download(`網頁整理資料_${rec.co_id}${rec.co_name}_${ym}.xlsx`, [{
+      name: "網頁整理資料", rows, merges, links: [[4, 1, rec.src_url]],
+      widths: [48, 30, 12, 28, 12, 28, 12, 30, 12],
+    }]);
+  });
 
   // 開啟這頁就算已讀；可以按「標為未讀」取消
   const C = window.APP_CONFIG;
