@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網頁整理資料</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>網頁整理資料</h1>
+  <div class="spacer"></div>
+  <button id="btnUnread" type="button" hidden>標為未讀</button>
+</header>
+<main>
+  <div class="detail-head" id="head"><div class="empty">載入中…</div></div>
+  <div class="tidy-wrap">
+    <table class="tidy" id="tidy" hidden>
+      <thead>
+        <tr><th colspan="5" class="center" id="ymTitle"></th></tr>
+        <tr>
+          <th rowspan="2" class="center">身分別 &amp; 姓名</th>
+          <th rowspan="2">選任當時持有股數<br>上月實際持有股數<br>截至上月底保留運用決定權信託股數<br>截至上月底累計設質<br>截至上月底累計持有私募股票股數</th>
+          <th class="center">本月增加</th>
+          <th class="center">本月減少</th>
+          <th rowspan="2">本月實際自有持有股數<br>截至本月底分戶集保股數<br>截至本月底保留運用決定權信託股數<br>截至本月底累計設質<br>截至本月底累計持有私募股票股數</th>
+        </tr>
+        <tr>
+          <th><span id="own1">自有股數(集中)</span><br>自有股數(其它原因－不含私募)<br>私募股數<br>保留運用決定權信託股數<br>設定質權股數</th>
+          <th><span id="own2">自有股數(集中)</span><br>自有股數(其它原因－不含私募)<br>私募股數<br>保留運用決定權信託股數<br>解除質權股數</th>
+        </tr>
+      </thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px">黃色底 = 本月增加中，自有股數(集中)、私募股數、設定質權股數不為 0 的項目。</p>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script>
+(async function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  const q = new URLSearchParams(location.search);
+  const id = q.get("id"), m = q.get("m");
+  let rec;
+  try {
+    const list = await (await fetch(`data/records/${m}.json?t=${Date.now()}`, { cache: "no-store" })).json();
+    rec = list.find((r) => r.id === id);
+  } catch (e) {}
+  if (!rec) { $("#head").innerHTML = '<div class="empty">找不到這筆資料</div>'; return; }
+
+  document.title = `${rec.co_id} ${rec.co_name} - 網頁整理資料`;
+  const net = (k) => `<span style="color:${rec.net[k] < 0 ? "var(--neg)" : "inherit"}">${fmt(rec.net[k])}</span>`;
+  $("#head").innerHTML = `
+    <h2>${esc(rec.co_id)} ${esc(rec.co_name)}　<small style="font-weight:400;color:var(--muted)">${esc(rec.market)}・${esc(rec.industry)}</small></h2>
+    <div class="kv">
+      <span>公告：<b>${esc(rec.announce_time)}</b></span>
+      <span>主旨：<b>${esc(rec.subject)}</b></span>
+      <span>觸發條件：<b>${esc(rec.conditions.join("、"))}</b></span>
+      <span>重點摘要：<b>${esc(rec.summary || "—")}</b></span>
+    </div>
+    <div class="kv" style="margin-top:6px">
+      <span>淨額　自有股數(集中)：<b>${net("1")}</b></span>
+      <span>私募股數：<b>${net("3")}</b></span>
+      <span>設定質權股數：<b>${net("5")}</b></span>
+      <span><a href="${esc(rec.src_url)}" target="_blank" rel="noopener">觀測站原始資料 ↗</a></span>
+    </div>`;
+  $("#ymTitle").textContent = `資料年月：${rec.data_year}${String(rec.data_month).padStart(2, "0")}`;
+  if (rec.market === "上櫃") { $("#own1").textContent = "自有股數(櫃檯)"; $("#own2").textContent = "自有股數(櫃檯)"; }
+
+  const col = (arr, hlIdx) => arr.map((v, i) => hlIdx.includes(i) && v !== 0 ? `<span class="hl">${fmt(v)}</span>` : fmt(v)).join("<br>");
+  $("#body").innerHTML = rec.tidy.map((p) => `<tr>
+      <td class="who">${esc(p.label)}</td>
+      <td class="nums">${col(p.before, [])}</td>
+      <td class="nums">${col(p.inc, [0, 2, 4])}</td>
+      <td class="nums">${col(p.dec, [])}</td>
+      <td class="nums">${col(p.after, [])}</td>
+    </tr>`).join("");
+  $("#tidy").hidden = false;
+
+  // 開啟這頁就算已讀；可以按「標為未讀」取消
+  const C = window.APP_CONFIG;
+  Store.markViewed(rec.id).catch(() => {});
+  const btn = $("#btnUnread");
+  btn.hidden = false;
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; btn.textContent = "處理中…";
+    try { await Store.unmarkViewed(rec.id); btn.textContent = "已標為未讀"; }
+    catch (e) { btn.textContent = "失敗，請再試"; btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

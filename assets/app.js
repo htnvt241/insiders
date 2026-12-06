@@ -1,0 +1,248 @@
+(function () {
+  const C = window.APP_CONFIG;
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n) => (n == null ? "" : Number(n).toLocaleString("en-US"));
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const state = {
+    status: {}, monthCache: {}, records: [],
+    notes: Store.cached(C.NOTES_FILE), viewed: Store.cached(C.VIEWED_FILE),
+    sortKey: "announce_time", sortDir: -1,
+  };
+
+  function currentMonthKey() {
+    const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000); // 台灣時間
+    return `${d.getFullYear() - 1911}${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }
+  const monthLabel = (k) => `${k.slice(0, 3)}年${k.slice(3)}月`;
+
+  async function getJSON(url) {
+    const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  }
+  async function loadMonth(k) {
+    if (!state.monthCache[k]) {
+      try { state.monthCache[k] = await getJSON(`data/records/${k}.json`); }
+      catch (e) { state.monthCache[k] = []; }
+    }
+    return state.monthCache[k];
+  }
+
+  // ── 篩選與排序 ───────────────────────────────────────────────────────
+  function selectedMonths() {
+    const period = document.querySelector("input[name=period]:checked").value;
+    if (period === "current") return [currentMonthKey()];
+    let a = $("#monthFrom").value, b = $("#monthTo").value;
+    if (a > b) [a, b] = [b, a];
+    return (state.status.months || []).filter((m) => m >= a && m <= b);
+  }
+
+  async function refresh() {
+    const months = selectedMonths();
+    const lists = await Promise.all(months.map(loadMonth));
+    const market = document.querySelector("input[name=market]:checked").value;
+    state.records = lists.flat().filter((r) => !market || r.market === market);
+    render();
+  }
+
+  function sortValue(r, key) {
+    if (key === "n1" || key === "n3" || key === "n5") return r.net[key.slice(1)];
+    return r[key] ?? "";
+  }
+
+  function render() {
+    const { sortKey, sortDir } = state;
+    const rows = [...state.records].sort((a, b) => {
+      const x = sortValue(a, sortKey), y = sortValue(b, sortKey);
+      return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+    });
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      th.querySelector(".arrow")?.remove();
+      if (th.dataset.sort === sortKey) th.insertAdjacentHTML("beforeend", `<span class="arrow"> ${sortDir > 0 ? "▲" : "▼"}</span>`);
+    });
+    $("#rows").innerHTML = rows.map(rowHtml).join("");
+    $("#empty").hidden = rows.length > 0;
+    const nSii = rows.filter((r) => r.market === "上市").length;
+    $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）`;
+  }
+
+  function numCell(v) {
+    return `<td class="num${v < 0 ? " neg" : ""}">${fmt(v)}</td>`;
+  }
+
+  function rowHtml(r) {
+    const [d, t] = r.announce_time.split(" ");
+    const note = state.notes[r.co_id];
+    const viewed = !!state.viewed[r.id];
+    const month = r.announce_time.slice(0, 3) + r.announce_time.slice(4, 6);
+    return `<tr>
+      <td class="subject">${esc(r.subject)}</td>
+      <td class="time">${esc(d)}<br>${esc(t)}</td>
+      <td class="c">${esc(r.co_id)}</td>
+      <td>${esc(r.co_name)}</td>
+      <td class="c">${esc(r.market)}</td>
+      <td class="summary">${esc(r.summary)}</td>
+      ${numCell(r.net["1"])}${numCell(r.net["3"])}${numCell(r.net["5"])}
+      <td class="note-cell"><button type="button" class="note-btn${note ? " has" : ""}"
+          data-co="${esc(r.co_id)}" data-name="${esc(r.co_name)}" title="">${note ? "📝" : "＋"}</button></td>
+      <td class="c"><a class="tidy${viewed ? " viewed" : ""}" data-id="${esc(r.id)}"
+          href="detail.html?m=${month}&id=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">整理資料</a></td>
+      <td class="c"><a href="${esc(r.src_url)}" target="_blank" rel="noopener">觀測站</a></td>
+    </tr>`;
+  }
+
+  // ── 備註：滑鼠移過顯示、點擊編輯 ─────────────────────────────────────
+  let pop;
+  function showPop(btn) {
+    const n = state.notes[btn.dataset.co];
+    if (!n) return;
+    pop = document.createElement("div");
+    pop.className = "note-pop";
+    const when = n.updated ? new Date(n.updated).toLocaleString("zh-TW", { hour12: false }) : "";
+    pop.innerHTML = `${esc(n.text)}<div class="meta">${esc(btn.dataset.co)} ${esc(n.name || "")}${when ? "・" + esc(when) : ""}</div>`;
+    document.body.appendChild(pop);
+    const r = btn.getBoundingClientRect();
+    let left = r.left - pop.offsetWidth - 8;
+    if (left < 8) left = r.right + 8;
+    let top = Math.min(r.top, window.innerHeight - pop.offsetHeight - 8);
+    pop.style.left = left + "px"; pop.style.top = Math.max(8, top) + "px";
+  }
+  function hidePop() { pop?.remove(); pop = null; }
+
+  let editing = null;
+  function openNote(btn) {
+    hidePop();
+    if (!Store.hasToken()) { openSettings("請先設定 GitHub token，才能編輯備註。"); return; }
+    editing = { co: btn.dataset.co, name: btn.dataset.name };
+    $("#noteTitle").textContent = `備註：${editing.co} ${editing.name}`;
+    $("#noteText").value = state.notes[editing.co]?.text || "";
+    $("#noteMsg").textContent = "";
+    $("#dlgNote").showModal();
+    $("#noteText").focus();
+  }
+  async function saveNote(text) {
+    const msg = $("#noteMsg");
+    msg.className = "msg"; msg.textContent = "儲存中…";
+    try {
+      state.notes = await Store.saveNote(editing.co, editing.name, text);
+      $("#dlgNote").close();
+      render();
+    } catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
+  }
+
+  // ── 設定 token ───────────────────────────────────────────────────────
+  function openSettings(message) {
+    $("#tokenInput").value = "";
+    const m = $("#tokenMsg");
+    m.className = "msg" + (message ? " err" : "");
+    m.textContent = message || (Store.hasToken() ? "這台裝置已設定 token。" : "");
+    $("#dlgSettings").showModal();
+  }
+
+  async function syncFromGitHub() {
+    $("#tokenBanner").hidden = Store.hasToken();
+    if (!Store.hasToken()) return;
+    $("#syncState").textContent = "同步中…";
+    try {
+      const [notes, viewed] = await Promise.all([Store.load(C.NOTES_FILE), Store.load(C.VIEWED_FILE)]);
+      state.notes = notes; state.viewed = viewed;
+      $("#syncState").textContent = "";
+      render();
+    } catch (e) { $("#syncState").textContent = "⚠ 備註同步失敗"; }
+  }
+
+  // ── 進度頁 ───────────────────────────────────────────────────────────
+  async function renderStatus() {
+    const s = state.status, cur = currentMonthKey();
+    const recs = await loadMonth(cur);
+    const nSii = recs.filter((r) => r.market === "上市").length;
+    $("#s-run").textContent = s.run_time || "—";
+    $("#s-sii").textContent = s.sii_last_time || "—";
+    $("#s-otc").textContent = s.otc_last_time || "—";
+    $("#s-nsii").textContent = nSii;
+    $("#s-notc").textContent = recs.length - nSii;
+    $("#s-nall").textContent = recs.length;
+    $("#s-month").textContent = monthLabel(cur);
+  }
+
+  // ── 事件 ─────────────────────────────────────────────────────────────
+  function bind() {
+    document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
+      $("#tab-table").hidden = b.dataset.tab !== "table";
+      $("#tab-status").hidden = b.dataset.tab !== "status";
+      if (b.dataset.tab === "status") renderStatus();
+    }));
+    document.querySelectorAll("input[name=period]").forEach((el) => el.addEventListener("change", () => {
+      $("#rangeBox").hidden = el.value !== "range" || !el.checked;
+      refresh();
+    }));
+    document.querySelectorAll("input[name=market]").forEach((el) => el.addEventListener("change", refresh));
+    $("#monthFrom").addEventListener("change", refresh);
+    $("#monthTo").addEventListener("change", refresh);
+
+    document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      state.sortDir = state.sortKey === k ? -state.sortDir : (k === "co_id" || k === "co_name" ? 1 : -1);
+      state.sortKey = k;
+      render();
+    }));
+
+    const tbody = $("#rows");
+    tbody.addEventListener("mouseover", (e) => {
+      const b = e.target.closest(".note-btn");
+      if (b && !pop) showPop(b);
+    });
+    tbody.addEventListener("mouseout", (e) => {
+      if (e.target.closest(".note-btn")) hidePop();
+    });
+    tbody.addEventListener("click", (e) => {
+      const b = e.target.closest(".note-btn");
+      if (b) { openNote(b); return; }
+      const a = e.target.closest("a.tidy");
+      if (a && !a.classList.contains("viewed")) {
+        a.classList.add("viewed");
+        state.viewed[a.dataset.id] = new Date().toISOString(); // 實際儲存由「網頁整理資料」頁負責
+      }
+    });
+
+    $("#noteSave").addEventListener("click", () => saveNote($("#noteText").value));
+    $("#noteDelete").addEventListener("click", () => { if (confirm("確定刪除這則備註？")) saveNote(""); });
+    $("#noteCancel").addEventListener("click", () => $("#dlgNote").close());
+
+    $("#btnSettings").addEventListener("click", () => openSettings());
+    $("#tokenCancel").addEventListener("click", () => $("#dlgSettings").close());
+    $("#tokenClear").addEventListener("click", () => {
+      Store.setToken(""); $("#tokenMsg").className = "msg ok"; $("#tokenMsg").textContent = "已清除這台裝置的 token。";
+      $("#tokenBanner").hidden = false;
+    });
+    $("#tokenSave").addEventListener("click", async () => {
+      const v = $("#tokenInput").value.trim(), m = $("#tokenMsg");
+      if (!v) { m.className = "msg err"; m.textContent = "請貼上 token"; return; }
+      Store.setToken(v);
+      m.className = "msg"; m.textContent = "測試中…";
+      const err = await Store.testToken();
+      if (err) { m.className = "msg err"; m.textContent = err; return; }
+      m.className = "msg ok"; m.textContent = "設定成功！";
+      syncFromGitHub();
+    });
+    // 從「網頁整理資料」頁回來時，重新讀取已讀標記
+    window.addEventListener("focus", () => {
+      if (Store.hasToken()) syncFromGitHub();
+      else { state.viewed = Store.cached(C.VIEWED_FILE); render(); }
+    });
+  }
+
+  async function init() {
+    bind();
+    try { state.status = await getJSON("data/status.json"); } catch (e) { state.status = {}; }
+    const months = state.status.months || [];
+    const opts = months.map((m) => `<option value="${m}">${monthLabel(m)}</option>`).join("");
+    $("#monthFrom").innerHTML = opts; $("#monthTo").innerHTML = opts;
+    if (months.length) { $("#monthFrom").value = months[months.length - 1]; $("#monthTo").value = months[0]; }
+    await refresh();
+    syncFromGitHub();
+  }
+  init();
+})();

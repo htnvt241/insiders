@@ -1,0 +1,226 @@
+"""
+內部人持股異動明細頁（ajax_query6_1）整理程式
+
+功能：
+  1. 解析觀測站明細頁的每一列內部人資料（只取普通股）
+  2. 合併同一人的多重身分（去重複）
+  3. 計算公司層級淨額（type 1 / 3 / 5，本月增加 - 本月減少，所有內部人）
+  4. 判斷條件01~04（任一個人達標就算）
+  5. 產生「重點摘要」（董/總/會/財/大）
+  6. 產生「網頁整理資料」要顯示的列（type 1/3/5 本月增加不為 0）
+
+type 編號（「本月增加」「本月減少」欄由上到下）：
+  1 自有股數(集中/櫃檯)  2 自有股數(其它原因-不含私募)  3 私募股數
+  4 保留運用決定權信託股數  5 設定質權股數（減少欄為解除質權股數）
+"""
+
+import re
+import html as htmllib
+import urllib.request
+
+DETAIL_URL = (
+    "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1"
+    "&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id"
+    "&TYPEK=all&isnew=false&co_id={co_id}&year={year}&month={month:02d}"
+)
+
+WATCH_TYPES = (1, 3, 5)          # 只關注的 type
+THRESHOLD = 3000                 # 條件01~03 門檻
+THRESHOLD_C04 = 1000             # 條件04 門檻
+SPOUSE = "之配偶及未成年子女"
+LEGAL_REP = "之法人代表人"
+NOMINEE = "利用他人名義持有者"
+
+# 重點摘要：身分 → 簡稱（順序即顯示順序）
+KEY_TITLES = [("董事長", "董"), ("總經理", "總"), ("會計部門主管", "會"),
+              ("財務部門主管", "財"), ("大股東", "大")]
+
+
+def detail_url(co_id: str, year: int, month: int) -> str:
+    return DETAIL_URL.format(co_id=co_id, year=year, month=month)
+
+
+def fetch_detail_html(co_id: str, year: int, month: int) -> str:
+    req = urllib.request.Request(detail_url(co_id, year, month),
+                                 headers={"User-Agent": "Mozilla/5.0"})
+    return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+
+
+# ── 解析 ───────────────────────────────────────────────────────────────
+def _cell_text(raw: str) -> str:
+    return htmllib.unescape(re.sub(r"<[^>]+>", "", raw)).strip()
+
+
+def _cell_numbers(raw: str) -> list[int]:
+    parts = re.split(r"<br\s*/?>", raw)
+    nums = []
+    for p in parts:
+        t = _cell_text(p).replace(",", "")
+        if re.fullmatch(r"-?\d+", t):
+            nums.append(int(t))
+    return (nums + [0] * 5)[:5]
+
+
+def _cell_remark(raw: str) -> str:
+    t = _cell_text(re.sub(r"<br\s*/?>", "\n", raw))
+    m = re.search(r"身份別備註：\s*(.*)", t, re.S)
+    return m.group(1).strip() if m else ""
+
+
+def parse_rows(page_html: str) -> list[dict]:
+    """解析明細頁，回傳每一列（只取普通股）。"""
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page_html, re.S):
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        if len(tds) < 7:
+            continue
+        rows.append({
+            "role":     _cell_text(tds[0]),
+            "name":     _cell_text(tds[1]),
+            "kind":     _cell_text(tds[2]),
+            "before":   _cell_numbers(tds[3]),
+            "inc":      _cell_numbers(tds[4]),
+            "dec":      _cell_numbers(tds[5]),
+            "after":    _cell_numbers(tds[6]),
+            "remark":   _cell_remark(tds[6]),
+        })
+    return [r for r in rows if r["kind"] == "普通股"]
+
+
+# ── 身分處理 ───────────────────────────────────────────────────────────
+def _strip_self(role: str) -> str:
+    return role[:-2] if role.endswith("本人") else role
+
+
+def _base_title(role: str) -> str:
+    """'董事長之法人代表人之配偶及未成年子女' → '董事長'；'副總經理本人' → '副總經理'
+    '董事長利用他人名義持有者' → '董事長'"""
+    head = role.split("之")[0]
+    if head.endswith(NOMINEE):
+        head = head[: -len(NOMINEE)]
+    return _strip_self(head)
+
+
+def _display_role(row: dict, self_names: dict) -> str:
+    """
+    把非本人的身分加上本人名稱，例如：
+      董事長之法人代表人 → 董事長(珵合投資股份有限公司)之法人代表人
+      副總經理本人之配偶及未成年子女 → 副總經理(顏暐駩)之配偶及未成年子女
+    self_names: {身分: 最近一筆本人姓名}，由上往下掃描時更新
+    """
+    role = row["role"]
+    if role.endswith(SPOUSE):
+        owner_role = role[: -len(SPOUSE)]
+        owner = self_names.get(owner_role, "")
+        if owner_role.endswith(LEGAL_REP):            # 法人代表人之配偶
+            title = owner_role[: -len(LEGAL_REP)]
+            corp = self_names.get(title + "本人", "")
+            head = f"{title}({corp}){LEGAL_REP}" if corp else owner_role
+        else:
+            head = _strip_self(owner_role)
+        return f"{head}({owner}){SPOUSE}" if owner else f"{head}{SPOUSE}"
+    if role.endswith(LEGAL_REP):
+        title = role[: -len(LEGAL_REP)]
+        corp = self_names.get(title + "本人", "")
+        return f"{title}({corp}){LEGAL_REP}" if corp else role
+    if role.endswith(NOMINEE):                        # 董事長利用他人名義持有者
+        title = role[: -len(NOMINEE)]
+        owner = self_names.get(title + "本人", "")
+        return f"{title}({owner}){NOMINEE}" if owner else role
+    return _strip_self(role)
+
+
+def merge_persons(rows: list[dict]) -> list[dict]:
+    """
+    合併同一人的多重身分。
+      有姓名：姓名 + 增減股數都相同 → 同一人
+      無姓名（配偶及未成年子女）：所屬本人相同 + 增減股數相同 → 同一人
+    """
+    self_names: dict[str, str] = {}
+    persons: dict[tuple, dict] = {}
+    order = []
+    for r in rows:
+        role = r["role"]
+        if not role.endswith(SPOUSE) and r["name"]:
+            self_names[role] = r["name"]
+        display = _display_role(r, self_names)
+        if r["name"]:
+            key = ("N", r["name"], tuple(r["inc"]), tuple(r["dec"]))
+        else:
+            owner = self_names.get(role[: -len(SPOUSE)], "") if role.endswith(SPOUSE) else ""
+            key = ("S", owner, tuple(r["inc"]), tuple(r["dec"]))
+            if not owner:                      # 找不到本人，無法判斷，視為獨立
+                key = key + (len(order),)
+        if key not in persons:
+            persons[key] = {**r, "roles": [], "raw_roles": [], "display_roles": []}
+            order.append(key)
+        p = persons[key]
+        p["raw_roles"].append(role)
+        if display not in p["display_roles"]:
+            p["display_roles"].append(display)
+    for k in order:
+        p = persons[k]
+        if k[0] == "S" and k[1] and all(r.endswith(SPOUSE) for r in p["raw_roles"]) \
+                and not any(LEGAL_REP in r for r in p["raw_roles"]):
+            # 配偶：董事(郭旭東)之配偶…/副總經理(郭旭東)之配偶… → 董事/副總經理(郭旭東)之配偶及未成年子女
+            titles = []
+            for r in p["raw_roles"]:
+                t = _strip_self(r[: -len(SPOUSE)])
+                if t not in titles:
+                    titles.append(t)
+            p["label"] = f"{'/'.join(titles)}({k[1]}){SPOUSE}"
+        else:
+            p["label"] = "/".join(p["display_roles"]) + (f": {p['name']}" if p["name"] else "")
+    return [persons[k] for k in order]
+
+
+# ── 計算 ───────────────────────────────────────────────────────────────
+def company_net(persons: list[dict]) -> dict:
+    """所有內部人（去重複後）type 1/3/5 淨額。"""
+    return {t: sum(p["inc"][t - 1] - p["dec"][t - 1] for p in persons) for t in WATCH_TYPES}
+
+
+def check_conditions(persons: list[dict]) -> list[str]:
+    conds = set()
+    for p in persons:
+        if p["inc"][0] >= THRESHOLD: conds.add("條件01")
+        if p["inc"][2] >= THRESHOLD: conds.add("條件02")
+        if p["inc"][4] >= THRESHOLD: conds.add("條件03")
+        is_cfo = any(_base_title(r) == "財務部門主管" for r in p["raw_roles"])
+        if is_cfo and p["inc"][0] >= THRESHOLD_C04: conds.add("條件04")
+    return sorted(conds)
+
+
+def key_summary(persons: list[dict]) -> str:
+    """重點摘要，例如 '董/總(1,5)'；多位關鍵人物以「、」分隔。"""
+    parts = []
+    for p in persons:
+        types = [t for t in WATCH_TYPES if p["inc"][t - 1] > 0]
+        if not types:
+            continue
+        titles = {_base_title(r) for r in p["raw_roles"]}
+        abbrs = [ab for full, ab in KEY_TITLES
+                 if full in titles or (full == "大股東" and any("大股東" in t for t in titles))]
+        if abbrs:
+            parts.append(f"{'/'.join(abbrs)}({','.join(map(str, types))})")
+    seen, out = set(), []
+    for s in parts:
+        if s not in seen:
+            seen.add(s); out.append(s)
+    return "、".join(out)
+
+
+def tidy_rows(persons: list[dict]) -> list[dict]:
+    """網頁整理資料：只留 type 1/3/5 本月增加不為 0 的人。"""
+    return [p for p in persons if any(p["inc"][t - 1] != 0 for t in WATCH_TYPES)]
+
+
+def analyze(page_html: str) -> dict:
+    persons = merge_persons(parse_rows(page_html))
+    return {
+        "net": company_net(persons),
+        "conditions": check_conditions(persons),
+        "summary": key_summary(persons),
+        "tidy": tidy_rows(persons),
+        "persons": persons,
+    }

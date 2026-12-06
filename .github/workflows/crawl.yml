@@ -1,0 +1,70 @@
+# 內部人持股異動爬蟲：自動執行設定
+#
+# 觸發方式：
+#   1. cron-job.org 呼叫 GitHub API（workflow_dispatch）—— 主要，準時
+#   2. GitHub 內建排程（schedule）—— 備案，GitHub 常延遲數小時
+#   3. 在 GitHub 網頁 Actions 頁面手動按「Run workflow」
+#
+# 只在每月 1~18 日的台灣時間 11:00、20:00 執行。
+# GitHub 排程用 UTC 時間：台灣 11:00 = UTC 03:00，台灣 20:00 = UTC 12:00。
+
+name: crawl
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "回補起日（民國年，例 115/09/01）；空白 = 自動模式"
+        required: false
+        default: ""
+      end:
+        description: "回補迄日（民國年）"
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 3 1-18 * *"
+    - cron: "0 12 1-18 * *"
+
+permissions:
+  contents: write
+
+# 同一時間只跑一個；cron-job.org 與 GitHub 排程同時觸發時，後來的會排隊等前一個結束
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 執行爬蟲
+        env:
+          START: ${{ github.event.inputs.start }}
+          END: ${{ github.event.inputs.end }}
+          PYTHONUTF8: "1"
+        run: |
+          if [ -n "$START" ]; then
+            python crawler/crawl.py --start "$START" ${END:+--end "$END"}
+          else
+            python crawler/crawl.py --only-days 1-18
+          fi
+
+      - name: 存回結果
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "沒有新資料"
+          else
+            git commit -m "更新資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+            git pull --rebase
+            git push
+          fi

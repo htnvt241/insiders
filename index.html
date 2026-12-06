@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>內部人持股異動</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>內部人持股異動</h1>
+  <div class="spacer"></div>
+  <span id="syncState"></span>
+  <button id="btnSettings" type="button">⚙ 設定</button>
+</header>
+
+<main>
+  <div class="tabs">
+    <button type="button" class="active" data-tab="table">符合條件總表</button>
+    <button type="button" data-tab="status">資料抓取進度</button>
+  </div>
+
+  <section id="tab-table">
+    <div id="tokenBanner" class="banner" hidden>
+      這台裝置還沒設定 GitHub token，所以看不到也不能修改「備註」與「已讀標記」。請按右上角「⚙ 設定」。
+    </div>
+    <div class="filters">
+      <div class="group">
+        <span class="label">公告日期：</span>
+        <label><input type="radio" name="period" value="current" checked> 當月</label>
+        <label><input type="radio" name="period" value="range"> 指定年月區間</label>
+        <span id="rangeBox" hidden>
+          <select id="monthFrom"></select> ～ <select id="monthTo"></select>
+        </span>
+      </div>
+      <div class="group">
+        <span class="label">上市櫃：</span>
+        <label><input type="radio" name="market" value="" checked> 全部</label>
+        <label><input type="radio" name="market" value="上市"> 上市</label>
+        <label><input type="radio" name="market" value="上櫃"> 上櫃</label>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="main">
+        <colgroup>
+          <col style="width:12%"><col style="width:7.5%"><col style="width:5%"><col style="width:8%">
+          <col style="width:4.5%"><col style="width:9%"><col style="width:8.5%"><col style="width:7%">
+          <col style="width:8.5%"><col style="width:4.5%"><col style="width:7%"><col style="width:7%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th data-sort="subject">公告主旨</th>
+            <th data-sort="announce_time">公告<br>日期時間</th>
+            <th data-sort="co_id">公司<br>代號</th>
+            <th data-sort="co_name">公司簡稱</th>
+            <th data-sort="market">上市櫃</th>
+            <th data-sort="summary">重點摘要</th>
+            <th data-sort="n1">自有股數<br>(集中)<br>增加</th>
+            <th data-sort="n3">私募股數<br>增加</th>
+            <th data-sort="n5">設定質權<br>股數增加</th>
+            <th class="nosort">備註</th>
+            <th class="nosort">網頁<br>整理資料</th>
+            <th class="nosort">觀測站<br>原始資料<br>連結</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>沒有符合條件的資料</div>
+    </div>
+  </section>
+
+  <section id="tab-status" hidden>
+    <table class="status">
+      <tr><th>執行時間</th><td id="s-run"></td></tr>
+      <tr><th>上市最新公告時間</th><td id="s-sii"></td></tr>
+      <tr><th>上櫃最新公告時間</th><td id="s-otc"></td></tr>
+      <tr><th>符合條件上市公司數</th><td id="s-nsii"></td></tr>
+      <tr><th>符合條件上櫃公司數</th><td id="s-notc"></td></tr>
+      <tr><th>符合條件合計</th><td id="s-nall"></td></tr>
+    </table>
+    <p class="hint" style="color:var(--muted)">公司數為當月（<span id="s-month"></span>）公告的資料。</p>
+  </section>
+</main>
+
+<!-- 備註編輯 -->
+<dialog id="dlgNote">
+  <form method="dialog" class="dlg">
+    <h3 id="noteTitle">備註</h3>
+    <textarea id="noteText" placeholder="在這裡輸入備註…"></textarea>
+    <div class="hint">備註會跟著公司代號，在其他月份的總表也看得到。清空內容後儲存 = 刪除備註。</div>
+    <div class="msg" id="noteMsg"></div>
+    <div class="actions">
+      <button type="button" class="left" id="noteDelete">刪除</button>
+      <button type="button" id="noteCancel">取消</button>
+      <button type="button" class="primary" id="noteSave">儲存</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 設定 -->
+<dialog id="dlgSettings">
+  <form method="dialog" class="dlg">
+    <h3>設定 GitHub token</h3>
+    <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off">
+    <div class="hint">
+      token 只會存在這台裝置的瀏覽器裡，用來讀寫私人倉庫中的「備註」與「已讀標記」。<br>
+      每台裝置（家裡電腦、筆電、手機）第一次使用時都要設定一次。
+    </div>
+    <div class="msg" id="tokenMsg"></div>
+    <div class="actions">
+      <button type="button" class="left" id="tokenClear">清除</button>
+      <button type="button" id="tokenCancel">關閉</button>
+      <button type="button" class="primary" id="tokenSave">儲存並測試</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
