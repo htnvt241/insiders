@@ -1,0 +1,33 @@
+# 連線測試：確認 GitHub 雲端主機能否連到公開資訊觀測站（不會修改任何資料）
+name: test-connection
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 測試查詢與明細頁
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python - <<'EOF'
+          import sys
+          from datetime import date
+          sys.path.insert(0, "crawler")
+          from crawl import search_day
+          from insider_parser import fetch_detail_html, analyze
+          rows = search_day("sii", date(2026, 12, 3))
+          print(f"查詢 115/12/03 上市公告：{len(rows)} 筆")
+          r = analyze(fetch_detail_html("6257", 115, 11))
+          print(f"明細頁 6257 矽格 115/11：淨額 {r['net']}，條件 {r['conditions']}")
+          ok = len(rows) > 0 and r["net"][1] == 36000
+          print("✅ 連線測試成功" if ok else "❌ 連線測試失敗")
+          sys.exit(0 if ok else 1)
+          EOF
