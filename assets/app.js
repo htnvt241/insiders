@@ -110,25 +110,59 @@
   }
   function hidePop() { pop?.remove(); pop = null; }
 
-  let editing = null;
+  // 自動儲存：停止打字 1 秒後存檔；關閉視窗時立刻存檔
+  let editing = null;       // { co, name, saved: 已存進 GitHub 的內容 }
+  let saveTimer = null;
+  let saveChain = Promise.resolve();
+  let pendingSaves = 0;
+
+  function setNoteMsg(text, cls = "") { const m = $("#noteMsg"); m.className = "msg " + cls; m.textContent = text; }
+
   function openNote(btn) {
     hidePop();
     if (!Store.hasToken()) { openSettings("請先設定 GitHub token，才能編輯備註。"); return; }
-    editing = { co: btn.dataset.co, name: btn.dataset.name };
+    const text = state.notes[btn.dataset.co]?.text || "";
+    editing = { co: btn.dataset.co, name: btn.dataset.name, saved: text };
     $("#noteTitle").textContent = `備註：${editing.co} ${editing.name}`;
-    $("#noteText").value = state.notes[editing.co]?.text || "";
-    $("#noteMsg").textContent = "";
+    $("#noteText").value = text;
+    setNoteMsg("");
     $("#dlgNote").showModal();
     $("#noteText").focus();
   }
-  async function saveNote(text) {
-    const msg = $("#noteMsg");
-    msg.className = "msg"; msg.textContent = "儲存中…";
-    try {
-      state.notes = await Store.saveNote(editing.co, editing.name, text);
-      $("#dlgNote").close();
-      render();
-    } catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
+
+  function queueSave() {
+    if (!editing) return saveChain;
+    const target = editing;
+    const text = $("#noteText").value;
+    clearTimeout(saveTimer);
+    if (text === target.saved) return saveChain;
+    pendingSaves++;
+    setNoteMsg("儲存中…");
+    saveChain = saveChain.then(async () => {
+      if (text === target.saved) return;
+      try {
+        state.notes = await Store.saveNote(target.co, target.name, text);
+        target.saved = text;
+        if (editing === target) setNoteMsg(text.trim() ? "已自動儲存 ✓" : "已刪除備註 ✓", "ok");
+        render();
+      } catch (e) {
+        if (editing === target) setNoteMsg(`${e.message}，請稍後再試（內容還在視窗裡）`, "err");
+      }
+    }).finally(() => { pendingSaves--; });
+    return saveChain;
+  }
+
+  async function closeNote() {
+    const target = editing;
+    await queueSave();
+    // 存檔失敗時不關閉視窗，避免內容遺失
+    if (target && $("#noteText").value !== target.saved) return;
+    editing = null;
+    $("#dlgNote").close();
+  }
+
+  function noteUnsaved() {
+    return pendingSaves > 0 || (editing && $("#noteText").value !== editing.saved);
   }
 
   // ── 設定 token ───────────────────────────────────────────────────────
@@ -207,9 +241,20 @@
       }
     });
 
-    $("#noteSave").addEventListener("click", () => saveNote($("#noteText").value));
-    $("#noteDelete").addEventListener("click", () => { if (confirm("確定刪除這則備註？")) saveNote(""); });
-    $("#noteCancel").addEventListener("click", () => $("#dlgNote").close());
+    $("#noteText").addEventListener("input", () => {
+      clearTimeout(saveTimer);
+      setNoteMsg("編輯中…");
+      saveTimer = setTimeout(queueSave, 1000);
+    });
+    $("#noteDelete").addEventListener("click", () => {
+      if (confirm("確定刪除這則備註？")) { $("#noteText").value = ""; closeNote(); }
+    });
+    $("#noteClose").addEventListener("click", closeNote);
+    $("#dlgNote").addEventListener("cancel", (e) => { e.preventDefault(); closeNote(); });   // Esc 鍵
+    $("#dlgNote").addEventListener("click", (e) => { if (e.target === $("#dlgNote")) closeNote(); }); // 點視窗外
+    window.addEventListener("beforeunload", (e) => {
+      if (noteUnsaved()) { queueSave(); e.preventDefault(); e.returnValue = ""; }
+    });
 
     $("#btnSettings").addEventListener("click", () => openSettings());
     $("#tokenCancel").addEventListener("click", () => $("#dlgSettings").close());
