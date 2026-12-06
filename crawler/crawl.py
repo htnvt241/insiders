@@ -298,6 +298,13 @@ def main():
             return
 
     RECORD_DIR.mkdir(parents=True, exist_ok=True)
+    # 順便更新公司清單（網站個股查詢的提示清單用）；失敗不影響爬蟲
+    try:
+        from companies import update_companies
+        print(f"公司清單：{update_companies()} 家")
+    except Exception as e:
+        print(f"公司清單更新失敗（{e}），沿用舊清單")
+
     if args.start:
         start = roc_to_date(args.start)
         end = roc_to_date(args.end) if args.end else today

@@ -66,6 +66,13 @@
     $("#empty").hidden = rows.length > 0;
     const nSii = rows.filter((r) => r.market === "上市").length;
     $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）`;
+    window.Lookup?.render();   // 個股查詢結果也要更新備註/已讀狀態
+  }
+
+  function tidyHref(r) {
+    if (r._href) return r._href;
+    const month = r.announce_time.slice(0, 3) + r.announce_time.slice(4, 6);
+    return `detail.html?m=${month}&id=${encodeURIComponent(r.id)}`;
   }
 
   function numCell(v) {
@@ -76,8 +83,7 @@
     const [d, t] = r.announce_time.split(" ");
     const note = state.notes[r.co_id];
     const viewed = !!state.viewed[r.id];
-    const month = r.announce_time.slice(0, 3) + r.announce_time.slice(4, 6);
-    return `<tr>
+    return `<tr class="${r.conditions && r.conditions.length ? "" : "dim"}">
       <td class="subject">${esc(r.subject)}</td>
       <td class="time">${esc(d)}<br>${esc(t)}</td>
       <td class="c">${esc(r.co_id)}</td>
@@ -88,32 +94,35 @@
       <td class="note-cell"><button type="button" class="note-btn${note ? " has" : ""}"
           data-co="${esc(r.co_id)}" data-name="${esc(r.co_name)}" title="">${note ? "📝" : "＋"}</button></td>
       <td class="c"><a class="tidy${viewed ? " viewed" : ""}" data-id="${esc(r.id)}"
-          href="detail.html?m=${month}&id=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">整理資料</a></td>
+          href="${esc(tidyHref(r))}" target="_blank" rel="noopener">整理資料</a></td>
       <td class="c"><a href="${esc(r.src_url)}" target="_blank" rel="noopener">觀測站</a></td>
     </tr>`;
   }
 
   // ── 匯出 Excel（目前畫面上篩選、排序後的資料） ─────────────────────
-  function exportExcel() {
+  function exportRows(list, filename, sheetName) {
     if (!window.XLSX) { alert("Excel 元件載入失敗，請重新整理頁面再試"); return; }
-    const base = location.href.replace(/[^/]*$/, "");
+    const base = location.href.replace(/[^/]*$/, "").replace(/#.*$/, "");
     const head = ["公告主旨", "公告日期時間", "公司代號", "公司簡稱", "上市櫃", "市場產業別", "觸發條件", "重點摘要",
       "自有股數(集中)增加", "私募股數增加", "設定質權股數增加", "備註", "網頁整理資料", "觀測站原始資料連結"];
     const rows = [head], links = [];
-    (state.visible || []).forEach((r, i) => {
-      const month = r.announce_time.slice(0, 3) + r.announce_time.slice(4, 6);
-      const tidyUrl = `${base}detail.html?m=${month}&id=${encodeURIComponent(r.id)}`;
+    list.forEach((r, i) => {
       rows.push([r.subject, r.announce_time, r.co_id, r.co_name, r.market, r.industry,
-        r.conditions.join("、"), r.summary, r.net["1"], r.net["3"], r.net["5"],
-        state.notes[r.co_id]?.text || "", "整理資料", "觀測站"]);
-      links.push([i + 1, 12, tidyUrl], [i + 1, 13, r.src_url]);
+        (r.conditions || []).join("、") || "不符合", r.summary, r.net["1"], r.net["3"], r.net["5"],
+        state.notes[r.co_id]?.text || "", r._href ? "（個股查詢結果，請在網站上查看）" : "整理資料", "觀測站"]);
+      if (!r._href) links.push([i + 1, 12, base + tidyHref(r)]);
+      links.push([i + 1, 13, r.src_url]);
     });
-    const period = document.querySelector("input[name=period]:checked").value === "current"
-      ? currentMonthKey() : `${$("#monthFrom").value}-${$("#monthTo").value}`;
-    ExcelExport.download(`內部人持股異動_${period}_${ExcelExport.stamp()}.xlsx`, [{
-      name: "符合條件總表", rows, links,
+    ExcelExport.download(filename, [{
+      name: sheetName, rows, links,
       widths: [30, 19, 8, 12, 7, 16, 18, 16, 16, 12, 16, 30, 12, 12],
     }]);
+  }
+
+  function exportExcel() {
+    const period = document.querySelector("input[name=period]:checked").value === "current"
+      ? currentMonthKey() : `${$("#monthFrom").value}-${$("#monthTo").value}`;
+    exportRows(state.visible || [], `內部人持股異動_${period}_${ExcelExport.stamp()}.xlsx`, "符合條件總表");
   }
 
   // ── 備註：滑鼠移過顯示、點擊編輯 ─────────────────────────────────────
@@ -229,6 +238,7 @@
     document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
       $("#tab-table").hidden = b.dataset.tab !== "table";
+      $("#tab-lookup").hidden = b.dataset.tab !== "lookup";
       $("#tab-status").hidden = b.dataset.tab !== "status";
       if (b.dataset.tab === "status") renderStatus();
     }));
@@ -247,7 +257,8 @@
       render();
     }));
 
-    const tbody = $("#rows");
+    // 總表與個股查詢結果共用：備註與已讀
+    for (const tbody of [$("#rows"), $("#lkRows")]) {
     tbody.addEventListener("mouseover", (e) => {
       const b = e.target.closest(".note-btn");
       if (b && !pop) showPop(b);
@@ -264,6 +275,7 @@
         state.viewed[a.dataset.id] = new Date().toISOString(); // 實際儲存由「網頁整理資料」頁負責
       }
     });
+    }
 
     $("#noteText").addEventListener("input", () => {
       clearTimeout(saveTimer);
@@ -303,6 +315,8 @@
       else { state.viewed = Store.cached(C.VIEWED_FILE); render(); }
     });
   }
+
+  window.App = { rowHtml, exportRows, esc, fmt };
 
   async function init() {
     bind();

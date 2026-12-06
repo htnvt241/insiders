@@ -79,6 +79,23 @@ a.tidy.viewed { color: var(--visited); }
 a.tidy.viewed::after { content: " ✓"; }
 .empty { padding: 30px; text-align: center; color: var(--muted); }
 
+table.main tbody tr.dim td { color: #9aa5b1; }
+table.main tbody tr.dim td.summary { color: #b9a07a; }
+
+/* 個股查詢：股票代號提示清單 */
+.ac-wrap { position: relative; }
+.ac-wrap input { width: 230px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.ac-list {
+  position: absolute; z-index: 40; top: 100%; left: 0; margin-top: 2px; width: 290px; max-height: 320px; overflow-y: auto;
+  background: var(--card); border: 1px solid #333; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+.ac-group { padding: 6px 8px 3px; color: #1a3fd1; font-weight: 700; }
+.ac-item { padding: 5px 8px; cursor: pointer; }
+.ac-item:hover { background: var(--hover); }
+.ac-item .hl { color: #d40000; }
+.ac-none { padding: 8px; color: var(--muted); }
+input[type=month] { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+
 /* 備註 */
 .note-cell { position: relative; text-align: center; }
 .note-btn {

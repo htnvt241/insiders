@@ -5,4 +5,7 @@ window.APP_CONFIG = {
   NOTES_REPO: "insiders-notes",
   NOTES_FILE: "notes.json",
   VIEWED_FILE: "viewed.json",
+
+  // 個股即時查詢用的 Cloudflare Worker 網址（部署後填入，例 https://insiders-proxy.xxx.workers.dev）
+  WORKER_URL: "",
 };
