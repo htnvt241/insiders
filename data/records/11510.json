@@ -657,6 +657,60 @@
   "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3028&year=115&month=09"
  },
  {
+  "id": "3037-11509",
+  "co_id": "3037",
+  "co_name": "欣興",
+  "market": "上市",
+  "industry": "電子零組件業",
+  "announce_time": "115/10/08 09:47:46",
+  "subject": "115年09月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 9,
+  "net": {
+   "1": -104750,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "副總經理(龔吉富)之配偶及未成年子女",
+    "before": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     3000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     2750,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     250,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3037&year=115&month=09"
+ },
+ {
   "id": "5904-11509",
   "co_id": "5904",
   "co_name": "寶雅*",
@@ -1711,6 +1765,60 @@
   "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6217&year=115&month=09"
  },
  {
+  "id": "1532-11509",
+  "co_id": "1532",
+  "co_name": "勤美",
+  "market": "上市",
+  "industry": "電機機械",
+  "announce_time": "115/10/07 11:04:40",
+  "subject": "115年09月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 9,
+  "net": {
+   "1": 427000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "大(1)",
+  "tidy": [
+   {
+    "label": "董事/大股東: 銓遠投資股份有限公司",
+    "before": [
+     75521965,
+     78436965,
+     0,
+     27500000,
+     0
+    ],
+    "inc": [
+     427000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     78863965,
+     0,
+     0,
+     27500000,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1532&year=115&month=09"
+ },
+ {
   "id": "5351-11509",
   "co_id": "5351",
   "co_name": "鈺創",
@@ -1925,6 +2033,91 @@
    }
   ],
   "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2402&year=115&month=09"
+ },
+ {
+  "id": "2211-11509",
+  "co_id": "2211",
+  "co_name": "長榮鋼",
+  "market": "上市",
+  "industry": "鋼鐵工業",
+  "announce_time": "115/10/07 09:47:25",
+  "subject": "115年09月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 9,
+  "net": {
+   "1": 2000,
+   "3": 0,
+   "5": 5500000
+  },
+  "conditions": [
+   "條件03"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "董事: 維達開發股份有限公司",
+    "before": [
+     12823245,
+     12823245,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     0,
+     0,
+     0,
+     5500000
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     12823245,
+     0,
+     0,
+     5500000,
+     0
+    ]
+   },
+   {
+    "label": "協理: 林家陞",
+    "before": [
+     0,
+     115000,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     2000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     117000,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2211&year=115&month=09"
  },
  {
   "id": "5388-11509",
@@ -3569,6 +3762,91 @@
   "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2413&year=115&month=09"
  },
  {
+  "id": "1786-11509",
+  "co_id": "1786",
+  "co_name": "科妍",
+  "market": "上市",
+  "industry": "生技醫療業",
+  "announce_time": "115/10/06 10:15:20",
+  "subject": "115年09月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 9,
+  "net": {
+   "1": 394000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "董事(楊明恭)之配偶及未成年子女",
+    "before": [
+     2712682,
+     2712682,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     197000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     2909682,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "董事: 楊李淑蘭",
+    "before": [
+     2712682,
+     2712682,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     197000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     2909682,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1786&year=115&month=09"
+ },
+ {
   "id": "6233-11509",
   "co_id": "6233",
   "co_name": "旺玖",
@@ -3621,6 +3899,60 @@
    }
   ],
   "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6233&year=115&month=09"
+ },
+ {
+  "id": "3305-11509",
+  "co_id": "3305",
+  "co_name": "昇貿",
+  "market": "上市",
+  "industry": "其他電子業",
+  "announce_time": "115/10/06 09:32:11",
+  "subject": "115年09月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 9,
+  "net": {
+   "1": 10000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "董事(侯堯騰)之配偶及未成年子女",
+    "before": [
+     0,
+     969421,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     10000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     979421,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3305&year=115&month=09"
  },
  {
   "id": "2504-11509",
@@ -7116,6 +7448,91 @@
    }
   ],
   "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4966&year=115&month=09"
+ },
+ {
+  "id": "5439-11509",
+  "co_id": "5439",
+  "co_name": "高技",
+  "market": "上櫃",
+  "industry": "電子零組件業",
+  "announce_time": "115/10/02 10:01:35",
+  "subject": "115年09月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 9,
+  "net": {
+   "1": -17000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件03"
+  ],
+  "summary": "董(5)",
+  "tidy": [
+   {
+    "label": "董事長: 張景山",
+    "before": [
+     2390000,
+     2402000,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     0,
+     0,
+     0,
+     500000
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     2402000,
+     0,
+     0,
+     500000,
+     0
+    ]
+   },
+   {
+    "label": "董事(景玉投資股份有限公司)之法人代表人/副總經理: 湯坤道",
+    "before": [
+     0,
+     158228,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     1000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     159228,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5439&year=115&month=09"
  },
  {
   "id": "2108-11509",

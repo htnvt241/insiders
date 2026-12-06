@@ -15,7 +15,9 @@ type 編號（「本月增加」「本月減少」欄由上到下）：
 """
 
 import re
+import time
 import html as htmllib
+import http.cookiejar
 import urllib.request
 
 DETAIL_URL = (
@@ -40,10 +42,25 @@ def detail_url(co_id: str, year: int, month: int) -> str:
     return DETAIL_URL.format(co_id=co_id, year=year, month=month)
 
 
-def fetch_detail_html(co_id: str, year: int, month: int) -> str:
-    req = urllib.request.Request(detail_url(co_id, year, month),
-                                 headers={"User-Agent": "Mozilla/5.0"})
-    return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+# 觀測站偶爾回 307 轉址（要求帶 session cookie）或 502，所以用會保存 cookie 的連線並自動重試
+_opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+
+def fetch_detail_html(co_id: str, year: int, month: int, retries: int = 3) -> str:
+    url = detail_url(co_id, year, month)
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            page = _opener.open(req, timeout=60).read().decode("utf-8", "replace")
+            if "查詢過於頻繁" in page:
+                raise RuntimeError("查詢過於頻繁")
+            return page
+        except Exception as e:
+            last_err = e
+            if attempt < retries:
+                time.sleep([5, 20, 60][min(attempt, 2)])
+    raise last_err
 
 
 # ── 解析 ───────────────────────────────────────────────────────────────

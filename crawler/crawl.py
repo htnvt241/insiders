@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RECORD_DIR = DATA_DIR / "records"
 STATUS_FILE = DATA_DIR / "status.json"
+FAILED_FILE = DATA_DIR / "failed.json"   # 抓取失敗、待下次補抓的明細
 VOL_CSV = ROOT / "vol_condition.csv"
 
 SEARCH_URL = "https://mopsov.twse.com.tw/mops/web/ezsearch_query"
@@ -182,6 +183,12 @@ def crawl(start: date, end: date, last_times: dict | None):
             d += timedelta(days=1)
             time.sleep(random.uniform(0.5, 1.0))
 
+    # 加入上次沒抓成功的明細（data/failed.json），這次再試一次
+    prev_failed = load_json(FAILED_FILE, [])
+    if prev_failed:
+        print(f"加入上次失敗、待補抓的明細：{len(prev_failed)} 筆")
+        todo.extend(prev_failed)
+
     # 同一家公司同一資料月份只保留最新一筆公告（例如更正後重新公告）
     latest = {}
     for a in todo:
@@ -209,26 +216,19 @@ def crawl(start: date, end: date, last_times: dict | None):
             recs.sort(key=lambda r: roc_dt(r["announce_time"]), reverse=True)
             save_json(RECORD_DIR / f"{mk}.json", recs)
 
-    print(f"\n開始抓取明細：共 {len(todo)} 筆")
-    matched = 0
-    for i, a in enumerate(todo, 1):
+    def process(a: dict, label: str) -> bool:
+        """抓一筆明細並更新紀錄；成功回傳 True。"""
+        nonlocal matched
         rid = f"{a['co_id']}-{a['data_year']}{a['data_month']:02d}"
-        print(f"[{i}/{len(todo)}] {a['co_id']} {a['co_name']} {a['announce_time']}", end="", flush=True)
-        # 先移除同一家公司同一資料月份的舊紀錄（更正公告會取代舊的）
-        for mk in {month_key(a["announce_time"])}:
-            recs = month_records(mk)
-            recs[:] = [r for r in recs if r["id"] != rid]
+        print(f"{label} {a['co_id']} {a['co_name']} {a['announce_time']}", end="", flush=True)
         try:
-            page = fetch_detail_html(a["co_id"], a["data_year"], a["data_month"])
-            if "查詢過於頻繁" in page:
-                print(" → 查詢過於頻繁，等待 60 秒")
-                time.sleep(60)
-                page = fetch_detail_html(a["co_id"], a["data_year"], a["data_month"])
-            result = analyze(page)
+            result = analyze(fetch_detail_html(a["co_id"], a["data_year"], a["data_month"]))
         except Exception as e:
             print(f" → 失敗（{e}）")
-            time.sleep(5)
-            continue
+            return False
+        # 移除同一家公司同一資料月份的舊紀錄（更正公告會取代舊的）
+        recs = month_records(month_key(a["announce_time"]))
+        recs[:] = [r for r in recs if r["id"] != rid]
         if result["conditions"]:
             matched += 1
             print(f" → ★ {result['conditions']} {result['summary']}")
@@ -244,11 +244,32 @@ def crawl(start: date, end: date, last_times: dict | None):
             })
         else:
             print(" → 不符合")
+        return True
+
+    print(f"\n開始抓取明細：共 {len(todo)} 筆")
+    matched = 0
+    failed = []
+    for i, a in enumerate(todo, 1):
+        if not process(a, f"[{i}/{len(todo)}]"):
+            failed.append(a)
         if i % 30 == 0:
             flush()
         time.sleep(random.uniform(DELAY_MIN, DELAY_MAX))
+
+    # 失敗的等 1 分鐘後再試一次
+    if failed:
+        print(f"\n有 {len(failed)} 筆失敗，1 分鐘後重試...")
+        time.sleep(60)
+        retry, failed = failed, []
+        for i, a in enumerate(retry, 1):
+            if not process(a, f"[重試 {i}/{len(retry)}]"):
+                failed.append(a)
+            time.sleep(random.uniform(DELAY_MIN * 2, DELAY_MAX * 2))
+
     flush()
-    print(f"\n完成：{len(todo)} 筆明細，{matched} 家符合條件")
+    save_json(FAILED_FILE, failed)   # 仍失敗的留到下次執行補抓
+    print(f"\n完成：{len(todo)} 筆明細，{matched} 家符合條件，"
+          f"{len(failed)} 筆仍失敗（下次執行會再補抓）")
     return new_last
 
 
