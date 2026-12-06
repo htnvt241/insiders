@@ -65,7 +65,8 @@ def fetch_detail_html(co_id: str, year: int, month: int, retries: int = 3) -> st
 
 # ── 解析 ───────────────────────────────────────────────────────────────
 def _cell_text(raw: str) -> str:
-    return htmllib.unescape(re.sub(r"<[^>]+>", "", raw)).strip()
+    # 觀測站同一個名稱有時多一個空白（例如 "INT'L  Co." 與 "INT'L Co."），統一成單一空白才能正確去重複
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", raw))).strip()
 
 
 def _cell_numbers(raw: str) -> list[int]:
