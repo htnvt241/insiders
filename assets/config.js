@@ -7,5 +7,5 @@ window.APP_CONFIG = {
   VIEWED_FILE: "viewed.json",
 
   // 個股即時查詢用的 Cloudflare Worker 網址（部署後填入，例 https://insiders-proxy.xxx.workers.dev）
-  WORKER_URL: "",
+  WORKER_URL: "https://insiders-proxy.lobogaw.workers.dev",
 };
