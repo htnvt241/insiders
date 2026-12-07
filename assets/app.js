@@ -15,6 +15,10 @@
     return `${d.getFullYear() - 1911}${String(d.getMonth() + 1).padStart(2, "0")}`;
   }
   const monthLabel = (k) => `${k.slice(0, 3)}年${k.slice(3)}月`;
+  // 民國月份代碼（11509）與網頁月份欄位（2026-09）互換
+  const keyToYm = (k) => `${+k.slice(0, 3) + 1911}-${k.slice(3)}`;
+  const ymToKey = (v) => `${+v.slice(0, 4) - 1911}${v.slice(5, 7)}`;
+  const scope = () => document.querySelector("input[name=market]:checked").value;   // ""/上市/上櫃/stock
 
   async function getJSON(url) {
     const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
@@ -33,17 +37,31 @@
   function selectedMonths() {
     const period = document.querySelector("input[name=period]:checked").value;
     if (period === "current") return [currentMonthKey()];
-    let a = $("#monthFrom").value, b = $("#monthTo").value;
+    if (!$("#monthFrom").value || !$("#monthTo").value) return [];
+    let a = ymToKey($("#monthFrom").value), b = ymToKey($("#monthTo").value);
     if (a > b) [a, b] = [b, a];
     return (state.status.months || []).filter((m) => m >= a && m <= b);
   }
 
+  let refreshId = 0;
   async function refresh() {
+    const id = ++refreshId;
+    $("#lkGo").hidden = scope() !== "stock";
+    if (scope() === "stock") { window.Lookup.run(); return; }   // 指定個股：即時到觀測站查詢
+    window.Lookup.cancel();
+    setMsg("");
     const months = selectedMonths();
     const lists = await Promise.all(months.map(loadMonth));
-    const market = document.querySelector("input[name=market]:checked").value;
+    if (id !== refreshId || scope() === "stock") return;          // 使用者已經換了條件
+    const market = scope();
     state.records = lists.flat().filter((r) => !market || r.market === market);
     render();
+  }
+
+  // 個股查詢把結果交給總表顯示
+  function setRecords(list) { state.records = list; render(); }
+  function setMsg(text, cls = "") {
+    const m = $("#lkMsg"); m.hidden = !text; m.className = "msg " + cls; m.textContent = text;
   }
 
   function sortValue(r, key) {
@@ -63,10 +81,15 @@
     });
     state.visible = rows;
     $("#rows").innerHTML = rows.map(rowHtml).join("");
-    $("#empty").hidden = rows.length > 0;
-    const nSii = rows.filter((r) => r.market === "上市").length;
-    $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）`;
-    window.Lookup?.render();   // 個股查詢結果也要更新備註/已讀狀態
+    const stock = scope() === "stock";
+    $("#empty").hidden = rows.length > 0 || stock;
+    if (stock) {
+      const n = rows.filter((r) => r.conditions && r.conditions.length).length;
+      $("#count").textContent = rows.length ? `共 ${rows.length} 個月份（符合條件 ${n} 個）` : "";
+    } else {
+      const nSii = rows.filter((r) => r.market === "上市").length;
+      $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）`;
+    }
   }
 
   function tidyHref(r) {
@@ -120,9 +143,15 @@
   }
 
   function exportExcel() {
+    const list = state.visible || [];
+    if (scope() === "stock") {
+      if (!list.length) { alert("目前沒有資料可以匯出"); return; }
+      exportRows(list, `個股查詢_${list[0].co_id}${list[0].co_name}_${ExcelExport.stamp()}.xlsx`, "個股查詢");
+      return;
+    }
     const period = document.querySelector("input[name=period]:checked").value === "current"
-      ? currentMonthKey() : `${$("#monthFrom").value}-${$("#monthTo").value}`;
-    exportRows(state.visible || [], `內部人持股異動_${period}_${ExcelExport.stamp()}.xlsx`, "符合條件總表");
+      ? currentMonthKey() : `${ymToKey($("#monthFrom").value)}-${ymToKey($("#monthTo").value)}`;
+    exportRows(list, `內部人持股異動_${period}_${ExcelExport.stamp()}.xlsx`, "符合條件總表");
   }
 
   // ── 備註：滑鼠移過顯示、點擊編輯 ─────────────────────────────────────
@@ -238,7 +267,6 @@
     document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
       $("#tab-table").hidden = b.dataset.tab !== "table";
-      $("#tab-lookup").hidden = b.dataset.tab !== "lookup";
       $("#tab-status").hidden = b.dataset.tab !== "status";
       if (b.dataset.tab === "status") renderStatus();
     }));
@@ -257,8 +285,8 @@
       render();
     }));
 
-    // 總表與個股查詢結果共用：備註與已讀
-    for (const tbody of [$("#rows"), $("#lkRows")]) {
+    // 備註與已讀
+    for (const tbody of [$("#rows")]) {
     tbody.addEventListener("mouseover", (e) => {
       const b = e.target.closest(".note-btn");
       if (b && !pop) showPop(b);
@@ -316,15 +344,16 @@
     });
   }
 
-  window.App = { rowHtml, exportRows, esc, fmt };
+  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope };
 
   async function init() {
     bind();
     try { state.status = await getJSON("data/status.json"); } catch (e) { state.status = {}; }
-    const months = state.status.months || [];
-    const opts = months.map((m) => `<option value="${m}">${monthLabel(m)}</option>`).join("");
-    $("#monthFrom").innerHTML = opts; $("#monthTo").innerHTML = opts;
-    if (months.length) { $("#monthFrom").value = months[months.length - 1]; $("#monthTo").value = months[0]; }
+    // 區間預設：最早有資料的月份 ～ 本月（月份欄位最早 2013-01、最晚本月）
+    const months = state.status.months || [], cur = currentMonthKey();
+    for (const el of [$("#monthFrom"), $("#monthTo")]) { el.min = "2013-01"; el.max = keyToYm(cur); }
+    $("#monthFrom").value = keyToYm(months.length ? months[months.length - 1] : cur);
+    $("#monthTo").value = keyToYm(cur);
     await refresh();
     syncFromGitHub();
   }

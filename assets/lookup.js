@@ -1,15 +1,15 @@
-// 個股即時查詢：透過 Cloudflare Worker 到觀測站查詢單一個股（不限是否已抓取過）
+// 指定個股：透過 Cloudflare Worker 即時到觀測站查詢單一個股（不限是否已抓取過），結果顯示在總表
 (function () {
   const C = window.APP_CONFIG;
   const $ = (s) => document.querySelector(s);
-  const { esc } = window.App;
+  const { esc, setRecords } = window.App;
+  const msg = (text, cls) => window.App.setMsg(text, cls);
   const LK_KEY = "insiders_lookup_";       // 查詢結果暫存在瀏覽器，供「網頁整理資料」頁讀取
-  let companies = null, selected = null, results = [], busy = false;
+  let companies = null, selected = null, runId = 0;
 
   const pad = (n) => String(n).padStart(2, "0");
   const twNow = () => new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000);
   const roc = (d) => `${d.getFullYear() - 1911}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
-  function msg(text, cls = "") { const m = $("#lkMsg"); m.className = "msg " + cls; m.textContent = text; }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   // ── 股票代號提示清單 ──────────────────────────────────────────────────
@@ -47,15 +47,23 @@
     selected = { code: el.dataset.code, name: el.dataset.name };
     $("#lkCode").value = `${selected.code} ${selected.name}`;
     $("#lkList").hidden = true;
+    chooseStock();
+  }
+
+  // 切換到「股票代號」單選，並立刻查詢
+  function chooseStock() {
+    const rd = $("#rdStock");
+    if (!rd.checked) rd.checked = true;
+    window.App.refresh();
   }
 
   // ── 查詢區間 ─────────────────────────────────────────────────────────
   function getRange() {
     const now = twNow();
-    if (document.querySelector("input[name=lkPeriod]:checked").value === "current") {
+    if (document.querySelector("input[name=period]:checked").value === "current") {
       return { s: roc(new Date(now.getFullYear(), now.getMonth(), 1)), e: roc(now) };
     }
-    const f = $("#lkFrom").value, t = $("#lkTo").value;     // "2026-03"
+    const f = $("#monthFrom").value, t = $("#monthTo").value;     // "2026-03"
     if (!f || !t) throw new Error("請選擇起訖年月");
     const [fy, fm] = f.split("-").map(Number), [ty, tm] = t.split("-").map(Number);
     const months = (ty - fy) * 12 + (tm - fm) + 1;
@@ -79,23 +87,28 @@
   }
 
   // ── 查詢 ─────────────────────────────────────────────────────────────
-  async function go() {
-    if (busy) return;
+  function cancel() { runId++; }
+
+  async function run() {
+    const id = ++runId;                                    // 使用者換條件時，舊的查詢結果就丟掉
+    const alive = () => id === runId && window.App.scope() === "stock";
+    setRecords([]);
     if (!C.WORKER_URL) { msg("個股查詢尚未設定（Cloudflare Worker 網址還沒填入 config.js）", "err"); return; }
-    let code = selected?.code || ($("#lkCode").value.trim().match(/^[0-9A-Za-z]{4,6}/) || [""])[0].toUpperCase();
-    if (!code) { msg("請輸入股票代號", "err"); return; }
+    const code = selected?.code || ($("#lkCode").value.trim().match(/^[0-9A-Za-z]{4,6}/) || [""])[0].toUpperCase();
+    if (!code) { msg("請在「股票代號」輸入代號或名稱，從清單選取後會自動查詢"); $("#lkCode").focus(); return; }
     const co = (await loadCompanies()).find((c) => c[0] === code);
+    if (!alive()) return;
     if (co && /金融/.test(co[3])) { msg(`${code} ${co[1]} 屬於金融保險業，不在分析範圍內`, "err"); return; }
     let range;
     try { range = getRange(); } catch (e) { msg(e.message, "err"); return; }
 
-    busy = true; $("#lkGo").disabled = true; $("#lkExport").hidden = true;
-    results = []; render();
+    const results = [];
     try {
       msg(`查詢 ${code} ${co ? co[1] : ""} 在 ${range.s} ～ ${range.e} 的公告…`);
       const j = await workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`);
+      if (!alive()) return;
       const rows = (j.data || []).filter((r) => (r.AN_NAME || "").includes("內部人持股異動"));
-      if (!rows.length) { msg(`${code} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
+      if (!rows.length) { msg(`${code} ${co ? co[1] : ""} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
 
       // 同一資料月份只保留最新一筆公告
       const byMonth = new Map();
@@ -111,6 +124,7 @@
         if (!byMonth.has(k) || byMonth.get(k).announce_time < a.announce_time) byMonth.set(k, a);
       }
       const todo = [...byMonth.values()].sort((a, b) => (a.announce_time < b.announce_time ? 1 : -1));
+      if (!todo.length) { msg(`${code} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
       if (/金融/.test(todo[0].industry)) { msg(`${code} 屬於金融保險業，不在分析範圍內`, "err"); return; }
 
       let failed = 0;
@@ -119,43 +133,43 @@
         msg(`抓取明細 ${i + 1} / ${todo.length}：資料年月 ${a.data_year}${pad(a.data_month)}…`);
         try {
           const html = await workerGet(`/detail?co=${a.co_id}&y=${a.data_year}&m=${a.data_month}`);
+          if (!alive()) return;
           const res = InsiderParser.analyze(html);
-          const id = `${a.co_id}-${a.data_year}${pad(a.data_month)}`;
+          const rid = `${a.co_id}-${a.data_year}${pad(a.data_month)}`;
           const rec = {
-            id, ...a, ...res,
+            id: rid, ...a, ...res,
             src_url: `https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=${a.co_id}&year=${a.data_year}&month=${pad(a.data_month)}`,
-            _href: `detail.html?lk=${encodeURIComponent(id)}`,
+            _href: `detail.html?lk=${encodeURIComponent(rid)}`,
           };
-          safeSet(LK_KEY + id, JSON.stringify(rec));
+          safeSet(LK_KEY + rid, JSON.stringify(rec));
           results.push(rec);
-          render();
-        } catch (e) { failed++; }
+          setRecords([...results]);
+        } catch (e) { if (!alive()) return; failed++; }
         await new Promise((r) => setTimeout(r, 700));      // 放慢速度，避免觀測站封鎖
+        if (!alive()) return;
       }
       const n = results.filter((r) => r.conditions.length).length;
-      msg(`完成：共 ${results.length} 個月份，其中 ${n} 個月份符合條件` + (failed ? `；${failed} 個月份查詢失敗，可再查一次` : ""),
-        failed ? "err" : "ok");
-      $("#lkExport").hidden = !results.length;
+      msg(`即時查詢完成：${code} ${todo[0].co_name} 共 ${results.length} 個月份，其中 ${n} 個月份符合條件（灰色列 = 不符合）` +
+        (failed ? `；${failed} 個月份查詢失敗，可按「查詢」再試一次` : ""), failed ? "err" : "ok");
     } catch (e) {
-      msg(`查詢失敗：${e.message}`, "err");
-    } finally {
-      busy = false; $("#lkGo").disabled = false;
+      if (alive()) msg(`查詢失敗：${e.message}`, "err");
     }
   }
 
-  function render() {
-    $("#lkWrap").hidden = !results.length;
-    $("#lkRows").innerHTML = results.map(window.App.rowHtml).join("");
-  }
-
   // ── 事件 ─────────────────────────────────────────────────────────────
-  $("#lkCode").addEventListener("input", showList);
+  $("#lkCode").addEventListener("input", () => {
+    if (!$("#rdStock").checked) {                          // 開始打字就切換到「股票代號」，先清空表格
+      $("#rdStock").checked = true; $("#lkGo").hidden = false;
+      cancel(); setRecords([]); msg("從清單選取公司後會自動查詢，或按「查詢」");
+    }
+    showList();
+  });
   $("#lkCode").addEventListener("focus", showList);
   $("#lkCode").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const first = $("#lkList").querySelector(".ac-item");
       if (!$("#lkList").hidden && first && !selected) pick(first);
-      else go();
+      else chooseStock();
     }
     if (e.key === "Escape") $("#lkList").hidden = true;
   });
@@ -164,18 +178,7 @@
     if (it) { e.preventDefault(); pick(it); }
   });
   $("#lkCode").addEventListener("blur", () => setTimeout(() => ($("#lkList").hidden = true), 150));
-  document.querySelectorAll("input[name=lkPeriod]").forEach((el) => el.addEventListener("change", () => {
-    $("#lkRangeBox").hidden = document.querySelector("input[name=lkPeriod]:checked").value !== "range";
-  }));
-  // 預設區間：最近 12 個月
-  const now = twNow(), from = new Date(now.getFullYear(), now.getMonth() - 11, 1);
-  $("#lkFrom").value = `${from.getFullYear()}-${pad(from.getMonth() + 1)}`;
-  $("#lkTo").value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
-  $("#lkGo").addEventListener("click", go);
-  $("#lkExport").addEventListener("click", () => {
-    const r = results[0];
-    window.App.exportRows(results, `個股查詢_${r.co_id}${r.co_name}_${window.ExcelExport.stamp()}.xlsx`, "個股查詢");
-  });
+  $("#lkGo").addEventListener("click", chooseStock);
 
-  window.Lookup = { render };
+  window.Lookup = { run, cancel };
 })();

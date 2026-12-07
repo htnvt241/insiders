@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>內部人持股異動</title>
-<link rel="stylesheet" href="assets/style.css?v=20261207b">
+<link rel="stylesheet" href="assets/style.css?v=20261207c">
 </head>
 <body>
 <header class="top">
@@ -17,7 +17,6 @@
 <main>
   <div class="tabs">
     <button type="button" class="active" data-tab="table">符合條件總表</button>
-    <button type="button" data-tab="lookup">個股查詢</button>
     <button type="button" data-tab="status">資料抓取進度</button>
   </div>
 
@@ -27,22 +26,30 @@
     </div>
     <div class="filters">
       <div class="group">
+        <span class="label">查詢範圍：</span>
+        <label><input type="radio" name="market" value="" checked> 全部</label>
+        <label><input type="radio" name="market" value="上市"> 上市</label>
+        <label><input type="radio" name="market" value="上櫃"> 上櫃</label>
+        <label class="stock-pick"><input type="radio" name="market" value="stock" id="rdStock">
+          <span class="label">股票代號：</span></label>
+        <div class="ac-wrap">
+          <input type="text" id="lkCode" placeholder="輸入代號或名稱，例 2330" autocomplete="off">
+          <div class="ac-list" id="lkList" hidden></div>
+        </div>
+        <button type="button" class="primary" id="lkGo" hidden>查詢</button>
+      </div>
+      <div class="group">
         <span class="label">公告日期：</span>
         <label><input type="radio" name="period" value="current" checked> 當月</label>
         <label><input type="radio" name="period" value="range"> 指定年月區間</label>
         <span id="rangeBox" hidden>
-          <select id="monthFrom"></select> ～ <select id="monthTo"></select>
+          <input type="month" id="monthFrom"> ～ <input type="month" id="monthTo">
         </span>
-      </div>
-      <div class="group">
-        <span class="label">上市櫃：</span>
-        <label><input type="radio" name="market" value="" checked> 全部</label>
-        <label><input type="radio" name="market" value="上市"> 上市</label>
-        <label><input type="radio" name="market" value="上櫃"> 上櫃</label>
       </div>
       <span class="count" id="count"></span>
       <button type="button" id="btnExport">⬇ 匯出 Excel</button>
     </div>
+    <div id="lkMsg" class="msg" hidden></div>
 
     <div class="table-wrap">
       <table class="main">
@@ -70,51 +77,6 @@
         <tbody id="rows"></tbody>
       </table>
       <div id="empty" class="empty" hidden>沒有符合條件的資料</div>
-    </div>
-  </section>
-
-  <section id="tab-lookup" hidden>
-    <div class="filters">
-      <div class="group">
-        <span class="label">股票代號：</span>
-        <div class="ac-wrap">
-          <input type="text" id="lkCode" placeholder="輸入代號或名稱，例 2330" autocomplete="off">
-          <div class="ac-list" id="lkList" hidden></div>
-        </div>
-      </div>
-      <div class="group">
-        <span class="label">公告日期：</span>
-        <label><input type="radio" name="lkPeriod" value="current" checked> 當月</label>
-        <label><input type="radio" name="lkPeriod" value="range"> 指定年月區間</label>
-        <span id="lkRangeBox" hidden>
-          <input type="month" id="lkFrom"> ～ <input type="month" id="lkTo">
-        </span>
-      </div>
-      <button type="button" class="primary" id="lkGo">查詢</button>
-      <button type="button" id="lkExport" hidden>⬇ 匯出 Excel</button>
-    </div>
-    <div class="hint" style="color:var(--muted);margin:-4px 0 10px">
-      即時到觀測站查詢單一個股，不限是否已抓取過；指定區間最長 12 個月。灰色列 = 該月不符合條件。
-    </div>
-    <div id="lkMsg" class="msg"></div>
-    <div class="table-wrap" id="lkWrap" hidden>
-      <table class="main">
-        <colgroup>
-          <col style="width:12%"><col style="width:7.5%"><col style="width:5%"><col style="width:8%">
-          <col style="width:4.5%"><col style="width:9%"><col style="width:8.5%"><col style="width:7%">
-          <col style="width:8.5%"><col style="width:4.5%"><col style="width:7%"><col style="width:7%">
-        </colgroup>
-        <thead>
-          <tr>
-            <th class="nosort">公告主旨</th><th class="nosort">公告<br>日期時間</th><th class="nosort">公司<br>代號</th>
-            <th class="nosort">公司簡稱</th><th class="nosort">上市櫃</th><th class="nosort">重點摘要</th>
-            <th class="nosort">自有股數<br>(集中)<br>增加</th><th class="nosort">私募股數<br>增加</th>
-            <th class="nosort">設定質權<br>股數增加</th><th class="nosort">備註</th>
-            <th class="nosort">網頁<br>整理資料</th><th class="nosort">觀測站<br>原始資料<br>連結</th>
-          </tr>
-        </thead>
-        <tbody id="lkRows"></tbody>
-      </table>
     </div>
   </section>
 
@@ -164,11 +126,11 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="assets/config.js?v=20261207b"></script>
-<script src="assets/store.js?v=20261207b"></script>
-<script src="assets/excel.js?v=20261207b"></script>
-<script src="assets/app.js?v=20261207b"></script>
-<script src="assets/parser.js?v=20261207b"></script>
-<script src="assets/lookup.js?v=20261207b"></script>
+<script src="assets/config.js?v=20261207c"></script>
+<script src="assets/store.js?v=20261207c"></script>
+<script src="assets/excel.js?v=20261207c"></script>
+<script src="assets/app.js?v=20261207c"></script>
+<script src="assets/parser.js?v=20261207c"></script>
+<script src="assets/lookup.js?v=20261207c"></script>
 </body>
 </html>

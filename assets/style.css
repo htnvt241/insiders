@@ -151,3 +151,8 @@ table.tidy td.who { min-width: 220px; }
   table.tidy { min-width: 760px; }
   .tidy-wrap { overflow-x: auto; }
 }
+
+/* 篩選列：股票代號單選 */
+.filters .stock-pick { margin-left: 6px; }
+.filters .stock-pick .label { font-weight: 600; }
+#lkMsg { margin: -4px 0 10px; }
