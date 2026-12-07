@@ -104,5 +104,34 @@
     async unmarkViewed(recordId) {
       return updateFile(C.VIEWED_FILE, (d) => { delete d[recordId]; }, `取消已讀 ${recordId}`);
     },
+
+    // ── 個股查詢結果：每家公司一個檔案 lookup/代號.json，內容 { "11508": 整理好的資料, ... } ──
+    lookupPath: (coId) => `lookup/${coId}.json`,
+
+    // 讀取：GitHub 上的資料為主，再補上這台裝置瀏覽器裡的（例如上次存 GitHub 失敗的）
+    async loadLookup(coId) {
+      const path = this.lookupPath(coId);
+      const local = this.cached(path);
+      if (!this.hasToken()) return local;
+      try {
+        const { data } = await readFile(path);
+        for (const [k, v] of Object.entries(local)) {
+          if (!data[k] || (data[k].announce_time || "") < (v.announce_time || "")) data[k] = v;
+        }
+        safeSet(CACHE_KEY + path, JSON.stringify(data));
+        return data;
+      } catch (e) { return local; }
+    },
+
+    // 儲存：先存在這台裝置，再寫進 GitHub（沒有 token 就只存在這台裝置）
+    async saveLookup(coId, coName, recs) {
+      const path = this.lookupPath(coId);
+      const put = (d) => { for (const r of recs) d[`${r.data_year}${String(r.data_month).padStart(2, "0")}`] = r; };
+      const local = this.cached(path); put(local);
+      safeSet(CACHE_KEY + path, JSON.stringify(local));
+      if (!this.hasToken()) return false;
+      await updateFile(path, put, `個股查詢 ${coId} ${coName}`);
+      return true;
+    },
   };
 })();

@@ -5,6 +5,8 @@
   const { esc, setRecords } = window.App;
   const msg = (text, cls) => window.App.setMsg(text, cls);
   const LK_KEY = "insiders_lookup_";       // 查詢結果暫存在瀏覽器，供「網頁整理資料」頁讀取
+  // 整理規則版本：insider_parser.py / parser.js 的規則改了就把數字加 1，已存的舊結果會自動重抓
+  const RULE_VER = 1;
   let companies = null, selected = null, runId = 0;
 
   const pad = (n) => String(n).padStart(2, "0");
@@ -113,7 +115,11 @@
     const results = [];
     try {
       msg(`查詢 ${code} ${co ? co[1] : ""} 在 ${range.s} ～ ${range.e} 的公告…`);
-      const j = await workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`);
+      // 同時讀取之前存過的結果（GitHub 私人倉庫＋這台裝置）
+      const [j, saved] = await Promise.all([
+        workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`),
+        Store.loadLookup(code).catch(() => ({})),
+      ]);
       if (!alive()) return;
       const rows = (j.data || []).filter((r) => (r.AN_NAME || "").includes("內部人持股異動"));
       if (!rows.length) { msg(`${code} ${co ? co[1] : ""} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
@@ -135,30 +141,56 @@
       if (!todo.length) { msg(`${code} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
       if (/金融/.test(todo[0].industry)) { msg(`${code} 屬於金融保險業，不在分析範圍內`, "err"); return; }
 
-      let failed = 0;
-      for (let i = 0; i < todo.length; i++) {
-        const a = todo[i];
-        msg(`抓取明細 ${i + 1} / ${todo.length}：資料年月 ${a.data_year}${pad(a.data_month)}…`);
-        try {
-          const html = await workerGet(`/detail?co=${a.co_id}&y=${a.data_year}&m=${a.data_month}`);
+      let failed = 0, reused = 0;
+      const fresh = [];                                       // 這次新抓的，最後一起存起來
+      let saving = null;
+      const show = (rec) => {
+        safeSet(LK_KEY + rec.id, JSON.stringify(rec));
+        results.push(rec);
+        setRecords([...results]);
+      };
+      try {
+        for (let i = 0; i < todo.length; i++) {
+          const a = todo[i];
+          const ym = `${a.data_year}${pad(a.data_month)}`;
+          const old = saved[ym];
+          // 已存過、公告時間相同、規則版本相同 → 直接用，不連觀測站
+          if (old && old.announce_time === a.announce_time && old._ver === RULE_VER) {
+            reused++; show({ ...old, ...a, id: old.id, _href: `detail.html?lk=${encodeURIComponent(old.id)}` });
+            continue;
+          }
+          msg(`抓取明細 ${i + 1} / ${todo.length}：資料年月 ${ym}…`);
+          try {
+            const html = await workerGet(`/detail?co=${a.co_id}&y=${a.data_year}&m=${a.data_month}`);
+            if (!alive()) return;
+            const res = InsiderParser.analyze(html);
+            const rid = `${a.co_id}-${ym}`;
+            const rec = {
+              id: rid, ...a, ...res, _ver: RULE_VER,
+              src_url: `https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=${a.co_id}&year=${a.data_year}&month=${pad(a.data_month)}`,
+              _href: `detail.html?lk=${encodeURIComponent(rid)}`,
+            };
+            fresh.push(rec);
+            show(rec);
+          } catch (e) { if (!alive()) return; failed++; }
+          await new Promise((r) => setTimeout(r, 700));      // 放慢速度，避免觀測站封鎖
           if (!alive()) return;
-          const res = InsiderParser.analyze(html);
-          const rid = `${a.co_id}-${a.data_year}${pad(a.data_month)}`;
-          const rec = {
-            id: rid, ...a, ...res,
-            src_url: `https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=${a.co_id}&year=${a.data_year}&month=${pad(a.data_month)}`,
-            _href: `detail.html?lk=${encodeURIComponent(rid)}`,
-          };
-          safeSet(LK_KEY + rid, JSON.stringify(rec));
-          results.push(rec);
-          setRecords([...results]);
-        } catch (e) { if (!alive()) return; failed++; }
-        await new Promise((r) => setTimeout(r, 700));      // 放慢速度，避免觀測站封鎖
-        if (!alive()) return;
+        }
+      } finally {
+        // 就算中途換了條件，已經抓到的也存起來，下次不用重抓
+        if (fresh.length) { saving = Store.saveLookup(code, todo[0].co_name, fresh); saving.catch(() => {}); }
       }
       const n = results.filter((r) => r.conditions.length).length;
-      msg(`即時查詢完成：${code} ${todo[0].co_name} 共 ${results.length} 個月份，其中 ${n} 個月份符合條件（灰色列 = 不符合）` +
-        (failed ? `；${failed} 個月份查詢失敗，可按「查詢」再試一次` : ""), failed ? "err" : "ok");
+      const src = reused ? `（${reused} 個月份沿用已存資料，${fresh.length} 個月份重新抓取）` : "";
+      const head = `即時查詢完成：${code} ${todo[0].co_name} 共 ${results.length} 個月份，其中 ${n} 個月份符合條件${src}` +
+        (failed ? `；${failed} 個月份查詢失敗，可按「查詢」再試一次` : "");
+      msg(head + (saving ? "；儲存中…" : ""), failed ? "err" : "ok");
+      if (saving) {
+        let tail;
+        try { tail = (await saving) ? "；已存到 GitHub，其他裝置也能沿用" : "；已存在這台裝置（設定 token 後可存到 GitHub，跨裝置沿用）"; }
+        catch (e) { tail = `；存到 GitHub 失敗（${e.message}），先存在這台裝置`; }
+        if (alive()) msg(head + tail, failed ? "err" : "ok");
+      }
     } catch (e) {
       if (alive()) msg(`查詢失敗：${e.message}`, "err");
     }
