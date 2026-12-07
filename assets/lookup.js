@@ -52,19 +52,24 @@
     chooseStock();
   }
 
-  // 切換到「股票代號」單選（不會自動查詢，要按「查詢」）
+  // 切換到「股票代號」單選（當月會自動查詢；指定年月區間要按「查詢」）
   function chooseStock() {
     const rd = $("#rdStock");
     if (!rd.checked) rd.checked = true;
     window.App.refresh();
   }
 
-  // 選了個股或改了日期：先清空表格，提示按「查詢」，不連線
+  // 選了個股或改了日期：
+  //   當月 → 有股票代號就直接查詢
+  //   指定年月區間 → 先清空表格，等使用者按「查詢」才連線
   function prepare() {
     cancel();
     setRecords([]);
     const code = selected?.code || ($("#lkCode").value.trim().match(/^[0-9A-Za-z]{4,6}/) || [""])[0];
-    msg(code ? "請按「查詢」開始抓取資料" : "請輸入股票代號，從清單選取公司後按「查詢」");
+    const current = document.querySelector("input[name=period]:checked").value === "current";
+    if (code && current) { run(); return; }
+    if (code) msg("請按「查詢」開始抓取資料");
+    else msg(current ? "請輸入股票代號，從清單選取公司後會自動查詢" : "請輸入股票代號，從清單選取公司後按「查詢」");
   }
 
   // ── 查詢區間 ─────────────────────────────────────────────────────────
@@ -200,7 +205,7 @@
   $("#lkCode").addEventListener("input", () => {
     if (!$("#rdStock").checked) {                          // 開始打字就切換到「股票代號」，先清空表格
       $("#rdStock").checked = true; $("#lkGo").hidden = false;
-      cancel(); setRecords([]); msg("請從清單選取公司，再按「查詢」");
+      cancel(); setRecords([]); msg("請從清單選取公司");
     }
     showList();
   });
