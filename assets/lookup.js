@@ -50,11 +50,19 @@
     chooseStock();
   }
 
-  // 切換到「股票代號」單選，並立刻查詢
+  // 切換到「股票代號」單選（不會自動查詢，要按「查詢」）
   function chooseStock() {
     const rd = $("#rdStock");
     if (!rd.checked) rd.checked = true;
     window.App.refresh();
+  }
+
+  // 選了個股或改了日期：先清空表格，提示按「查詢」，不連線
+  function prepare() {
+    cancel();
+    setRecords([]);
+    const code = selected?.code || ($("#lkCode").value.trim().match(/^[0-9A-Za-z]{4,6}/) || [""])[0];
+    msg(code ? "請按「查詢」開始抓取資料" : "請輸入股票代號，從清單選取公司後按「查詢」");
   }
 
   // ── 查詢區間 ─────────────────────────────────────────────────────────
@@ -95,7 +103,7 @@
     setRecords([]);
     if (!C.WORKER_URL) { msg("個股查詢尚未設定（Cloudflare Worker 網址還沒填入 config.js）", "err"); return; }
     const code = selected?.code || ($("#lkCode").value.trim().match(/^[0-9A-Za-z]{4,6}/) || [""])[0].toUpperCase();
-    if (!code) { msg("請在「股票代號」輸入代號或名稱，從清單選取後會自動查詢"); $("#lkCode").focus(); return; }
+    if (!code) { msg("請輸入股票代號，從清單選取公司後按「查詢」", "err"); $("#lkCode").focus(); return; }
     const co = (await loadCompanies()).find((c) => c[0] === code);
     if (!alive()) return;
     if (co && /金融/.test(co[3])) { msg(`${code} ${co[1]} 屬於金融保險業，不在分析範圍內`, "err"); return; }
@@ -160,7 +168,7 @@
   $("#lkCode").addEventListener("input", () => {
     if (!$("#rdStock").checked) {                          // 開始打字就切換到「股票代號」，先清空表格
       $("#rdStock").checked = true; $("#lkGo").hidden = false;
-      cancel(); setRecords([]); msg("從清單選取公司後會自動查詢，或按「查詢」");
+      cancel(); setRecords([]); msg("請從清單選取公司，再按「查詢」");
     }
     showList();
   });
@@ -168,8 +176,7 @@
   $("#lkCode").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const first = $("#lkList").querySelector(".ac-item");
-      if (!$("#lkList").hidden && first && !selected) pick(first);
-      else chooseStock();
+      if (!$("#lkList").hidden && first && !selected) pick(first);   // Enter 只用來選清單，不會查詢
     }
     if (e.key === "Escape") $("#lkList").hidden = true;
   });
@@ -178,7 +185,7 @@
     if (it) { e.preventDefault(); pick(it); }
   });
   $("#lkCode").addEventListener("blur", () => setTimeout(() => ($("#lkList").hidden = true), 150));
-  $("#lkGo").addEventListener("click", chooseStock);
+  $("#lkGo").addEventListener("click", () => { $("#rdStock").checked = true; $("#lkGo").hidden = false; run(); });
 
-  window.Lookup = { run, cancel };
+  window.Lookup = { run, cancel, prepare };
 })();

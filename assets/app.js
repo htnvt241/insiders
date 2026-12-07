@@ -47,7 +47,7 @@
   async function refresh() {
     const id = ++refreshId;
     $("#lkGo").hidden = scope() !== "stock";
-    if (scope() === "stock") { window.Lookup.run(); return; }   // 指定個股：即時到觀測站查詢
+    if (scope() === "stock") { window.Lookup.prepare(); return; }   // 指定個股：等按「查詢」才連線
     window.Lookup.cancel();
     setMsg("");
     const months = selectedMonths();
