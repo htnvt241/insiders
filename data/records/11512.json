@@ -1,5 +1,59 @@
 [
  {
+  "id": "2406-11511",
+  "co_id": "2406",
+  "co_name": "國碩",
+  "market": "上市",
+  "industry": "光電業",
+  "announce_time": "115/12/08 09:06:58",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": -20000,
+   "3": 0,
+   "5": 2700000
+  },
+  "conditions": [
+   "條件03"
+  ],
+  "summary": "董(5)",
+  "tidy": [
+   {
+    "label": "董事長: 陳繼明",
+    "before": [
+     13880000,
+     11804000,
+     0,
+     5922000,
+     0
+    ],
+    "inc": [
+     0,
+     0,
+     0,
+     0,
+     2700000
+    ],
+    "dec": [
+     20000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     11784000,
+     0,
+     0,
+     8622000,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2406&year=115&month=11"
+ },
+ {
   "id": "2049-11511",
   "co_id": "2049",
   "co_name": "上銀",
