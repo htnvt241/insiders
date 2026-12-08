@@ -156,3 +156,16 @@ table.tidy td.who { min-width: 220px; }
 .filters .stock-pick { margin-left: 6px; }
 .filters .stock-pick .label { font-weight: 600; }
 #lkMsg { margin: -4px 0 10px; }
+
+/* 網頁整理資料頁：備註框 */
+table.note-box { width: 100%; border-collapse: collapse; margin-top: 14px; background: var(--card); }
+table.note-box th, table.note-box td { border: 1px solid #1f3c88; }
+table.note-box th { width: 140px; font-weight: 400; font-size: 16px; vertical-align: middle; text-align: center; }
+table.note-box td { padding: 0; }
+table.note-box textarea {
+  display: block; width: 100%; box-sizing: border-box; border: none; padding: 10px 12px; margin: 0;
+  font: inherit; line-height: 1.6; resize: vertical; overflow-y: scroll; background: transparent;
+}
+table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.note-state { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 1em; }
+.note-state.ok { color: #2e7d32; } .note-state.err { color: var(--neg); }
