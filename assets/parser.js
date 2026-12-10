@@ -112,7 +112,8 @@
       const abbrs = KEY_TITLES.filter(([full]) => titles.has(full) || (full === "大股東" && [...titles].some((t) => t.includes("大股東")))).map(([, ab]) => ab);
       if (abbrs.length) parts.push(`${abbrs.join("/")}(${types.join(",")})`);
     }
-    const tidy = persons.filter((p) => WATCH_TYPES.some((t) => p.inc[t - 1] !== 0))
+    // 網頁整理資料：本月增加或本月減少（全部 5 項）任一項不為 0 的人都列出（與 insider_parser.py 相同）
+    const tidy = persons.filter((p) => p.inc.some((v) => v !== 0) || p.dec.some((v) => v !== 0))
       .map((p) => ({ label: p.label, before: p.before, inc: p.inc, dec: p.dec, after: p.after }));
     return { net, conditions: [...conds].sort(), summary: [...new Set(parts)].join("、"), tidy };
   }

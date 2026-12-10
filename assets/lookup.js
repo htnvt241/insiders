@@ -6,7 +6,7 @@
   const msg = (text, cls) => window.App.setMsg(text, cls);
   const LK_KEY = "insiders_lookup_";       // 查詢結果暫存在瀏覽器，供「網頁整理資料」頁讀取
   // 整理規則版本：insider_parser.py / parser.js 的規則改了就把數字加 1，已存的舊結果會自動重抓
-  const RULE_VER = 1;
+  const RULE_VER = 2;                      // 2：整理資料改成列出所有增減的人
   let companies = null, selected = null, runId = 0;
 
   const pad = (n) => String(n).padStart(2, "0");

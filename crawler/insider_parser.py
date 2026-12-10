@@ -229,8 +229,9 @@ def key_summary(persons: list[dict]) -> str:
 
 
 def tidy_rows(persons: list[dict]) -> list[dict]:
-    """網頁整理資料：只留 type 1/3/5 本月增加不為 0 的人。"""
-    return [p for p in persons if any(p["inc"][t - 1] != 0 for t in WATCH_TYPES)]
+    """網頁整理資料：本月增加或本月減少（全部 5 項）任一項不為 0 的人都列出。
+    同一人身兼數職已在 merge_persons 合併成一列（身分用「/」隔開）。"""
+    return [p for p in persons if any(p["inc"]) or any(p["dec"])]
 
 
 def analyze(page_html: str) -> dict:
