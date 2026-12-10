@@ -1,5 +1,971 @@
 [
  {
+  "id": "1101-11511",
+  "co_id": "1101",
+  "co_name": "台泥",
+  "market": "上市",
+  "industry": "水泥工業",
+  "announce_time": "115/12/10 18:16:47",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 4800000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "董事: 嘉新水泥股份有限公司",
+    "before": [
+     239629776,
+     279426776,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     4800000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     284226776,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1101&year=115&month=11"
+ },
+ {
+  "id": "1795-11511",
+  "co_id": "1795",
+  "co_name": "美時",
+  "market": "上市",
+  "industry": "生技醫療業",
+  "announce_time": "115/12/10 17:12:12",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 58075,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "董(1)",
+  "tidy": [
+   {
+    "label": "董事長: Vilhelm Robert Wessman",
+    "before": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     58075,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     58075,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "副總經理: 謝明君(Gwen Hsieh)",
+    "before": [
+     0,
+     57403,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     135,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     57538,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "副總經理: 沈燁(Bjartur Shen)",
+    "before": [
+     0,
+     174951,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     1548,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     176499,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "副總經理: Vamsi Kiran Kosaraju",
+    "before": [
+     0,
+     91170,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     40520,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     131690,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1795&year=115&month=11"
+ },
+ {
+  "id": "8464-11511",
+  "co_id": "8464",
+  "co_name": "億豐",
+  "market": "上市",
+  "industry": "居家生活",
+  "announce_time": "115/12/10 16:39:47",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 70000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "董事/副總經理: 莊錫欽",
+    "before": [
+     15007047,
+     14007047,
+     5588000,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     1596000,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     85216,
+     0,
+     1596000,
+     0
+    ],
+    "after": [
+     15517831,
+     0,
+     3992000,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "董事/副總經理(莊錫欽)之配偶及未成年子女",
+    "before": [
+     0,
+     2244000,
+     3756000,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     85216,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     2158784,
+     0,
+     3756000,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "副總經理: 李浩輝",
+    "before": [
+     0,
+     430000,
+     0,
+     420000,
+     0
+    ],
+    "inc": [
+     70000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     500000,
+     0,
+     0,
+     420000,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8464&year=115&month=11"
+ },
+ {
+  "id": "2206-11511",
+  "co_id": "2206",
+  "co_name": "三陽工業",
+  "market": "上市",
+  "industry": "汽車工業",
+  "announce_time": "115/12/10 15:15:34",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 0,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件03"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "副董事長/常務董事/董事: 千景投資股份有限公司",
+    "before": [
+     29181000,
+     29181000,
+     0,
+     19717000,
+     0
+    ],
+    "inc": [
+     0,
+     0,
+     0,
+     0,
+     5393000
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     5393000
+    ],
+    "after": [
+     29181000,
+     0,
+     0,
+     19717000,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2206&year=115&month=11"
+ },
+ {
+  "id": "6173-11511",
+  "co_id": "6173",
+  "co_name": "信昌電",
+  "market": "上櫃",
+  "industry": "電子零組件業",
+  "announce_time": "115/12/10 14:47:01",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 3000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "總經理: 陳淳學",
+    "before": [
+     0,
+     18819,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     20000,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     38819,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "副總經理: 林文科",
+    "before": [
+     0,
+     210502,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     23339,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     233841,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "協理: 蔣建文",
+    "before": [
+     0,
+     57257,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     3000,
+     21562,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     81819,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "經理/財務部門主管/會計部門主管: 羅夏盈",
+    "before": [
+     0,
+     125686,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     16000,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     141686,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6173&year=115&month=11"
+ },
+ {
+  "id": "1605-11511",
+  "co_id": "1605",
+  "co_name": "華新",
+  "market": "上市",
+  "industry": "電器電纜",
+  "announce_time": "115/12/10 13:45:03",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 1000000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "董事: 華邦電子股份有限公司",
+    "before": [
+     270000782,
+     273000782,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     1000000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     274000782,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1605&year=115&month=11"
+ },
+ {
+  "id": "3037-11511",
+  "co_id": "3037",
+  "co_name": "欣興",
+  "market": "上市",
+  "industry": "電子零組件業",
+  "announce_time": "115/12/10 13:42:25",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 9000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "總(1)",
+  "tidy": [
+   {
+    "label": "董事(聯華電子股份有限公司)之法人代表人(馬光華)之配偶及未成年子女/總經理(馬光華)之配偶及未成年子女",
+    "before": [
+     0,
+     46000,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     3000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     43000,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "總經理: 楊筑華",
+    "before": [
+     0,
+     543270,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     12000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     555270,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "副總經理(程世偉)之配偶及未成年子女",
+    "before": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     1000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     1000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3037&year=115&month=11"
+ },
+ {
+  "id": "2330-11511",
+  "co_id": "2330",
+  "co_name": "台積電",
+  "market": "上市",
+  "industry": "半導體業",
+  "announce_time": "115/12/10 13:35:27",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 6000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "副總經理(魯立忠)之配偶及未成年子女",
+    "before": [
+     0,
+     15000,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     5000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     20000,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "副總經理: 袁立本",
+    "before": [
+     0,
+     7000,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     1000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     8000,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2330&year=115&month=11"
+ },
+ {
+  "id": "2637-11511",
+  "co_id": "2637",
+  "co_name": "慧洋-KY",
+  "market": "上市",
+  "industry": "航運業",
+  "announce_time": "115/12/10 11:40:19",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 71000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "",
+  "tidy": [
+   {
+    "label": "董事(金洲投資有限公司)之法人代表人: 陳明上",
+    "before": [
+     0,
+     563330,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     70000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     633330,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "協理: 張力夫",
+    "before": [
+     0,
+     7351,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     1000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     8351,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2637&year=115&month=11"
+ },
+ {
+  "id": "5469-11511",
+  "co_id": "5469",
+  "co_name": "瀚宇博",
+  "market": "上市",
+  "industry": "電子零組件業",
+  "announce_time": "115/12/10 11:39:37",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 6838000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "大(1)",
+  "tidy": [
+   {
+    "label": "大股東: 華新麗華股份有限公司",
+    "before": [
+     0,
+     66579635,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     6838000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     73417635,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5469&year=115&month=11"
+ },
+ {
+  "id": "2908-11511",
+  "co_id": "2908",
+  "co_name": "特力",
+  "market": "上市",
+  "industry": "貿易百貨",
+  "announce_time": "115/12/10 11:10:03",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 197000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "大(1)",
+  "tidy": [
+   {
+    "label": "大股東: 秋記投資開發股份有限公司",
+    "before": [
+     0,
+     50867000,
+     0,
+     44390000,
+     0
+    ],
+    "inc": [
+     197000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     51064000,
+     0,
+     0,
+     44390000,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2908&year=115&month=11"
+ },
+ {
   "id": "2537-11511",
   "co_id": "2537",
   "co_name": "聯上發",
@@ -8748,60 +9714,6 @@
    }
   ],
   "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2520&year=115&month=11"
- },
- {
-  "id": "1101-11511",
-  "co_id": "1101",
-  "co_name": "台泥",
-  "market": "上市",
-  "industry": "水泥工業",
-  "announce_time": "115/12/07 11:43:46",
-  "subject": "115年11月內部人持股異動(事後)",
-  "data_year": 115,
-  "data_month": 11,
-  "net": {
-   "1": 4800000,
-   "3": 0,
-   "5": 0
-  },
-  "conditions": [
-   "條件01"
-  ],
-  "summary": "",
-  "tidy": [
-   {
-    "label": "董事: 嘉新水泥股份有限公司",
-    "before": [
-     239629776,
-     279426776,
-     0,
-     0,
-     0
-    ],
-    "inc": [
-     4800000,
-     0,
-     0,
-     0,
-     0
-    ],
-    "dec": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "after": [
-     284226776,
-     0,
-     0,
-     0,
-     0
-    ]
-   }
-  ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1101&year=115&month=11"
  },
  {
   "id": "6218-11511",
