@@ -1,5 +1,59 @@
 [
  {
+  "id": "2537-11511",
+  "co_id": "2537",
+  "co_name": "聯上發",
+  "market": "上市",
+  "industry": "建材營造",
+  "announce_time": "115/12/10 09:37:25",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": -178000,
+   "3": 0,
+   "5": 500000
+  },
+  "conditions": [
+   "條件03"
+  ],
+  "summary": "大(5)",
+  "tidy": [
+   {
+    "label": "董事長法人代表人利用他人名義持有者/董事/董事法人代表人利用他人名義持有者/大股東(蘇永義)利用他人名義持有者: 聯捷建設有限公司",
+    "before": [
+     9122546,
+     9122546,
+     0,
+     4750000,
+     0
+    ],
+    "inc": [
+     0,
+     0,
+     0,
+     0,
+     750000
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     9122546,
+     0,
+     0,
+     5500000,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2537&year=115&month=11"
+ },
+ {
   "id": "6129-11511",
   "co_id": "6129",
   "co_name": "普誠",
