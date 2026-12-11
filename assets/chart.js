@@ -325,9 +325,14 @@
   }
 
   // ── 畫圖 ─────────────────────────────────────────────────────────────
-  const W = 1000, X0 = 62, X1 = 930;
-  const Y = { legend: 18, boxTop: 34, boxH: 40, pTop: 96, pBot: 300, bBoxTop: 312, bTop: 376, bBot: 470, xLab: 500, yLab: 518 };
-  const H = 528;
+  // 圖的寬度跟著畫面寬度走（1 個座標單位 = 1 個像素），字才不會被放大；高度固定，和 toalpha 差不多
+  const MIN_W = 760;                                     // 比這窄的畫面才整張等比例縮小
+  let W = 1000, X0 = 70, X1 = 905;
+  const Y = { legend: 22, boxTop: 36, boxH: 50, pTop: 106, pBot: 302, bBoxTop: 316, bTop: 392, bBot: 474, xLab: 498, yLab: 522 };
+  const H = 530;
+  // 估計文字寬度（中文字約 1 個字高、英數約 0.6 個字高），太寬時壓縮到框框寬度內
+  const textW = (t, size) => [...t].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? size : size * 0.6), 0);
+  const fit = (t, size, max) => (textW(t, size) > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : "");
   const RED = "#d93a3a", GREEN = "#1f9d55", LINE = "#2b3a55", BAND = "rgba(120,130,150,.16)";
 
   function niceTicks(min, max, count) {
@@ -340,6 +345,18 @@
   }
 
   function draw(el, st) {
+    el._icSt = st;
+    W = Math.max(MIN_W, Math.floor(el.clientWidth - 26));
+    X0 = 70; X1 = W - 95;
+    if (!el._icRO && window.ResizeObserver) {             // 視窗大小改變時重畫
+      let lastW = el.clientWidth, t = null;
+      el._icRO = new ResizeObserver(() => {
+        if (el.hidden || Math.abs(el.clientWidth - lastW) < 4) return;
+        lastW = el.clientWidth; clearTimeout(t);
+        t = setTimeout(() => { if (el._icSt && !el.hidden) draw(el, el._icSt); }, 150);
+      });
+      el._icRO.observe(el);
+    }
     const n = st.end - st.start + 1, step = (X1 - X0) / (n - 1);
     const x = (i) => X0 + (i - st.start) * step;
     const months = [];
@@ -389,7 +406,7 @@
       for (const r of runs) {
         const xa = x(r.from) - step / 2, xb = x(r.to) + step / 2, xc = (xa + xb) / 2;
         svg += `<rect x="${xa}" y="${Y.pTop - 8}" width="${xb - xa}" height="${Y.bBot - Y.pTop + 8}" fill="${BAND}"/>`;
-        svg += `<text x="${xc}" y="${Y.bTop + 22}" class="ic-pend" text-anchor="middle">尚未</text><text x="${xc}" y="${Y.bTop + 38}" class="ic-pend" text-anchor="middle">申報</text>`;
+        svg += `<text x="${xc}" y="${Y.bTop + 20}" class="ic-pend" text-anchor="middle">尚未</text><text x="${xc}" y="${Y.bTop + 40}" class="ic-pend" text-anchor="middle">申報</text>`;
       }
       // 格線與股價刻度
       for (const t of ticks) {
@@ -417,7 +434,7 @@
       const boxes = (list, top) => {
         list = list.slice(0, BOXES).sort((a, b) => a.i - b.i);
         if (!list.length) return "";
-        const slot = (X1 - X0) / BOXES, bw = Math.min(176, slot - 10);
+        const slot = (X1 - X0) / BOXES, bw = Math.min(270, slot - 12);
         const startX = X0 + ((X1 - X0) - list.length * slot) / 2;
         let out = "";
         list.forEach((m, j) => {
@@ -429,8 +446,9 @@
           const ly = top ? by + Y.boxH : by;
           out += `<line x1="${cx}" y1="${ly}" x2="${px}" y2="${top ? py - rOf(m) : py + rOf(m)}" stroke="${color}" stroke-width="1" opacity=".75"/>`;
           out += `<rect x="${bx}" y="${by}" width="${bw}" height="${Y.boxH}" rx="4" class="ic-boxr" stroke="${color}"/>`;
-          out += `<text x="${cx}" y="${by + 16}" text-anchor="middle" class="ic-bt">${esc(title)}</text>`;
-          out += `<text x="${cx}" y="${by + 33}" text-anchor="middle" class="ic-bv" fill="${color}">均 ${fmtPrice(m.stat.avg || 0)}・淨${top ? "買" : "賣"} ${fmtWan(Math.abs(m.stat.netAmt))}</text>`;
+          const val = `均 ${fmtPrice(m.stat.avg || 0)}・淨${top ? "買" : "賣"} ${fmtWan(Math.abs(m.stat.netAmt))}`;
+          out += `<text x="${cx}" y="${by + 21}" text-anchor="middle" class="ic-bt"${fit(title, 16, bw - 10)}>${esc(title)}</text>`;
+          out += `<text x="${cx}" y="${by + 43}" text-anchor="middle" class="ic-bv" fill="${color}"${fit(val, 16, bw - 10)}>${val}</text>`;
         });
         return out;
       };
@@ -479,9 +497,9 @@
 
     // 圖例
     svg += `<g class="ic-legend" transform="translate(${X0 + 120},${Y.legend})">
-      <line x1="0" x2="22" y1="-4" y2="-4" stroke="${LINE}" stroke-width="2.2"/><text x="28" y="0">月底收盤</text>
-      <circle cx="112" cy="-4" r="6" fill="${RED}"/><circle cx="127" cy="-4" r="6" fill="${GREEN}"/><text x="140" y="0">內部人淨買／淨賣（圓越大金額越大）</text>
-      <rect x="420" y="-11" width="10" height="14" fill="${RED}"/><rect x="433" y="-11" width="10" height="14" fill="${GREEN}"/><text x="450" y="0">買進／賣出金額</text>
+      <line x1="0" x2="22" y1="-5" y2="-5" stroke="${LINE}" stroke-width="2.2"/><text x="28" y="0">月底收盤</text>
+      <circle cx="122" cy="-5" r="6" fill="${RED}"/><circle cx="137" cy="-5" r="6" fill="${GREEN}"/><text x="150" y="0">內部人淨買／淨賣（圓越大金額越大）</text>
+      <rect x="460" y="-12" width="10" height="14" fill="${RED}"/><rect x="473" y="-12" width="10" height="14" fill="${GREEN}"/><text x="490" y="0">買進／賣出金額</text>
     </g>`;
 
     // 滑鼠感應區（每個月一條，停留 1 秒顯示細節）
