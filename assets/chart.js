@@ -2,7 +2,7 @@
 // 用法：InsiderChart.show(放圖的元素, { code, name, market, endY, endM })
 //   endY / endM 是圖的「迄」年月（西元）；超過本月會自動改成本月，「起」= 迄往前 3 年（共 37 個月）
 // 資料：
-//   月股價 → 上市問證交所（網頁可直接讀）、上櫃問櫃買中心（透過 Cloudflare Worker）；已結束的月份存到私人倉庫 price/代號.json
+//   月股價 → FinMind 一次抓完（失敗時改逐月問證交所／櫃買中心）；已結束的月份存到私人倉庫 price/代號.json
 //   內部人 → 觀測站明細（透過 Worker），和個股查詢共用私人倉庫 lookup/代號.json
 // 張數只算「自有股數(集中)」＋「私募股數」；金額 = 張數 × 當月均價（估算）
 (function () {
@@ -11,6 +11,7 @@
   const MONTHS = 36;                                     // 迄往前 36 個月，加上迄當月共 37 個月
   const BOXES = 5;                                       // 上下方框框各最多 5 個
   const HOVER_MS = 1000;                                 // 滑鼠停留多久才顯示當月細節
+  const PRICE_VER = 2;                                   // 均價算法版本：2 = 每日收盤價平均（跟 toalpha 相同）；改算法時加 1，舊的存檔會重抓
 
   // ── 小工具 ───────────────────────────────────────────────────────────
   const pad = (n) => String(n).padStart(2, "0");
@@ -52,7 +53,7 @@
   }
 
   // ── 月股價 ───────────────────────────────────────────────────────────
-  // 回傳 { close: 月底收盤, avg: 當月均價（成交金額 ÷ 成交股數） }；那個月沒有交易（例如還沒上市）回傳 { close: null }
+  // 回傳 { close: 月底收盤, avg: 當月均價（每日收盤價平均） }；那個月沒有交易（例如還沒上市）回傳 { close: null }
   async function fetchPrice(isOtc, code, i) {
     const y = yOf(i), m = mOf(i);
     let rows;
@@ -68,10 +69,9 @@
       rows = (j.data || []).map((r) => ({ vol: num(r[1]), amt: num(r[2]), close: num(r[6]) }));
     }
     rows = rows.filter((r) => r.close > 0);
-    if (!rows.length) return { close: null };
-    const vol = rows.reduce((s, r) => s + (r.vol || 0), 0), amt = rows.reduce((s, r) => s + (r.amt || 0), 0);
-    const close = rows[rows.length - 1].close;
-    return { close, avg: vol > 0 ? Math.round((amt / vol) * 100) / 100 : close };
+    if (!rows.length) return { close: null, v: PRICE_VER };
+    const avg = rows.reduce((s, r) => s + r.close, 0) / rows.length;
+    return { close: rows[rows.length - 1].close, avg: Math.round(avg * 100) / 100, v: PRICE_VER };
   }
 
   // ── 內部人：公告清單與明細 ──────────────────────────────────────────
@@ -157,7 +157,7 @@
     ]);
     if (!alive()) return;
     st.recs = saved; st.prices = prices;
-    st.msg = "向觀測站與證交所／櫃買中心確認最新資料…";
+    st.msg = "確認最新股價與申報資料…";
     redraw();
 
     // 2. 補抓缺少的股價與內部人資料（兩邊同時進行）
@@ -172,11 +172,49 @@
     redraw();
   }
 
+  // FinMind（台股開放資料平台）：一次取得一段期間的每日股價，上市、上櫃都有，網頁可以直接讀
+  async function fetchFinMind(code, fromIdx, toIdx) {
+    const s = `${yOf(fromIdx)}-${pad(mOf(fromIdx))}-01`, e = `${yOf(toIdx)}-${pad(mOf(toIdx))}-${pad(lastDay(yOf(toIdx), mOf(toIdx)))}`;
+    const res = await fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=${code}&start_date=${s}&end_date=${e}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const j = await res.json();
+    if (j.status !== 200 || !Array.isArray(j.data)) throw new Error(j.msg || "FinMind 回應異常");
+    const byMonth = {};                                    // 依月份整理：月底收盤＋每日收盤價平均 = 當月均價
+    for (const r of j.data) {
+      if (!(r.close > 0)) continue;
+      const k = r.date.slice(0, 4) + r.date.slice(5, 7);
+      const m = byMonth[k] || (byMonth[k] = { sum: 0, days: 0, close: 0, date: "" });
+      m.sum += r.close; m.days++;
+      if (r.date > m.date) { m.date = r.date; m.close = r.close; }
+    }
+    const out = {};
+    for (let i = fromIdx; i <= toIdx; i++) {
+      const m = byMonth[wKey(i)];
+      out[wKey(i)] = m ? { close: m.close, avg: Math.round((m.sum / m.days) * 100) / 100, v: PRICE_VER } : { close: null, v: PRICE_VER };
+    }
+    return out;
+  }
+
   async function loadPrices(st, isOtc, alive, redraw) {
     const fresh = {};
     let failed = 0, done = 0;
-    const need = [];
-    for (let i = st.start; i <= st.end; i++) if (!st.prices[wKey(i)] || i >= st.now) need.push(i);   // 本月股價每次重抓
+    let need = [];
+    for (let i = st.start; i <= st.end; i++) {
+      const p = st.prices[wKey(i)];
+      if (!p || p.v !== PRICE_VER || i >= st.now) need.push(i);   // 沒存過、算法舊了、或是本月（每次重抓）
+    }
+    // 先用 FinMind 一次抓完；失敗才改成逐月向證交所／櫃買中心查
+    if (need.length) {
+      try {
+        const got = await fetchFinMind(st.code, need[0], need[need.length - 1]);
+        if (!alive()) return;
+        for (const i of need) {
+          st.prices[wKey(i)] = got[wKey(i)];
+          if (i < st.now) fresh[wKey(i)] = got[wKey(i)];
+        }
+        need = [];
+      } catch (e) { /* 改用備援來源 */ }
+    }
     try {
       for (const i of need) {
         try {
@@ -422,7 +460,7 @@
     }
     svg += `<rect class="ic-hl" x="0" y="${Y.pTop - 8}" width="${step}" height="${Y.bBot - Y.pTop + 8}" fill="rgba(80,90,110,.14)" visibility="hidden" pointer-events="none"/>`;
 
-    const plain = `白線是月底收盤價；紅點是內部人當月淨買、綠點是淨賣，圓越大金額越大。上方紅框、下方綠框是淨買（淨賣）金額最大的前 ${BOXES} 個月，寫的是買（賣）最多那個人的職位、當月均價與淨額（「等 N 人」表示金額是 N 位內部人的合計）。下方柱子是每月買進（紅）與賣出（綠）的金額。張數只算「自有股數(集中)」與「私募股數」；金額 = 張數 × 當月均價，是估算值（私募的實際價格通常比市價低）。灰色區塊是觀測站還沒有申報資料的月份（內部人每月 15 日前申報上個月）。滑鼠停在某個月份上 1 秒，會顯示當月的詳細資料。`;
+    const plain = `白線是月底收盤價；紅點是內部人當月淨買、綠點是淨賣，圓越大金額越大。上方紅框、下方綠框是淨買（淨賣）金額最大的前 ${BOXES} 個月，寫的是買（賣）最多那個人的職位、當月均價與淨額（「等 N 人」表示金額是 N 位內部人的合計）。下方柱子是每月買進（紅）與賣出（綠）的金額。張數只算「自有股數(集中)」與「私募股數」；金額 = 張數 × 當月均價（每日收盤價的平均），是估算值（私募的實際價格通常比市價低）。灰色區塊是觀測站還沒有申報資料的月份（內部人每月 15 日前申報上個月）。滑鼠停在某個月份上 1 秒，會顯示當月的詳細資料。`;
     const open = el.dataset.plainOpen === "1";
     el.innerHTML = `${head}
       <div class="ic-svgwrap"><svg viewBox="0 0 ${W} ${H}" class="ic-svg" role="img" aria-label="股價 vs 內部人買賣圖">${svg}</svg><div class="ic-tip" hidden></div></div>
