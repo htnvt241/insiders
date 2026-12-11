@@ -17,7 +17,8 @@
   // ── 股票代號提示清單 ──────────────────────────────────────────────────
   async function loadCompanies() {
     if (!companies) {
-      try { companies = await (await fetch("data/companies.json?t=" + Date.now())).json(); }
+      // 公司清單很少變動：同一天只下載一次，其餘沿用瀏覽器存過的
+      try { companies = await (await fetch("data/companies.json?d=" + roc(twNow()).replace(/\//g, ""))).json(); }
       catch (e) { companies = []; }
     }
     return companies;
@@ -118,16 +119,27 @@
     try { range = getRange(); } catch (e) { msg(e.message, "err"); return; }
 
     const results = [];
+    let preview = [];                                      // 先顯示的已存月份
     try {
       msg(`查詢 ${code} ${co ? co[1] : ""} 在 ${range.s} ～ ${range.e} 的公告…`);
-      // 同時讀取之前存過的結果（GitHub 私人倉庫＋這台裝置）
-      const [j, saved] = await Promise.all([
-        workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`),
-        Store.loadLookup(code).catch(() => ({})),
-      ]);
+      // 問觀測站「有哪些公告」要 2～5 秒，所以同時先讀之前存過的結果（GitHub 私人倉庫＋這台裝置）
+      const searching = workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`);
+      searching.catch(() => {});
+      const saved = await Store.loadLookup(code).catch(() => ({}));
+      if (!alive()) return;
+      // 先把已存、而且公告日期落在查詢區間內的月份顯示出來，不必等觀測站回應
+      preview = Object.values(saved)
+        .filter((r) => r && r._ver === RULE_VER && r.announce_time && r.announce_time.slice(0, 9) >= range.s && r.announce_time.slice(0, 9) <= range.e)
+        .map((r) => ({ ...r, _href: `detail.html?lk=${encodeURIComponent(r.id)}` }));
+      if (preview.length) {
+        preview.forEach((r) => safeSet(LK_KEY + r.id, JSON.stringify(r)));
+        setRecords([...preview]);
+        msg(`先顯示已存的 ${preview.length} 個月份，同時向觀測站確認有沒有新公告或更正…`);
+      }
+      const j = await searching;
       if (!alive()) return;
       const rows = (j.data || []).filter((r) => (r.AN_NAME || "").includes("內部人持股異動"));
-      if (!rows.length) { msg(`${code} ${co ? co[1] : ""} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
+      if (!rows.length) { setRecords([]); msg(`${code} ${co ? co[1] : ""} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
 
       // 同一資料月份只保留最新一筆公告
       const byMonth = new Map();
@@ -143,8 +155,8 @@
         if (!byMonth.has(k) || byMonth.get(k).announce_time < a.announce_time) byMonth.set(k, a);
       }
       const todo = [...byMonth.values()].sort((a, b) => (a.announce_time < b.announce_time ? 1 : -1));
-      if (!todo.length) { msg(`${code} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
-      if (/金融/.test(todo[0].industry)) { msg(`${code} 屬於金融保險業，不在分析範圍內`, "err"); return; }
+      if (!todo.length) { setRecords([]); msg(`${code} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
+      if (/金融/.test(todo[0].industry)) { setRecords([]); msg(`${code} 屬於金融保險業，不在分析範圍內`, "err"); return; }
 
       let failed = 0, reused = 0;
       const fresh = [];                                       // 這次新抓的，最後一起存起來
@@ -152,7 +164,8 @@
       const show = (rec) => {
         safeSet(LK_KEY + rec.id, JSON.stringify(rec));
         results.push(rec);
-        setRecords([...results]);
+        // 還沒輪到的已存月份先留在畫面上，表格才不會一下清空、一下又出現
+        setRecords([...results, ...preview.filter((p) => !results.some((r) => r.id === p.id))]);
       };
       try {
         for (let i = 0; i < todo.length; i++) {
@@ -181,6 +194,7 @@
           await new Promise((r) => setTimeout(r, 700));      // 放慢速度，避免觀測站封鎖
           if (!alive()) return;
         }
+        setRecords([...results]);                            // 最後只留觀測站確認過的月份
       } finally {
         // 就算中途換了條件，已經抓到的也存起來，下次不用重抓
         if (fresh.length) { saving = Store.saveLookup(code, todo[0].co_name, fresh); saving.catch(() => {}); }
@@ -197,7 +211,9 @@
         if (alive()) msg(head + tail, failed ? "err" : "ok");
       }
     } catch (e) {
-      if (alive()) msg(`查詢失敗：${e.message}`, "err");
+      if (!alive()) return;
+      if (preview.length && !results.length) msg(`無法向觀測站確認最新公告（${e.message}），目前顯示的是之前存過的 ${preview.length} 個月份`, "err");
+      else msg(`查詢失敗：${e.message}`, "err");
     }
   }
 

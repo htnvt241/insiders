@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>網頁整理資料</title>
-<link rel="stylesheet" href="assets/style.css?v=20261210a">
+<link rel="stylesheet" href="assets/style.css?v=20261211a">
 </head>
 <body>
 <header class="top">
@@ -45,9 +45,9 @@
   </table>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="assets/config.js?v=20261210a"></script>
-<script src="assets/store.js?v=20261210a"></script>
-<script src="assets/excel.js?v=20261210a"></script>
+<script src="assets/config.js?v=20261211a"></script>
+<script src="assets/store.js?v=20261211a"></script>
+<script src="assets/excel.js?v=20261211a"></script>
 <script>
 (async function () {
   const $ = (s) => document.querySelector(s);
@@ -65,7 +65,10 @@
       }
     }
     else {
-      const list = await (await fetch(`data/records/${m}.json?t=${Date.now()}`, { cache: "no-store" })).json();
+      // 從總表點進來會帶資料版本 v：版本相同就沿用瀏覽器存過的檔案，不必重新下載
+      const v = q.get("v");
+      const list = await (v ? fetch(`data/records/${m}.json?v=${encodeURIComponent(v)}`)
+                            : fetch(`data/records/${m}.json?t=${Date.now()}`, { cache: "no-store" })).then((r) => r.json());
       rec = list.find((r) => r.id === id);
     }
   } catch (e) {}

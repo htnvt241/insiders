@@ -25,9 +25,18 @@
     if (!res.ok) throw new Error(res.status);
     return res.json();
   }
+  // 資料版本＝爬蟲最後更新時間。版本沒變，瀏覽器就沿用之前下載過的月份資料，不必每次重抓
+  const dataVer = () => (state.status && state.status.run_time) || "";
+  async function getCachedJSON(url) {
+    const v = dataVer();
+    if (!v) return getJSON(url);                                  // 讀不到版本時，照舊每次重抓
+    const res = await fetch(`${url}?v=${encodeURIComponent(v)}`);
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  }
   async function loadMonth(k) {
     if (!state.monthCache[k]) {
-      try { state.monthCache[k] = await getJSON(`data/records/${k}.json`); }
+      try { state.monthCache[k] = await getCachedJSON(`data/records/${k}.json`); }
       catch (e) { state.monthCache[k] = []; }
     }
     return state.monthCache[k];
@@ -95,7 +104,7 @@
   function tidyHref(r) {
     if (r._href) return r._href;
     const month = r.announce_time.slice(0, 3) + r.announce_time.slice(4, 6);
-    return `detail.html?m=${month}&id=${encodeURIComponent(r.id)}`;
+    return `detail.html?m=${month}&id=${encodeURIComponent(r.id)}&v=${encodeURIComponent(dataVer())}`;
   }
 
   function numCell(v) {
