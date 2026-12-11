@@ -26,6 +26,9 @@ DETAIL_URL = (
     "&TYPEK=all&isnew=false&co_id={co_id}&year={year}&month={month:02d}"
 )
 
+# 整理規則版本：必須和 assets/parser.js 的 RULE_VER 相同；規則改了兩邊都要加 1
+RULE_VER = 2
+
 WATCH_TYPES = (1, 3, 5)          # 只關注的 type
 THRESHOLD = 3000                 # 條件01~03 門檻
 THRESHOLD_C04 = 1000             # 條件04 門檻

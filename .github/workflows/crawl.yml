@@ -68,3 +68,22 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      # 「股價 vs 內部人買賣圖」背景預先計算：替總表裡的公司預先抓好 3 年資料（data/history）
+      # 每次最多 60 分鐘，沒做完的下次接著做；失敗不影響上面已存好的爬蟲結果
+      - name: 預先計算圖表資料
+        continue-on-error: true
+        env:
+          PYTHONUTF8: "1"
+        run: python crawler/history.py --minutes 60
+
+      - name: 存回圖表資料
+        run: |
+          git add data/history
+          if git diff --cached --quiet; then
+            echo "圖表資料沒有變動"
+          else
+            git commit -m "更新圖表資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+            git pull --rebase
+            git push
+          fi

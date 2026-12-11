@@ -132,6 +132,33 @@
     };
   }
 
+  // ── 背景預先算好的資料（GitHub Actions 每天產生 data/history/代號.json）──
+  async function loadHistory(code) {
+    try {
+      const res = await fetch(`data/history/${code}.json`, { cache: "no-cache" });   // 有變才重新下載
+      return res.ok ? await res.json() : null;
+    } catch (e) { return null; }
+  }
+  function mergeHistory(st, h) {
+    if (!h) return;
+    if (h.rule_ver === RULE_VER) {
+      for (const [k, v] of Object.entries(h.months || {})) {
+        const old = st.recs[k];
+        if (old && old._ver === RULE_VER && old.announce_time >= v.a) continue;   // 已存的比較新就用已存的
+        st.recs[k] = {
+          id: `${st.code}-${k}`, announce_time: v.a, _ver: RULE_VER, _hist: true,
+          tidy: v.t.map(([label, i1, i3, d1, d3]) => ({ label, inc: [i1, 0, i3, 0, 0], dec: [d1, 0, d3, 0, 0] })),
+        };
+      }
+    }
+    if (h.price_ver === PRICE_VER) {
+      for (const [k, v] of Object.entries(h.prices || {})) {
+        const old = st.prices[k];
+        if (!old || old.v !== PRICE_VER) st.prices[k] = { close: v.c, avg: v.a, v: PRICE_VER };
+      }
+    }
+  }
+
   // ── 狀態與流程 ───────────────────────────────────────────────────────
   let runId = 0;
   function hide(el) { runId++; if (el) { el.hidden = true; el.innerHTML = ""; } }
@@ -150,13 +177,15 @@
     const redraw = () => { if (alive()) draw(el, st); };
     redraw();
 
-    // 1. 先讀之前存過的（私人倉庫＋這台裝置），有資料就先畫出來
-    const [saved, prices] = await Promise.all([
+    // 1. 先讀之前存過的（私人倉庫＋這台裝置）和背景預先算好的（data/history），有資料就先畫出來
+    const [saved, prices, hist] = await Promise.all([
       Store.loadLookup(opts.code).catch(() => ({})),
       Store.loadPrices(opts.code).catch(() => ({})),
+      loadHistory(opts.code),
     ]);
     if (!alive()) return;
     st.recs = saved; st.prices = prices;
+    mergeHistory(st, hist);
     st.msg = "確認最新股價與申報資料…";
     redraw();
 
