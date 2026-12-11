@@ -5,8 +5,8 @@
   const { esc, setRecords } = window.App;
   const msg = (text, cls) => window.App.setMsg(text, cls);
   const LK_KEY = "insiders_lookup_";       // 查詢結果暫存在瀏覽器，供「網頁整理資料」頁讀取
-  // 整理規則版本：insider_parser.py / parser.js 的規則改了就把數字加 1，已存的舊結果會自動重抓
-  const RULE_VER = 2;                      // 2：整理資料改成列出所有增減的人
+  // 整理規則版本放在 parser.js（InsiderParser.RULE_VER），圖表也共用
+  const RULE_VER = window.InsiderParser.RULE_VER;
   let companies = null, selected = null, runId = 0;
 
   const pad = (n) => String(n).padStart(2, "0");
@@ -103,9 +103,19 @@
   }
 
   // ── 查詢 ─────────────────────────────────────────────────────────────
-  function cancel() { runId++; }
+  function cancel() { runId++; window.InsiderChart.hide($("#chartBox")); }
 
+  // 查詢：先跑表格（觀測站公告＋整理資料），完成後再畫「股價 vs 內部人買賣圖」
+  let chartReq = null;
   async function run() {
+    chartReq = null;
+    await runTable();
+    const req = chartReq;
+    if (req && req.id === runId && window.App.scope() === "stock") window.InsiderChart.show($("#chartBox"), req);
+  }
+
+  async function runTable() {
+    window.InsiderChart.hide($("#chartBox"));
     const id = ++runId;                                    // 使用者換條件時，舊的查詢結果就丟掉
     const alive = () => id === runId && window.App.scope() === "stock";
     setRecords([]);
@@ -117,6 +127,12 @@
     if (co && /金融/.test(co[3])) { msg(`${code} ${co[1]} 屬於金融保險業，不在分析範圍內`, "err"); return; }
     let range;
     try { range = getRange(); } catch (e) { msg(e.message, "err"); return; }
+    // 圖的「迄」：當月 → 本月；指定區間 → 迄年月往後一年（超過本月時，圖表會自動改成本月）
+    {
+      const now = twNow(), cur = document.querySelector("input[name=period]:checked").value === "current";
+      const [ty, tm] = cur ? [now.getFullYear(), now.getMonth() + 1] : $("#monthTo").value.split("-").map(Number);
+      chartReq = { id, code, name: co ? co[1] : "", market: co ? co[2] : "", endY: cur ? ty : ty + 1, endM: tm };
+    }
 
     const results = [];
     let preview = [];                                      // 先顯示的已存月份
@@ -156,7 +172,7 @@
       }
       const todo = [...byMonth.values()].sort((a, b) => (a.announce_time < b.announce_time ? 1 : -1));
       if (!todo.length) { setRecords([]); msg(`${code} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
-      if (/金融/.test(todo[0].industry)) { setRecords([]); msg(`${code} 屬於金融保險業，不在分析範圍內`, "err"); return; }
+      if (/金融/.test(todo[0].industry)) { chartReq = null; setRecords([]); msg(`${code} 屬於金融保險業，不在分析範圍內`, "err"); return; }
 
       let failed = 0, reused = 0;
       const fresh = [];                                       // 這次新抓的，最後一起存起來

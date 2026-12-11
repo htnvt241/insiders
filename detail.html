@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>網頁整理資料</title>
-<link rel="stylesheet" href="assets/style.css?v=20261211a">
+<link rel="stylesheet" href="assets/style.css?v=20261211b">
 </head>
 <body>
 <header class="top">
@@ -43,11 +43,16 @@
       <td><textarea id="noteArea" placeholder="在這裡輸入備註…（打字會自動儲存）"></textarea></td>
     </tr>
   </table>
+
+  <!-- 股價 vs 內部人買賣圖（放在備註下面） -->
+  <div id="chartBox" hidden></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="assets/config.js?v=20261211a"></script>
-<script src="assets/store.js?v=20261211a"></script>
-<script src="assets/excel.js?v=20261211a"></script>
+<script src="assets/config.js?v=20261211b"></script>
+<script src="assets/store.js?v=20261211b"></script>
+<script src="assets/excel.js?v=20261211b"></script>
+<script src="assets/parser.js?v=20261211b"></script>
+<script src="assets/chart.js?v=20261211b"></script>
 <script>
 (async function () {
   const $ = (s) => document.querySelector(s);
@@ -183,6 +188,12 @@
   $("#noteBox").hidden = false;
   fitHeight();
   window.addEventListener("resize", fitHeight);
+
+  // 股價 vs 內部人買賣圖：迄 = 這份資料的資料年月往後一年（超過本月就到本月），起 = 迄往前 3 年
+  InsiderChart.show($("#chartBox"), {
+    code: rec.co_id, name: rec.co_name, market: rec.market,
+    endY: Number(rec.data_year) + 1911 + 1, endM: Number(rec.data_month),
+  });
   await loadNote();
 
   // 開啟這頁就算已讀；可以按「標為未讀」取消

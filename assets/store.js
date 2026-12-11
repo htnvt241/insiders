@@ -133,5 +133,31 @@
       await updateFile(path, put, `個股查詢 ${coId} ${coName}`);
       return true;
     },
+
+    // ── 股價 vs 內部人買賣圖用的月股價：price/代號.json，內容 { "202511": { close, avg }, ... } ──
+    pricePath: (coId) => `price/${coId}.json`,
+
+    async loadPrices(coId) {
+      const path = this.pricePath(coId);
+      const local = this.cached(path);
+      if (!this.hasToken()) return local;
+      try {
+        const { data } = await readFile(path);
+        const merged = { ...data, ...local };
+        safeSet(CACHE_KEY + path, JSON.stringify(merged));
+        return merged;
+      } catch (e) { return local; }
+    },
+
+    // 只存已經結束的月份（股價不會再變）
+    async savePrices(coId, coName, prices) {
+      const path = this.pricePath(coId);
+      const put = (d) => Object.assign(d, prices);
+      const local = this.cached(path); put(local);
+      safeSet(CACHE_KEY + path, JSON.stringify(local));
+      if (!this.hasToken()) return false;
+      await updateFile(path, put, `月股價 ${coId} ${coName}`);
+      return true;
+    },
   };
 })();

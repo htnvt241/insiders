@@ -118,5 +118,7 @@
     return { net, conditions: [...conds].sort(), summary: [...new Set(parts)].join("、"), tidy };
   }
 
-  window.InsiderParser = { analyze };
+  // 整理規則版本：insider_parser.py / parser.js 的規則改了就把數字加 1，已存的個股查詢結果會自動重抓
+  const RULE_VER = 2;                      // 2：整理資料改成列出所有增減的人
+  window.InsiderParser = { analyze, RULE_VER };
 })();

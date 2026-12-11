@@ -2,14 +2,16 @@
  * Cloudflare Worker：替網站向公開資訊觀測站查詢單一個股的內部人持股異動
  * （瀏覽器的安全限制不允許網頁直接連到觀測站，所以由這個 Worker 代為查詢）
  *
- * 只開放兩種查詢，避免被拿去當成任意網站的代理：
+ * 只開放三種查詢，避免被拿去當成任意網站的代理：
  *   GET /search?co=2330&s=115/01/01&e=115/12/31   → 該公司在公告日期區間內的「內部人持股異動」公告清單（JSON）
  *   GET /detail?co=2330&y=115&m=11                → 該公司某資料年月的明細頁（HTML）
+ *   GET /otcprice?co=8299&y=2025&m=11             → 上櫃股票某個月的每日行情（櫃買中心，JSON）
  */
 
 // 允許呼叫這個 Worker 的網站
 const ALLOWED_ORIGINS = ["https://htnvt241.github.io", "http://localhost:8765"];
 const MOPS = "https://mopsov.twse.com.tw";
+const TPEX = "https://www.tpex.org.tw";
 const UA = "Mozilla/5.0";
 
 export default {
@@ -55,8 +57,17 @@ export default {
         if (html.includes("查詢過於頻繁")) return reply("觀測站表示查詢過於頻繁，請稍後再試", 429, cors);
         return new Response(html, { headers: { ...cors, "Content-Type": "text/html; charset=utf-8" } });
       }
+      if (url.pathname === "/otcprice") {
+        // 上櫃股票某個月的每日行情（櫃買中心不允許網頁直接讀，所以由這裡代查）
+        const y = url.searchParams.get("y") || "", m = url.searchParams.get("m") || "";
+        if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m)) return reply("年月格式錯誤", 400, cors);
+        const res = await fetch(`${TPEX}/www/zh-tw/afterTrading/tradingStock?code=${co}&date=${y}/${m.padStart(2, "0")}/01&response=json`,
+          { headers: { "User-Agent": UA } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return new Response(await res.text(), { headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
+      }
     } catch (err) {
-      return reply(`查詢觀測站失敗：${err.message}`, 502, cors);
+      return reply(`查詢失敗：${err.message}`, 502, cors);
     }
     return reply("找不到這個功能", 404, cors);
   },

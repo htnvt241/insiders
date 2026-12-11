@@ -169,3 +169,40 @@ table.note-box textarea {
 table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
 .note-state { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 1em; }
 .note-state.ok { color: #2e7d32; } .note-state.err { color: var(--neg); }
+
+/* ── 股價 vs 內部人買賣圖 ─────────────────────────────────────────── */
+.ic-box { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px 8px; margin-top: 14px; }
+.ic-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.ic-title { font-weight: 700; font-size: 15px; }
+.ic-sub { color: var(--muted); font-size: 12px; }
+.ic-state { margin-left: auto; color: var(--muted); font-size: 12px; }
+.ic-state.err { color: var(--neg); }
+.ic-sum { margin: 4px 0 2px; font-size: 13px; }
+.ic-box .up { color: #d93a3a; }
+.ic-box .down { color: #1f9d55; }
+.ic-svgwrap { position: relative; }
+.ic-svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.ic-svg text { font-size: 12px; fill: var(--text); }
+.ic-svg .ic-axis { fill: var(--muted); font-size: 12px; }
+.ic-svg .ic-year { font-weight: 700; font-size: 13px; }
+.ic-svg .ic-last { font-weight: 700; font-size: 14px; }
+.ic-svg .ic-grid { stroke: var(--line); stroke-width: 1; }
+.ic-svg .ic-grid.dash { stroke-dasharray: 3 4; }
+.ic-svg .ic-zero { stroke: #9aa5b4; stroke-width: 1; }
+.ic-svg .ic-boxr { fill: var(--card); stroke-width: 1.3; }
+.ic-svg .ic-bt { font-weight: 700; font-size: 13px; }
+.ic-svg .ic-bv { font-size: 12px; }
+.ic-svg .ic-bl { font-size: 12px; font-weight: 700; }
+.ic-svg .ic-pend { fill: var(--muted); font-size: 12px; }
+.ic-svg .ic-legend text { font-size: 13px; }
+.ic-tip {
+  position: absolute; z-index: 5; min-width: 230px; max-width: 340px; padding: 8px 10px;
+  background: #fff; border: 1px solid #b8c2d0; border-radius: 4px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  font-size: 12.5px; line-height: 1.6; pointer-events: none;
+}
+.ic-tip .muted { color: var(--muted); }
+.ic-plain { display: flex; gap: 8px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.ic-plain .ic-text { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ic-plain.open .ic-text { white-space: normal; }
+.ic-tag { background: var(--accent); color: #fff; border-radius: 3px; padding: 0 6px; font-size: 12px; flex: none; }
+.ic-more { border: none; background: none; color: var(--link); cursor: pointer; padding: 0; font-size: 12px; flex: none; }
