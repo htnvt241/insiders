@@ -33,13 +33,15 @@
     const z = shares / 1000;
     return Math.abs(z) >= 10 ? fmtInt(z) : z.toLocaleString("en-US", { maximumFractionDigits: 1 });
   };
-  const fmtWan = (amt) => (Math.round(amt / 1e4) ? `${fmtInt(amt / 1e4)}萬` : "0");
+  // 金額：1 億以上用「億」（小數 1 位，例 13.0億），其餘用「萬」
+  const fmtWan = (amt) => (Math.abs(amt) >= 1e8 ? `${(amt / 1e8).toFixed(1)}億` : Math.round(amt / 1e4) ? `${fmtInt(amt / 1e4)}萬` : "0");
   const fmtBig = (amt) => {                            // 標題列用：1 億以上用「億」
     const sign = amt > 0 ? "+" : amt < 0 ? "−" : "";
     const a = Math.abs(amt);
     return sign + (a >= 1e8 ? `${(a / 1e8).toFixed(2)} 億` : `${fmtInt(a / 1e4)} 萬`);
   };
-  const fmtPrice = (v) => (v >= 100 ? fmtInt(v) : v.toLocaleString("en-US", { maximumFractionDigits: 2 }));
+  // 股價：100 元以上取整數，以下小數 1 位（跟 toalpha 相同，例 75.6、61）
+  const fmtPrice = (v) => (v >= 100 ? fmtInt(v) : v.toLocaleString("en-US", { maximumFractionDigits: 1 }));
 
   async function workerGet(path) {
     const res = await fetch(C.WORKER_URL.replace(/\/$/, "") + path);
@@ -328,8 +330,10 @@
   // 圖的寬度跟著畫面寬度走（1 個座標單位 = 1 個像素），字才不會被放大；高度固定，和 toalpha 差不多
   const MIN_W = 760;                                     // 比這窄的畫面才整張等比例縮小
   let W = 1000, X0 = 70, X1 = 905;
-  const Y = { legend: 22, boxTop: 36, boxH: 50, pTop: 106, pBot: 302, bBoxTop: 316, bTop: 392, bBot: 474, xLab: 498, yLab: 522 };
-  const H = 530;
+  const Y = { legend: 22, boxTop: 34, boxH: 46, pTop: 100, pBot: 300, bBoxTop: 312, bTop: 384, bBot: 470, xLab: 494, yLab: 516 };
+  const H = 524;
+  const FS = 15;                                         // 圖裡的字體大小（像素），要和 style.css 的 .ic-svg text 相同
+  const MIN_SHARE = 0.05;                                // 淨額未達全圖最大淨額的 5% 就不畫框框
   // 估計文字寬度（中文字約 1 個字高、英數約 0.6 個字高），太寬時壓縮到框框寬度內
   const textW = (t, size) => [...t].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? size : size * 0.6), 0);
   const fit = (t, size, max) => (textW(t, size) > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : "");
@@ -376,7 +380,7 @@
       const from = lastReported.i - len + 1;
       let amt = 0, sh = 0;
       for (const m of reportedList) if (m.i >= from) { amt += m.stat.netAmt; sh += m.stat.net; }
-      return `<b class="${amt > 0 ? "up" : amt < 0 ? "down" : ""}">${fmtBig(amt)}</b>（${sh > 0 ? "+" : sh < 0 ? "−" : ""}${fmtZhang(Math.abs(sh))} 張）`;
+      return `<b class="${amt > 0 ? "up" : amt < 0 ? "down" : ""}">${fmtBig(amt)}</b>（${sh > 0 ? "+" : sh < 0 ? "−" : ""}${fmtInt(Math.abs(sh) / 1000)} 張）`;
     };
     const busy = [st.msg, st.priceMsg, st.insiderMsg].filter(Boolean).join("　");
     const head = `
@@ -431,25 +435,38 @@
       const rOf = (m) => 4 + 10 * Math.sqrt(Math.abs(m.stat.netAmt) / maxNet);
 
       // 框框：淨買金額前 5 名在上方、淨賣前 5 名在下方
+      // 框框：淨買金額前 5 名在上方、淨賣前 5 名在下方
+      //   ・淨額未達全圖最大淨額 5% 的月份不畫框（例如欣興有上億的賣超，幾百萬的買超就不畫）
+      //   ・框的寬度隨字數變化；放在對應月份的正上（下）方，互相擋到就往旁邊推
+      //   ・一排放不下時，先拿掉金額最小的
       const boxes = (list, top) => {
-        list = list.slice(0, BOXES).sort((a, b) => a.i - b.i);
-        if (!list.length) return "";
-        const slot = (X1 - X0) / BOXES, bw = Math.min(270, slot - 12);
-        const startX = X0 + ((X1 - X0) - list.length * slot) / 2;
-        let out = "";
-        list.forEach((m, j) => {
-          const cx = startX + slot * (j + 0.5), bx = cx - bw / 2, by = top ? Y.boxTop : Y.bBoxTop;
-          const color = top ? RED : GREEN;
+        const color = top ? RED : GREEN, gap = 10, L = X0 - 30, R = W - 8;
+        let items = list.filter((m) => Math.abs(m.stat.netAmt) >= maxNet * MIN_SHARE).slice(0, BOXES).map((m) => {
           const t = m.stat.top ? shortRole(splitLabel(m.stat.top.label).roles[0]) : "";
           const title = t + (m.stat.n > 1 ? ` 等 ${m.stat.n} 人` : "");
-          const px = x(m.i), py = yP(m.price.close);
-          const ly = top ? by + Y.boxH : by;
-          out += `<line x1="${cx}" y1="${ly}" x2="${px}" y2="${top ? py - rOf(m) : py + rOf(m)}" stroke="${color}" stroke-width="1" opacity=".75"/>`;
-          out += `<rect x="${bx}" y="${by}" width="${bw}" height="${Y.boxH}" rx="4" class="ic-boxr" stroke="${color}"/>`;
           const val = `均 ${fmtPrice(m.stat.avg || 0)}・淨${top ? "買" : "賣"} ${fmtWan(Math.abs(m.stat.netAmt))}`;
-          out += `<text x="${cx}" y="${by + 21}" text-anchor="middle" class="ic-bt"${fit(title, 16, bw - 10)}>${esc(title)}</text>`;
-          out += `<text x="${cx}" y="${by + 43}" text-anchor="middle" class="ic-bv" fill="${color}"${fit(val, 16, bw - 10)}>${val}</text>`;
+          const w = Math.ceil(Math.max(textW(title, FS), textW(val, FS))) + 26;
+          return { m, title, val, w: Math.min(w, R - L), px: x(m.i) };
         });
+        const total = () => items.reduce((s2, it) => s2 + it.w, 0) + gap * Math.max(0, items.length - 1);
+        while (items.length && total() > R - L) {
+          const small = items.reduce((a, b) => (Math.abs(a.m.stat.netAmt) <= Math.abs(b.m.stat.netAmt) ? a : b));
+          items = items.filter((it) => it !== small);
+        }
+        items.sort((a, b) => a.px - b.px);
+        let prev = L - gap;                                 // 由左往右：盡量放在月份正上方，不重疊
+        for (const it of items) { it.left = Math.max(it.px - it.w / 2, prev + gap); prev = it.left + it.w; }
+        let next = R + gap;                                 // 由右往左：超出右邊就往左推
+        for (const it of [...items].reverse()) { it.left = Math.min(it.left, next - gap - it.w); next = it.left; }
+        let out = "";
+        for (const it of items) {
+          const { m } = it, by = top ? Y.boxTop : Y.bBoxTop, cx = it.left + it.w / 2;
+          const py = yP(m.price.close), ly = top ? by + Y.boxH : by;
+          out += `<line x1="${cx}" y1="${ly}" x2="${it.px}" y2="${top ? py - rOf(m) : py + rOf(m)}" stroke="${color}" stroke-width="1" opacity=".75"/>`;
+          out += `<rect x="${it.left}" y="${by}" width="${it.w}" height="${Y.boxH}" rx="4" class="ic-boxr" stroke="${color}"/>`;
+          out += `<text x="${cx}" y="${by + 20}" text-anchor="middle" class="ic-bt"${fit(it.title, FS, it.w - 10)}>${esc(it.title)}</text>`;
+          out += `<text x="${cx}" y="${by + 39}" text-anchor="middle" class="ic-bv" style="fill:${color}"${fit(it.val, FS, it.w - 10)}>${it.val}</text>`;
+        }
         return out;
       };
       svg += boxes(withNet.filter((m) => m.stat.net > 0).sort((a, b) => b.stat.netAmt - a.stat.netAmt), true);
@@ -481,9 +498,9 @@
         if (!maxSellM || m.stat.sellAmt > maxSellM.stat.sellAmt) maxSellM = m;
       }
     }
-    if (maxBuyM) svg += `<text x="${x(maxBuyM.i)}" y="${y0 - maxBuyM.stat.buyAmt * k - 4}" text-anchor="middle" class="ic-bl" fill="${RED}">${fmtWan(maxBuyM.stat.buyAmt)}</text>`;
+    if (maxBuyM) svg += `<text x="${x(maxBuyM.i)}" y="${y0 - maxBuyM.stat.buyAmt * k - 4}" text-anchor="middle" class="ic-bl" style="fill:${RED}">${fmtWan(maxBuyM.stat.buyAmt)}</text>`;
     // 最大賣出金額標在柱子右邊（放下面會壓到月份數字）
-    if (maxSellM) svg += `<text x="${x(maxSellM.i) + bw / 2 + 3}" y="${Math.min(y0 + maxSellM.stat.sellAmt * k, Y.bBot) - 2}" text-anchor="start" class="ic-bl" fill="${GREEN}">${fmtWan(maxSellM.stat.sellAmt)}</text>`;
+    if (maxSellM) svg += `<text x="${x(maxSellM.i) + bw / 2 + 3}" y="${Math.min(y0 + maxSellM.stat.sellAmt * k, Y.bBot) - 2}" text-anchor="start" class="ic-bl" style="fill:${GREEN}">${fmtWan(maxSellM.stat.sellAmt)}</text>`;
     svg += `<text x="${X1 + step / 2 + 10}" y="${Y.bTop + 10}" class="ic-axis">買進 ↑</text><text x="${X1 + step / 2 + 10}" y="${Y.bBot}" class="ic-axis">賣出 ↓</text>`;
 
     // 橫軸：月份與年份
@@ -498,8 +515,8 @@
     // 圖例
     svg += `<g class="ic-legend" transform="translate(${X0 + 120},${Y.legend})">
       <line x1="0" x2="22" y1="-5" y2="-5" stroke="${LINE}" stroke-width="2.2"/><text x="28" y="0">月底收盤</text>
-      <circle cx="122" cy="-5" r="6" fill="${RED}"/><circle cx="137" cy="-5" r="6" fill="${GREEN}"/><text x="150" y="0">內部人淨買／淨賣（圓越大金額越大）</text>
-      <rect x="460" y="-12" width="10" height="14" fill="${RED}"/><rect x="473" y="-12" width="10" height="14" fill="${GREEN}"/><text x="490" y="0">買進／賣出金額</text>
+      <circle cx="116" cy="-5" r="6" fill="${RED}"/><circle cx="131" cy="-5" r="6" fill="${GREEN}"/><text x="144" y="0">內部人淨買／淨賣（圓越大金額越大）</text>
+      <rect x="436" y="-12" width="10" height="14" fill="${RED}"/><rect x="449" y="-12" width="10" height="14" fill="${GREEN}"/><text x="466" y="0">買進／賣出金額</text>
     </g>`;
 
     // 滑鼠感應區（每個月一條，停留 1 秒顯示細節）

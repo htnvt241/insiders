@@ -183,20 +183,20 @@ table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset
 .ic-box .down { color: #1f9d55; }
 .ic-svgwrap { position: relative; }
 .ic-svg { width: 100%; height: auto; display: block; font-family: inherit; }
-/* 圖裡的字：比標題「內部人買賣」（15px）大一號 */
-.ic-svg text { font-size: 16px; fill: var(--text); }
-.ic-svg .ic-axis { fill: var(--muted); font-size: 16px; }
-.ic-svg .ic-year { font-weight: 700; font-size: 16px; }
-.ic-svg .ic-last { font-weight: 700; font-size: 16px; }
+/* 圖裡的字：15px（要和 chart.js 的 FS 相同） */
+.ic-svg text { font-size: 15px; fill: var(--text); }
+.ic-svg .ic-axis { fill: var(--muted); font-size: 15px; }
+.ic-svg .ic-year { font-weight: 700; font-size: 15px; }
+.ic-svg .ic-last { font-weight: 700; font-size: 15px; }
 .ic-svg .ic-grid { stroke: var(--line); stroke-width: 1; }
 .ic-svg .ic-grid.dash { stroke-dasharray: 3 4; }
 .ic-svg .ic-zero { stroke: #9aa5b4; stroke-width: 1; }
 .ic-svg .ic-boxr { fill: var(--card); stroke-width: 1.3; }
-.ic-svg .ic-bt { font-weight: 700; font-size: 16px; }
-.ic-svg .ic-bv { font-size: 16px; }
-.ic-svg .ic-bl { font-size: 16px; font-weight: 700; }
+.ic-svg .ic-bt { font-weight: 700; font-size: 15px; }
+.ic-svg .ic-bv { font-size: 15px; }
+.ic-svg .ic-bl { font-size: 15px; font-weight: 700; }
 .ic-svg .ic-pend { fill: var(--muted); font-size: 14px; }
-.ic-svg .ic-legend text { font-size: 16px; }
+.ic-svg .ic-legend text { font-size: 15px; }
 .ic-tip {
   position: absolute; z-index: 5; min-width: 230px; max-width: 340px; padding: 8px 10px;
   background: #fff; border: 1px solid #b8c2d0; border-radius: 4px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
