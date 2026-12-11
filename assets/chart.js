@@ -435,7 +435,8 @@
       }
     }
     if (maxBuyM) svg += `<text x="${x(maxBuyM.i)}" y="${y0 - maxBuyM.stat.buyAmt * k - 4}" text-anchor="middle" class="ic-bl" fill="${RED}">${fmtWan(maxBuyM.stat.buyAmt)}</text>`;
-    if (maxSellM) svg += `<text x="${x(maxSellM.i)}" y="${y0 + maxSellM.stat.sellAmt * k + 13}" text-anchor="middle" class="ic-bl" fill="${GREEN}">${fmtWan(maxSellM.stat.sellAmt)}</text>`;
+    // 最大賣出金額標在柱子右邊（放下面會壓到月份數字）
+    if (maxSellM) svg += `<text x="${x(maxSellM.i) + bw / 2 + 3}" y="${Math.min(y0 + maxSellM.stat.sellAmt * k, Y.bBot) - 2}" text-anchor="start" class="ic-bl" fill="${GREEN}">${fmtWan(maxSellM.stat.sellAmt)}</text>`;
     svg += `<text x="${X1 + step / 2 + 10}" y="${Y.bTop + 10}" class="ic-axis">買進 ↑</text><text x="${X1 + step / 2 + 10}" y="${Y.bBot}" class="ic-axis">賣出 ↓</text>`;
 
     // 橫軸：月份與年份
