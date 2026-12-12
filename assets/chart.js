@@ -337,7 +337,17 @@
   // 估計文字寬度（中文字約 1 個字高、英數約 0.6 個字高），太寬時壓縮到框框寬度內
   const textW = (t, size) => [...t].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? size : size * 0.6), 0);
   const fit = (t, size, max) => (textW(t, size) > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : "");
-  const RED = "#d93a3a", GREEN = "#1f9d55", LINE = "#2b3a55", BAND = "rgba(120,130,150,.16)";
+  // 顏色從 style.css 的變數讀取，日間／夜間各有一套（每次畫圖時重新讀）
+  let RED, GREEN, LINE, BAND, FILL, HL, CARD;
+  function readColors() {
+    const css = getComputedStyle(document.documentElement), v = (k) => css.getPropertyValue(k).trim();
+    RED = v("--ic-red"); GREEN = v("--ic-green"); LINE = v("--ic-line"); BAND = v("--ic-band");
+    FILL = v("--ic-fill"); HL = v("--ic-hl"); CARD = v("--card");
+  }
+  // 切換日間／夜間時，畫面上的圖用新配色重畫
+  window.addEventListener("themechange", () => {
+    for (const el of document.querySelectorAll(".ic-box")) if (el._icSt && !el.hidden) draw(el, el._icSt);
+  });
 
   function niceTicks(min, max, count) {
     const span = max - min || Math.abs(max) || 1;
@@ -350,6 +360,7 @@
 
   function draw(el, st) {
     el._icSt = st;
+    readColors();
     W = Math.max(MIN_W, Math.floor(el.clientWidth - 26));
     X0 = 70; X1 = W - 95;
     if (!el._icRO && window.ResizeObserver) {             // 視窗大小改變時重畫
@@ -423,11 +434,11 @@
       // 收盤價折線＋底色
       const pts = months.filter((m) => m.price && m.price.close).map((m) => [x(m.i), yP(m.price.close)]);
       const line = pts.map((p, j) => `${j ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
-      svg += `<defs><linearGradient id="icFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a78b5" stop-opacity=".28"/><stop offset="1" stop-color="#4a78b5" stop-opacity="0"/></linearGradient></defs>`;
+      svg += `<defs><linearGradient id="icFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${FILL}" stop-opacity=".32"/><stop offset="1" stop-color="${FILL}" stop-opacity="0"/></linearGradient></defs>`;
       svg += `<path d="${line}L${pts[pts.length - 1][0]},${Y.pBot}L${pts[0][0]},${Y.pBot}Z" fill="url(#icFill)"/>`;
-      svg += `<path d="${line}" fill="none" stroke="${LINE}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      svg += `<path d="${line}" fill="none" stroke="${LINE}" stroke-width="3.2" stroke-linejoin="round"/>`;
       const lp = pts[pts.length - 1], lastClose = months.filter((m) => m.price && m.price.close).pop().price.close;
-      svg += `<circle cx="${lp[0]}" cy="${lp[1]}" r="3.5" fill="${LINE}"/><text x="${lp[0] + 8}" y="${lp[1] + 5}" class="ic-last">${fmtPrice(lastClose)}</text>`;
+      svg += `<circle cx="${lp[0]}" cy="${lp[1]}" r="4.5" fill="${LINE}"/><text x="${lp[0] + 8}" y="${lp[1] + 5}" class="ic-last">${fmtPrice(lastClose)}</text>`;
 
       // 淨買賣圓點：圓越大金額越大
       const withNet = months.filter((m) => m.stat && m.stat.net !== 0 && m.price && m.price.close);
@@ -472,7 +483,7 @@
       svg += boxes(withNet.filter((m) => m.stat.net > 0).sort((a, b) => b.stat.netAmt - a.stat.netAmt), true);
       svg += boxes(withNet.filter((m) => m.stat.net < 0).sort((a, b) => a.stat.netAmt - b.stat.netAmt), false);
       for (const m of withNet) {
-        svg += `<circle cx="${x(m.i)}" cy="${yP(m.price.close)}" r="${rOf(m).toFixed(1)}" fill="${m.stat.net > 0 ? RED : GREEN}" stroke="#fff" stroke-width="1.2"/>`;
+        svg += `<circle cx="${x(m.i)}" cy="${yP(m.price.close)}" r="${rOf(m).toFixed(1)}" fill="${m.stat.net > 0 ? RED : GREEN}" stroke="${CARD}" stroke-width="1.2"/>`;
       }
     } else if (!st.msg) {
       svg += `<text x="${(X0 + X1) / 2}" y="${(Y.pTop + Y.pBot) / 2}" text-anchor="middle" class="ic-axis">這段期間抓不到股價資料</text>`;
@@ -514,7 +525,7 @@
 
     // 圖例
     svg += `<g class="ic-legend" transform="translate(${X0 + 120},${Y.legend})">
-      <line x1="0" x2="22" y1="-5" y2="-5" stroke="${LINE}" stroke-width="2.2"/><text x="28" y="0">月底收盤</text>
+      <line x1="0" x2="22" y1="-5" y2="-5" stroke="${LINE}" stroke-width="3.2"/><text x="28" y="0">月底收盤</text>
       <circle cx="116" cy="-5" r="6" fill="${RED}"/><circle cx="131" cy="-5" r="6" fill="${GREEN}"/><text x="144" y="0">內部人淨買／淨賣（圓越大金額越大）</text>
       <rect x="436" y="-12" width="10" height="14" fill="${RED}"/><rect x="449" y="-12" width="10" height="14" fill="${GREEN}"/><text x="466" y="0">買進／賣出金額</text>
     </g>`;
@@ -523,7 +534,7 @@
     for (const m of months) {
       svg += `<rect class="ic-hit" data-i="${m.i}" x="${x(m.i) - step / 2}" y="${Y.pTop - 8}" width="${step}" height="${Y.yLab - Y.pTop + 8}" fill="transparent"/>`;
     }
-    svg += `<rect class="ic-hl" x="0" y="${Y.pTop - 8}" width="${step}" height="${Y.bBot - Y.pTop + 8}" fill="rgba(80,90,110,.14)" visibility="hidden" pointer-events="none"/>`;
+    svg += `<rect class="ic-hl" x="0" y="${Y.pTop - 8}" width="${step}" height="${Y.bBot - Y.pTop + 8}" fill="${HL}" visibility="hidden" pointer-events="none"/>`;
 
     const plain = `白線是月底收盤價；紅點是內部人當月淨買、綠點是淨賣，圓越大金額越大。上方紅框、下方綠框是淨買（淨賣）金額最大的前 ${BOXES} 個月，寫的是買（賣）最多那個人的職位、當月均價與淨額（「等 N 人」表示金額是 N 位內部人的合計）。下方柱子是每月買進（紅）與賣出（綠）的金額。張數只算「自有股數(集中)」與「私募股數」；金額 = 張數 × 當月均價（每日收盤價的平均），是估算值（私募的實際價格通常比市價低）。灰色區塊是觀測站還沒有申報資料的月份（內部人每月 15 日前申報上個月）。滑鼠停在某個月份上 1 秒，會顯示當月的詳細資料。`;
     const open = el.dataset.plainOpen === "1";

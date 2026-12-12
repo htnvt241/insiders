@@ -13,6 +13,56 @@
   --neg: #c62828;
   --accent: #1f4e79;
   --note: #e8a400;
+  /* 以下是原本寫死在各處的顏色，改成變數才能跟著日間／夜間切換 */
+  --summary: #8a4b00;
+  --dim: #9aa5b1; --dim-summary: #b9a07a;
+  --line-strong: #333333;
+  --ac-group: #1a3fd1; --hl-red: #d40000;
+  --note-off: #b9c2cc;
+  --pop-bg: #fffbe6; --pop-text: #3d3300; --pop-border: #e6c84d; --pop-meta: #8a7a33;
+  --ok: #2e7d32;
+  --th-soft: #f0f3f7;
+  --banner-bg: #fff4e5; --banner-border: #f0c27a; --banner-text: #7a4b00;
+  --tidy-th: #c5d9f1; --tidy-th-border: #9fb8d6; --hl-bg: #fff0b3; --hl-text: inherit;
+  --note-border: #1f3c88;
+  --input-bg: #ffffff;
+  /* 股價 vs 內部人買賣圖 */
+  --ic-red: #d93a3a; --ic-green: #1f9d55; --ic-line: #2b3a55; --ic-fill: #4a78b5;
+  --ic-band: rgba(120,130,150,.16); --ic-hl: rgba(80,90,110,.14); --ic-zero: #9aa5b4;
+  --tip-bg: #ffffff; --tip-border: #b8c2d0;
+}
+/* 夜間模式（預設） */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --card: #171b22;
+  --text: #e3e7ee;
+  --muted: #98a2b1;
+  --line: #2d3440;
+  --head: #1a2534;
+  --head-text: #e8edf4;
+  --stripe: #1b2029;
+  --hover: #2b2a1d;
+  --link: #6cb4ff;
+  --visited: #c39bff;
+  --neg: #ff6b6b;
+  --accent: #3b78c8;
+  --note: #f0b429;
+  --summary: #f0b45a;
+  --dim: #5f6876; --dim-summary: #8a7656;
+  --line-strong: #4a5363;
+  --ac-group: #7fa7ff; --hl-red: #ff6b6b;
+  --note-off: #4d5664;
+  --pop-bg: #2a2716; --pop-text: #f1e7b8; --pop-border: #7a6a2a; --pop-meta: #b8a865;
+  --ok: #4cc27a;
+  --th-soft: #1e2530;
+  --banner-bg: #2b2214; --banner-border: #6b5228; --banner-text: #f0c27a;
+  --tidy-th: #1f3047; --tidy-th-border: #34496a; --hl-bg: #5a4a10; --hl-text: #fff3c4;
+  --note-border: #3d5a9e;
+  --input-bg: #0f1319;
+  --ic-red: #ff5f57; --ic-green: #2fc27a; --ic-line: #e8ecf2; --ic-fill: #5b8fd6;
+  --ic-band: rgba(160,170,190,.13); --ic-hl: rgba(200,210,230,.12); --ic-zero: #4d5664;
+  --tip-bg: #1f2530; --tip-border: #3a4352;
 }
 * { box-sizing: border-box; }
 body {
@@ -50,6 +100,7 @@ main { padding: 12px max(16px, 4vw) 40px; max-width: 1600px; margin: 0 auto; }
 button, select, input[type=text], input[type=password], textarea {
   font: inherit; color: inherit;
 }
+input[type=text], input[type=password], input[type=month], textarea { background: var(--input-bg); color: var(--text); }
 button {
   padding: 5px 12px; border: 1px solid var(--line); background: var(--card);
   border-radius: 6px; cursor: pointer;
@@ -74,45 +125,45 @@ td.c { text-align: center; }
 td.num.neg { color: var(--neg); }
 td.subject { font-size: 13px; }
 td.time { font-size: 13px; line-height: 1.3; text-align: center; }
-td.summary { font-weight: 600; color: #8a4b00; }
+td.summary { font-weight: 600; color: var(--summary); }
 a { color: var(--link); }
 a.tidy.viewed { color: var(--visited); }
 a.tidy.viewed::after { content: " ✓"; }
 .empty { padding: 30px; text-align: center; color: var(--muted); }
 
-table.main tbody tr.dim td { color: #9aa5b1; }
-table.main tbody tr.dim td.summary { color: #b9a07a; }
+table.main tbody tr.dim td { color: var(--dim); }
+table.main tbody tr.dim td.summary { color: var(--dim-summary); }
 
 /* 個股查詢：股票代號提示清單 */
 .ac-wrap { position: relative; }
 .ac-wrap input { width: 230px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .ac-list {
   position: absolute; z-index: 40; top: 100%; left: 0; margin-top: 2px; width: 290px; max-height: 320px; overflow-y: auto;
-  background: var(--card); border: 1px solid #333; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.18);
 }
-.ac-group { padding: 6px 8px 3px; color: #1a3fd1; font-weight: 700; }
+.ac-group { padding: 6px 8px 3px; color: var(--ac-group); font-weight: 700; }
 .ac-item { padding: 5px 8px; cursor: pointer; }
 .ac-item:hover { background: var(--hover); }
-.ac-item .hl { color: #d40000; }
+.ac-item .hl { color: var(--hl-red); }
 .ac-none { padding: 8px; color: var(--muted); }
 input[type=month] { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 
 /* 備註 */
 .note-cell { position: relative; text-align: center; }
 .note-btn {
-  border: none; background: none; padding: 2px 6px; font-size: 16px; cursor: pointer; color: #b9c2cc;
+  border: none; background: none; padding: 2px 6px; font-size: 16px; cursor: pointer; color: var(--note-off);
 }
 .note-btn.has { color: var(--note); }
 .note-pop {
   position: fixed; z-index: 50; max-width: 320px; min-width: 160px;
-  background: #fffbe6; color: #3d3300; border: 1px solid #e6c84d; border-radius: 6px;
+  background: var(--pop-bg); color: var(--pop-text); border: 1px solid var(--pop-border); border-radius: 6px;
   box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 8px 10px; white-space: pre-wrap; font-size: 13px;
   pointer-events: none;
 }
-.note-pop .meta { color: #8a7a33; font-size: 11px; margin-top: 6px; }
+.note-pop .meta { color: var(--pop-meta); font-size: 11px; margin-top: 6px; }
 
 /* 對話框 */
-dialog { border: none; border-radius: 10px; padding: 0; box-shadow: 0 10px 40px rgba(0,0,0,.3); max-width: 92vw; }
+dialog { background: var(--card); color: var(--text); border: none; border-radius: 10px; padding: 0; box-shadow: 0 10px 40px rgba(0,0,0,.3); max-width: 92vw; }
 dialog::backdrop { background: rgba(0,0,0,.35); }
 dialog .dlg { padding: 16px 18px; width: 460px; max-width: 92vw; }
 dialog h3 { margin: 0 0 10px; font-size: 16px; }
@@ -123,14 +174,14 @@ dialog .actions .left { margin-right: auto; }
 dialog .hint { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.5; }
 .msg { margin-top: 8px; font-size: 13px; }
 .msg.err { color: var(--neg); }
-.msg.ok { color: #2e7d32; }
+.msg.ok { color: var(--ok); }
 
 /* 進度頁 */
 table.status { border-collapse: collapse; background: var(--card); border: 1px solid var(--line); min-width: 420px; }
 table.status th, table.status td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; }
-table.status th { background: #f0f3f7; width: 190px; }
+table.status th { background: var(--th-soft); width: 190px; }
 
-.banner { background: #fff4e5; border: 1px solid #f0c27a; color: #7a4b00; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
+.banner { background: var(--banner-bg); border: 1px solid var(--banner-border); color: var(--banner-text); padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
 
 /* 網頁整理資料頁 */
 .detail-head { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
@@ -138,11 +189,11 @@ table.status th { background: #f0f3f7; width: 190px; }
 .detail-head .kv { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); }
 .detail-head .kv b { color: var(--text); font-weight: 600; }
 table.tidy { border-collapse: collapse; width: 100%; background: var(--card); }
-table.tidy th { background: #c5d9f1; padding: 6px 8px; border: 1px solid #9fb8d6; font-weight: 600; line-height: 1.45; text-align: left; }
+table.tidy th { background: var(--tidy-th); padding: 6px 8px; border: 1px solid var(--tidy-th-border); font-weight: 600; line-height: 1.45; text-align: left; }
 table.tidy th.center { text-align: center; }
 table.tidy td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: middle; }
 table.tidy td.nums { text-align: right; line-height: 1.55; font-variant-numeric: tabular-nums; white-space: nowrap; }
-table.tidy td.nums .hl { background: #fff0b3; font-weight: 700; padding: 0 3px; border-radius: 3px; }
+table.tidy td.nums .hl { background: var(--hl-bg); color: var(--hl-text); font-weight: 700; padding: 0 3px; border-radius: 3px; }
 table.tidy td.who { min-width: 220px; }
 
 @media (max-width: 900px) {
@@ -160,7 +211,7 @@ table.tidy td.who { min-width: 220px; }
 
 /* 網頁整理資料頁：備註框 */
 table.note-box { width: 100%; border-collapse: collapse; margin-top: 14px; background: var(--card); }
-table.note-box th, table.note-box td { border: 1px solid #1f3c88; }
+table.note-box th, table.note-box td { border: 1px solid var(--note-border); }
 table.note-box th { width: 140px; font-weight: 400; font-size: 16px; vertical-align: middle; text-align: center; }
 table.note-box td { padding: 0; }
 table.note-box textarea {
@@ -169,7 +220,7 @@ table.note-box textarea {
 }
 table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
 .note-state { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 1em; }
-.note-state.ok { color: #2e7d32; } .note-state.err { color: var(--neg); }
+.note-state.ok { color: var(--ok); } .note-state.err { color: var(--neg); }
 
 /* ── 股價 vs 內部人買賣圖 ─────────────────────────────────────────── */
 .ic-box { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px 8px; margin-top: 14px; }
@@ -179,8 +230,8 @@ table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset
 .ic-state { margin-left: auto; color: var(--muted); font-size: 12px; }
 .ic-state.err { color: var(--neg); }
 .ic-sum { margin: 4px 0 2px; font-size: 13px; }
-.ic-box .up { color: #d93a3a; }
-.ic-box .down { color: #1f9d55; }
+.ic-box .up { color: var(--ic-red); }
+.ic-box .down { color: var(--ic-green); }
 .ic-svgwrap { position: relative; }
 .ic-svg { width: 100%; height: auto; display: block; font-family: inherit; }
 /* 圖裡的字：15px（要和 chart.js 的 FS 相同） */
@@ -190,7 +241,7 @@ table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset
 .ic-svg .ic-last { font-weight: 700; font-size: 15px; }
 .ic-svg .ic-grid { stroke: var(--line); stroke-width: 1; }
 .ic-svg .ic-grid.dash { stroke-dasharray: 3 4; }
-.ic-svg .ic-zero { stroke: #9aa5b4; stroke-width: 1; }
+.ic-svg .ic-zero { stroke: var(--ic-zero); stroke-width: 1; }
 .ic-svg .ic-boxr { fill: var(--card); stroke-width: 1.3; }
 .ic-svg .ic-bt { font-weight: 700; font-size: 15px; }
 .ic-svg .ic-bv { font-size: 15px; }
@@ -199,7 +250,7 @@ table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset
 .ic-svg .ic-legend text { font-size: 15px; }
 .ic-tip {
   position: absolute; z-index: 5; min-width: 230px; max-width: 340px; padding: 8px 10px;
-  background: #fff; border: 1px solid #b8c2d0; border-radius: 4px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  background: var(--tip-bg); color: var(--text); border: 1px solid var(--tip-border); border-radius: 4px; box-shadow: 0 3px 10px rgba(0,0,0,.25);
   font-size: 12.5px; line-height: 1.6; pointer-events: none;
 }
 .ic-tip .muted { color: var(--muted); }
@@ -208,3 +259,13 @@ table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset
 .ic-plain.open .ic-text { white-space: normal; }
 .ic-tag { background: var(--accent); color: #fff; border-radius: 3px; padding: 0 6px; font-size: 12px; flex: none; }
 .ic-more { border: none; background: none; color: var(--link); cursor: pointer; padding: 0; font-size: 12px; flex: none; }
+
+/* 頁首右上角：日間／夜間切換按鈕 */
+header.top .theme-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(255,255,255,.08); color: inherit;
+}
+.theme-track { position: relative; width: 36px; height: 20px; border-radius: 10px; background: rgba(255,255,255,.28); }
+.theme-knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+:root[data-theme="dark"] .theme-knob { left: 18px; }
+.theme-text { font-size: 14px; }
