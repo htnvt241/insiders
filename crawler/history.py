@@ -2,7 +2,7 @@
 「股價 vs 內部人買賣圖」背景預先計算
 
 在 GitHub Actions 跑完爬蟲後執行：替總表（data/records）裡出現的公司，
-預先抓好最近 3 年（37 個月）的內部人買賣與月股價，存成 data/history/代號.json。
+預先抓好最近 5 年（61 個月）的內部人買賣與月股價，存成 data/history/代號.json。
 網站畫圖時先讀這個檔，就不用等觀測站。
 
 每家公司的檔案內容：
@@ -40,7 +40,7 @@ HIST_DIR = ROOT / "data" / "history"
 STATUS_FILE = ROOT / "data" / "status.json"
 
 PRICE_VER = 2            # 要和 assets/chart.js 的 PRICE_VER 相同
-MONTHS = 36              # 本月往前 36 個月，共 37 個月
+MONTHS = 60              # 本月往前 60 個月，共 61 個月（5 年）
 RESEARCH_DAYS = 3        # 距離上次查公告超過幾天才再查一次
 DELAY = (1.0, 1.5)       # 每次抓明細之間的等待秒數（避免觀測站封鎖）
 TW = timezone(timedelta(hours=8))
@@ -135,6 +135,9 @@ def update_company(co: dict, deadline: float) -> str:
         h["prices"] = {}
     h.update(co_id=co["co_id"], co_name=co["co_name"], market=co["market"], rule_ver=RULE_VER, price_ver=PRICE_VER)
     h.setdefault("months", {}); h.setdefault("prices", {}); h.setdefault("searched_to", "")
+    if h.get("span", 36) < MONTHS:                      # 以前只存 3 年 → 重新查一次完整的 5 年公告，補齊前面的月份
+        h["searched_to"] = ""
+        h["span"] = MONTHS
 
     t = now_tw()
     end_i = idx_of(t.year, t.month)
@@ -152,7 +155,7 @@ def update_company(co: dict, deadline: float) -> str:
             notes.append(f"股價失敗（{ex}）")
         time.sleep(0.5)
 
-    # 2. 內部人：查公告（第一次查 3 年，之後只查上次之後的新公告）
+    # 2. 內部人：查公告（第一次查 5 年，之後只查上次之後的新公告）
     ann_start = date((start_i + 1) // 12, (start_i + 1) % 12 + 1, 1)
     searched = roc_to_date(h["searched_to"]) if h["searched_to"] else None
     if searched and (today - searched).days < RESEARCH_DAYS:

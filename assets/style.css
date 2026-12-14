@@ -269,3 +269,12 @@ header.top .theme-btn {
 .theme-knob { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
 :root[data-theme="dark"] .theme-knob { left: 18px; }
 .theme-text { font-size: 14px; }
+
+/* 圖下方的縮圖捲軸：拖動藍色方框左右移動 */
+.ic-nav { width: 100%; height: auto; display: block; margin-top: 2px; cursor: pointer; touch-action: none; user-select: none; }
+.ic-nav .ic-nav-bg { fill: var(--stripe); stroke: var(--line); }
+.ic-nav .ic-nav-area { fill: var(--ic-fill); opacity: .22; }
+.ic-nav .ic-nav-line { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.ic-nav .ic-nav-year { fill: var(--muted); font-size: 12px; }
+.ic-nav .ic-win { fill: rgba(110,120,255,.28); stroke: #6b74ff; stroke-width: 1.5; cursor: grab; }
+.ic-nav.dragging, .ic-nav.dragging .ic-win { cursor: grabbing; }

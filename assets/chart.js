@@ -1,6 +1,7 @@
 // 股價 vs 內部人買賣圖
 // 用法：InsiderChart.show(放圖的元素, { code, name, market, endY, endM })
-//   endY / endM 是圖的「迄」年月（西元）；超過本月會自動改成本月，「起」= 迄往前 3 年（共 37 個月）
+//   endY / endM 是圖的「迄」年月（西元）；超過本月會自動改成本月，「起」= 迄往前 5 年（共 61 個月）
+//   畫面一次顯示 3 年（37 個月），下方有縮圖，拖動藍色方框可以左右移動
 // 資料：
 //   月股價 → FinMind 一次抓完（失敗時改逐月問證交所／櫃買中心）；已結束的月份存到私人倉庫 price/代號.json
 //   內部人 → 觀測站明細（透過 Worker），和個股查詢共用私人倉庫 lookup/代號.json
@@ -8,7 +9,8 @@
 (function () {
   const C = window.APP_CONFIG;
   const RULE_VER = window.InsiderParser.RULE_VER;
-  const MONTHS = 36;                                     // 迄往前 36 個月，加上迄當月共 37 個月
+  const MONTHS = 60;                                     // 資料範圍：迄往前 60 個月，加上迄當月共 61 個月（5 年）
+  const VIEW = 36;                                       // 畫面一次顯示：37 個月（3 年）
   const BOXES = 5;                                       // 上下方框框各最多 5 個
   const HOVER_MS = 1000;                                 // 滑鼠停留多久才顯示當月細節
   const PRICE_VER = 2;                                   // 均價算法版本：2 = 每日收盤價平均（跟 toalpha 相同）；改算法時加 1，舊的存檔會重抓
@@ -372,8 +374,6 @@
       });
       el._icRO.observe(el);
     }
-    const n = st.end - st.start + 1, step = (X1 - X0) / (n - 1);
-    const x = (i) => X0 + (i - st.start) * step;
     const months = [];
     for (let i = st.start; i <= st.end; i++) {
       const k = rocKey(i), rec = st.recs[k], price = st.prices[wKey(i)] || null;
@@ -393,6 +393,9 @@
       for (const m of reportedList) if (m.i >= from) { amt += m.stat.netAmt; sh += m.stat.net; }
       return `<b class="${amt > 0 ? "up" : amt < 0 ? "down" : ""}">${fmtBig(amt)}</b>（${sh > 0 ? "+" : sh < 0 ? "−" : ""}${fmtInt(Math.abs(sh) / 1000)} 張）`;
     };
+    // 可視範圍：預設是最右邊（最新的 3 年）
+    const span = Math.min(VIEW, st.end - st.start);
+    if (st.vEnd == null || st.vEnd > st.end || st.vEnd - span < st.start) st.vEnd = st.end;
     const busy = [st.msg, st.priceMsg, st.insiderMsg].filter(Boolean).join("　");
     const head = `
       <div class="ic-head">
@@ -402,8 +405,13 @@
       </div>
       <div class="ic-sum">${lastReported ? `近 6 個月淨買賣 ${recent(6)}　　近 12 個月 ${recent(12)}` : "&nbsp;"}</div>`;
 
+    const renderMain = () => {
+    // 主圖只畫可視範圍內的月份；刻度、框框、柱子高度都依可視範圍計算
+    const vStart = st.vEnd - span, n = span + 1, step = (X1 - X0) / (n - 1);
+    const x = (i) => X0 + (i - vStart) * step;
+    const vis = months.filter((m) => m.i >= vStart && m.i <= st.vEnd);
     // 股價座標
-    const closes = months.filter((m) => m.price && m.price.close).map((m) => m.price.close);
+    const closes = vis.filter((m) => m.price && m.price.close).map((m) => m.price.close);
     let svg = "";
     if (closes.length) {
       const lo = Math.min(...closes), hi = Math.max(...closes), padv = (hi - lo) * 0.08 || hi * 0.05;
@@ -413,7 +421,7 @@
 
       // 尚未申報的灰色區塊（連續月份合併）
       const runs = [];
-      for (const m of months) {
+      for (const m of vis) {
         if (!m.pending) continue;
         const last = runs[runs.length - 1];
         if (last && last.to === m.i - 1) last.to = m.i; else runs.push({ from: m.i, to: m.i });
@@ -429,25 +437,24 @@
         svg += `<line x1="${X0}" x2="${X1}" y1="${yP(t)}" y2="${yP(t)}" class="ic-grid"/><text x="${X0 - 8}" y="${yP(t) + 4}" text-anchor="end" class="ic-axis">${fmtPrice(t)}</text>`;
       }
       // 年份分隔線
-      for (const m of months) if (mOf(m.i) === 1) svg += `<line x1="${x(m.i)}" x2="${x(m.i)}" y1="${Y.pTop - 8}" y2="${Y.pBot}" class="ic-grid dash"/>`;
+      for (const m of vis) if (mOf(m.i) === 1) svg += `<line x1="${x(m.i)}" x2="${x(m.i)}" y1="${Y.pTop - 8}" y2="${Y.pBot}" class="ic-grid dash"/>`;
 
       // 收盤價折線＋底色
-      const pts = months.filter((m) => m.price && m.price.close).map((m) => [x(m.i), yP(m.price.close)]);
+      const pts = vis.filter((m) => m.price && m.price.close).map((m) => [x(m.i), yP(m.price.close)]);
       const line = pts.map((p, j) => `${j ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
       svg += `<defs><linearGradient id="icFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${FILL}" stop-opacity=".32"/><stop offset="1" stop-color="${FILL}" stop-opacity="0"/></linearGradient></defs>`;
       svg += `<path d="${line}L${pts[pts.length - 1][0]},${Y.pBot}L${pts[0][0]},${Y.pBot}Z" fill="url(#icFill)"/>`;
       svg += `<path d="${line}" fill="none" stroke="${LINE}" stroke-width="3.2" stroke-linejoin="round"/>`;
-      const lp = pts[pts.length - 1], lastClose = months.filter((m) => m.price && m.price.close).pop().price.close;
+      const lp = pts[pts.length - 1], lastClose = vis.filter((m) => m.price && m.price.close).pop().price.close;
       svg += `<circle cx="${lp[0]}" cy="${lp[1]}" r="4.5" fill="${LINE}"/><text x="${lp[0] + 8}" y="${lp[1] + 5}" class="ic-last">${fmtPrice(lastClose)}</text>`;
 
       // 淨買賣圓點：圓越大金額越大
-      const withNet = months.filter((m) => m.stat && m.stat.net !== 0 && m.price && m.price.close);
+      const withNet = vis.filter((m) => m.stat && m.stat.net !== 0 && m.price && m.price.close);
       const maxNet = Math.max(1, ...withNet.map((m) => Math.abs(m.stat.netAmt)));
       const rOf = (m) => 4 + 10 * Math.sqrt(Math.abs(m.stat.netAmt) / maxNet);
 
       // 框框：淨買金額前 5 名在上方、淨賣前 5 名在下方
-      // 框框：淨買金額前 5 名在上方、淨賣前 5 名在下方
-      //   ・淨額未達全圖最大淨額 5% 的月份不畫框（例如欣興有上億的賣超，幾百萬的買超就不畫）
+      //   ・淨額未達畫面上最大淨額 5% 的月份不畫框（例如欣興有上億的賣超，幾百萬的買超就不畫）
       //   ・框的寬度隨字數變化；放在對應月份的正上（下）方，互相擋到就往旁邊推
       //   ・一排放不下時，先拿掉金額最小的
       const boxes = (list, top) => {
@@ -490,15 +497,15 @@
     }
 
     // 下方柱子：每月買進（紅、往上）與賣出（綠、往下）金額
-    const maxBuy = Math.max(0, ...months.map((m) => (m.stat ? m.stat.buyAmt : 0)));
-    const maxSell = Math.max(0, ...months.map((m) => (m.stat ? m.stat.sellAmt : 0)));
+    const maxBuy = Math.max(0, ...vis.map((m) => (m.stat ? m.stat.buyAmt : 0)));
+    const maxSell = Math.max(0, ...vis.map((m) => (m.stat ? m.stat.sellAmt : 0)));
     const total = maxBuy + maxSell;
     const y0 = total ? Y.bTop + (Y.bBot - Y.bTop) * (maxBuy / total) : (Y.bTop + Y.bBot) / 2;
     const k = total ? (Y.bBot - Y.bTop) / total : 0;
     const bw = Math.max(3, step * 0.55);
     svg += `<line x1="${X0 - step / 2}" x2="${X1 + step / 2}" y1="${y0}" y2="${y0}" class="ic-zero"/>`;
     let maxBuyM = null, maxSellM = null;
-    for (const m of months) {
+    for (const m of vis) {
       if (!m.stat) continue;
       if (m.stat.buyAmt > 0) {
         svg += `<rect x="${x(m.i) - bw / 2}" y="${y0 - m.stat.buyAmt * k}" width="${bw}" height="${m.stat.buyAmt * k}" fill="${RED}" opacity=".85"/>`;
@@ -515,11 +522,11 @@
     svg += `<text x="${X1 + step / 2 + 10}" y="${Y.bTop + 10}" class="ic-axis">買進 ↑</text><text x="${X1 + step / 2 + 10}" y="${Y.bBot}" class="ic-axis">賣出 ↓</text>`;
 
     // 橫軸：月份與年份
-    for (const m of months) {
+    for (const m of vis) {
       svg += `<text x="${x(m.i)}" y="${Y.xLab}" text-anchor="middle" class="ic-axis">${mOf(m.i)}</text>`;
       if (mOf(m.i) === 1) svg += `<text x="${x(m.i)}" y="${Y.yLab}" text-anchor="middle" class="ic-year">${yOf(m.i)}</text>`;
       // 第一個月也標年份；離下一個 1 月太近時，年份往左靠，避免和下一年重疊
-      else if (m.i === st.start) svg += `<text x="${mOf(m.i) >= 11 ? x(m.i) + 6 : x(m.i)}" y="${Y.yLab}" text-anchor="${mOf(m.i) >= 11 ? "end" : "middle"}" class="ic-year">${yOf(m.i)}</text>`;
+      else if (m.i === vStart) svg += `<text x="${mOf(m.i) >= 11 ? x(m.i) + 6 : x(m.i)}" y="${Y.yLab}" text-anchor="${mOf(m.i) >= 11 ? "end" : "middle"}" class="ic-year">${yOf(m.i)}</text>`;
     }
     svg += `<text x="${X1 + step / 2 + 8}" y="${Y.xLab}" class="ic-axis">月</text>`;
 
@@ -531,38 +538,104 @@
     </g>`;
 
     // 滑鼠感應區（每個月一條，停留 1 秒顯示細節）
-    for (const m of months) {
+    for (const m of vis) {
       svg += `<rect class="ic-hit" data-i="${m.i}" x="${x(m.i) - step / 2}" y="${Y.pTop - 8}" width="${step}" height="${Y.yLab - Y.pTop + 8}" fill="transparent"/>`;
     }
     svg += `<rect class="ic-hl" x="0" y="${Y.pTop - 8}" width="${step}" height="${Y.bBot - Y.pTop + 8}" fill="${HL}" visibility="hidden" pointer-events="none"/>`;
 
-    const plain = `白線是月底收盤價；紅點是內部人當月淨買、綠點是淨賣，圓越大金額越大。上方紅框、下方綠框是淨買（淨賣）金額最大的前 ${BOXES} 個月，寫的是買（賣）最多那個人的職位、當月均價與淨額（「等 N 人」表示金額是 N 位內部人的合計）。下方柱子是每月買進（紅）與賣出（綠）的金額。張數只算「自有股數(集中)」與「私募股數」；金額 = 張數 × 當月均價（每日收盤價的平均），是估算值（私募的實際價格通常比市價低）。灰色區塊是觀測站還沒有申報資料的月份（內部人每月 15 日前申報上個月）。滑鼠停在某個月份上 1 秒，會顯示當月的詳細資料。`;
-    const open = el.dataset.plainOpen === "1";
-    el.innerHTML = `${head}
-      <div class="ic-svgwrap"><svg viewBox="0 0 ${W} ${H}" class="ic-svg" role="img" aria-label="股價 vs 內部人買賣圖">${svg}</svg><div class="ic-tip" hidden></div></div>
-      <div class="ic-plain ${open ? "open" : ""}"><span class="ic-tag">白話</span><span class="ic-text">${plain}</span><button type="button" class="ic-more">${open ? "收合 ▴" : "展開 ▾"}</button></div>`;
-
-    // 互動
-    el.querySelector(".ic-more").onclick = () => { el.dataset.plainOpen = open ? "0" : "1"; draw(el, st); };
-    const tip = el.querySelector(".ic-tip"), hl = el.querySelector(".ic-hl"), svgEl = el.querySelector(".ic-svg");
-    let timer = null;
-    const showTip = (rect) => {
-      const m = months[+rect.dataset.i - st.start];
-      hl.setAttribute("x", rect.getAttribute("x")); hl.setAttribute("visibility", "visible");
-      tip.innerHTML = tipHtml(m, st);
-      tip.hidden = false;
-      const box = svgEl.getBoundingClientRect(), r = rect.getBoundingClientRect();
-      const left = r.left - box.left + r.width + 8;
-      tip.style.left = (left + tip.offsetWidth > box.width ? Math.max(0, r.left - box.left - tip.offsetWidth - 8) : left) + "px";
-      tip.style.top = Math.max(0, box.height * 0.32) + "px";
+    return svg;
     };
-    const hideTip = () => { clearTimeout(timer); tip.hidden = true; hl.setAttribute("visibility", "hidden"); };
-    for (const rect of el.querySelectorAll(".ic-hit")) {
-      rect.addEventListener("mouseenter", () => { clearTimeout(timer); timer = setTimeout(() => showTip(rect), HOVER_MS); });
-      rect.addEventListener("mouseleave", hideTip);
-      rect.addEventListener("click", () => { clearTimeout(timer); showTip(rect); });   // 手機：點一下就顯示
+    const plain = `白線是月底收盤價；紅點是內部人當月淨買、綠點是淨賣，圓越大金額越大。上方紅框、下方綠框是淨買（淨賣）金額最大的前 ${BOXES} 個月，寫的是買（賣）最多那個人的職位、當月均價與淨額（「等 N 人」表示金額是 N 位內部人的合計）。下方柱子是每月買進（紅）與賣出（綠）的金額。張數只算「自有股數(集中)」與「私募股數」；金額 = 張數 × 當月均價（每日收盤價的平均），是估算值（私募的實際價格通常比市價低）。灰色區塊是觀測站還沒有申報資料的月份（內部人每月 15 日前申報上個月）。滑鼠停在某個月份上 1 秒，會顯示當月的詳細資料。圖下方的縮圖是近 5 年的股價走勢，拖動藍色方框可以左右移動，看不同的 3 年；框框、刻度和柱子高度會依畫面上的 3 年重新計算，「近 6／12 個月」則固定以最近申報月份計算。`;
+    const open = el.dataset.plainOpen === "1";
+    const hasNav = st.end - st.start > span;              // 資料比 3 年長才需要下方縮圖
+    el.innerHTML = `${head}
+      <div class="ic-svgwrap"><div class="ic-main"></div><div class="ic-tip" hidden></div></div>
+      ${hasNav ? `<svg viewBox="0 0 ${W} ${NAV_H}" class="ic-nav" role="slider" aria-label="拖動藍色方框，左右移動圖表的時間範圍">${navSvg(months, st)}</svg>` : ""}
+      <div class="ic-plain ${open ? "open" : ""}"><span class="ic-tag">白話</span><span class="ic-text">${plain}</span><button type="button" class="ic-more">${open ? "收合 ▴" : "展開 ▾"}</button></div>`;
+    el.querySelector(".ic-more").onclick = () => { el.dataset.plainOpen = open ? "0" : "1"; draw(el, st); };
+
+    // 主圖（拖動縮圖時只重畫這一塊）
+    const tip = el.querySelector(".ic-tip"), mainEl = el.querySelector(".ic-main");
+    let timer = null;
+    const paintMain = () => {
+      clearTimeout(timer); tip.hidden = true;
+      mainEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ic-svg" role="img" aria-label="股價 vs 內部人買賣圖">${renderMain()}</svg>`;
+      const hl = mainEl.querySelector(".ic-hl"), svgEl = mainEl.querySelector(".ic-svg");
+      const showTip = (rect) => {
+        const m = months[+rect.dataset.i - st.start];
+        hl.setAttribute("x", rect.getAttribute("x")); hl.setAttribute("visibility", "visible");
+        tip.innerHTML = tipHtml(m, st);
+        tip.hidden = false;
+        const box = svgEl.getBoundingClientRect(), r = rect.getBoundingClientRect();
+        const left = r.left - box.left + r.width + 8;
+        tip.style.left = (left + tip.offsetWidth > box.width ? Math.max(0, r.left - box.left - tip.offsetWidth - 8) : left) + "px";
+        tip.style.top = Math.max(0, box.height * 0.32) + "px";
+      };
+      const hideTip = () => { clearTimeout(timer); tip.hidden = true; hl.setAttribute("visibility", "hidden"); };
+      for (const rect of mainEl.querySelectorAll(".ic-hit")) {
+        rect.addEventListener("mouseenter", () => { clearTimeout(timer); timer = setTimeout(() => showTip(rect), HOVER_MS); });
+        rect.addEventListener("mouseleave", hideTip);
+        rect.addEventListener("click", () => { clearTimeout(timer); showTip(rect); });   // 手機：點一下就顯示
+      }
+      svgEl.addEventListener("mouseleave", hideTip);
+    };
+    paintMain();
+
+    // 下方縮圖：拖動藍色方框（或點縮圖上任一處）改變可視範圍
+    const nav = el.querySelector(".ic-nav");
+    if (!nav) return;
+    const total = st.end - st.start, nStep = (X1 - X0) / total;
+    const win = nav.querySelector(".ic-win");
+    const placeWin = () => {
+      win.setAttribute("x", X0 + (st.vEnd - span - st.start) * nStep - nStep / 2);
+      win.setAttribute("width", span * nStep + nStep);
+    };
+    placeWin();
+    const toUnits = (ev) => { const r = nav.getBoundingClientRect(); return ((ev.clientX - r.left) / r.width) * W; };
+    let grab = null, raf = 0;
+    const moveTo = (leftX) => {                          // leftX：方框左緣的位置 → 換算成可視範圍的最後一個月
+      const vs = Math.round((leftX + nStep / 2 - X0) / nStep) + st.start;
+      const ve = Math.max(st.start + span, Math.min(st.end, vs + span));
+      if (ve === st.vEnd) return;
+      st.vEnd = ve; placeWin();
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(paintMain);
+    };
+    nav.addEventListener("pointerdown", (ev) => {
+      const ux = toUnits(ev), wx = +win.getAttribute("x"), ww = +win.getAttribute("width");
+      grab = ux >= wx && ux <= wx + ww ? ux - wx : ww / 2;    // 點在方框外：方框中心移到點的位置
+      nav.setPointerCapture(ev.pointerId);
+      nav.classList.add("dragging");
+      moveTo(ux - grab);
+      ev.preventDefault();
+    });
+    nav.addEventListener("pointermove", (ev) => { if (grab != null) moveTo(toUnits(ev) - grab); });
+    const stop = () => { grab = null; nav.classList.remove("dragging"); };
+    nav.addEventListener("pointerup", stop);
+    nav.addEventListener("pointercancel", stop);
+  }
+
+  // 下方縮圖：整段 5 年的股價走勢（灰色）、年份，以及代表目前畫面的藍色方框
+  const NAV_H = 58;
+  function navSvg(months, st) {
+    const total = st.end - st.start, nStep = (X1 - X0) / total;
+    const nx = (i) => X0 + (i - st.start) * nStep;
+    const top = 4, bot = NAV_H - 20;
+    let out = `<rect x="${X0 - nStep / 2}" y="${top}" width="${X1 - X0 + nStep}" height="${bot - top}" class="ic-nav-bg"/>`;
+    const pm = months.filter((m) => m.price && m.price.close);
+    if (pm.length) {
+      const cs = pm.map((m) => m.price.close), lo = Math.min(...cs), hi = Math.max(...cs);
+      const ny = (v) => bot - 3 - ((v - lo) / (hi - lo || 1)) * (bot - top - 8);
+      const line = pm.map((m, j) => `${j ? "L" : "M"}${nx(m.i).toFixed(1)},${ny(m.price.close).toFixed(1)}`).join("");
+      out += `<path d="${line}L${nx(pm[pm.length - 1].i)},${bot}L${nx(pm[0].i)},${bot}Z" class="ic-nav-area"/>`;
+      out += `<path d="${line}" class="ic-nav-line"/>`;
     }
-    svgEl.addEventListener("mouseleave", hideTip);
+    for (const m of months) {
+      if (mOf(m.i) !== 1) continue;
+      out += `<line x1="${nx(m.i)}" x2="${nx(m.i)}" y1="${top}" y2="${bot}" class="ic-grid dash"/>`;
+      out += `<text x="${nx(m.i)}" y="${NAV_H - 5}" text-anchor="middle" class="ic-nav-year">${yOf(m.i)}</text>`;
+    }
+    out += `<rect class="ic-win" x="0" y="${top}" width="0" height="${bot - top}" rx="3"/>`;
+    return out;
   }
 
   function tipHtml(m, st) {
