@@ -1,5 +1,59 @@
 [
  {
+  "id": "3718-11511",
+  "co_id": "3718",
+  "co_name": "中光電投控",
+  "market": "上櫃",
+  "industry": "光電業",
+  "announce_time": "115/12/16 11:34:43",
+  "subject": "115年11月內部人持股異動(事後)",
+  "data_year": 115,
+  "data_month": 11,
+  "net": {
+   "1": 2566000,
+   "3": 0,
+   "5": 0
+  },
+  "conditions": [
+   "條件01"
+  ],
+  "summary": "大(1)",
+  "tidy": [
+   {
+    "label": "大股東: 焱元投資股份有限公司",
+    "before": [
+     0,
+     38908000,
+     0,
+     0,
+     0
+    ],
+    "inc": [
+     2566000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dec": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "after": [
+     41474000,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3718&year=115&month=11"
+ },
+ {
   "id": "1101-11511",
   "co_id": "1101",
   "co_name": "台泥",
