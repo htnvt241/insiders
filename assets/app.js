@@ -99,6 +99,7 @@
       const nSii = rows.filter((r) => r.market === "上市").length;
       $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）`;
     }
+    syncStockNote();
   }
 
   function tidyHref(r) {
@@ -232,8 +233,63 @@
     $("#dlgNote").close();
   }
 
+  // ── 個股查詢：圖上方的備註框（和網頁整理資料頁一樣，直接顯示、可以編輯、自動儲存）──
+  let stockNote = null;     // { co, name, saved, timer }
+  let stockSaving = 0;
+  function setStockState(t, cls = "") { const s = $("#stockNoteState"); s.className = "note-state " + cls; s.textContent = t; }
+
+  function showStockNote(co, name) {
+    hideStockNote();
+    const area = $("#stockNoteArea");
+    stockNote = { co, name, saved: state.notes[co]?.text || "", timer: null };
+    area.value = stockNote.saved;
+    area.readOnly = !Store.hasToken();
+    area.placeholder = Store.hasToken() ? "在這裡輸入備註…（打字會自動儲存）"
+      : "這台裝置還沒設定 GitHub token，無法編輯備註（請按右上角「⚙ 設定」）";
+    setStockState("");
+    $("#stockNoteBox").hidden = false;
+  }
+
+  function hideStockNote() {
+    if (stockNote) saveStockNote();          // 換條件前，先把還沒存的內容存起來
+    stockNote = null;
+    $("#stockNoteBox").hidden = true;
+  }
+
+  function saveStockNote() {
+    const target = stockNote;
+    if (!target) return saveChain;
+    clearTimeout(target.timer);
+    const text = $("#stockNoteArea").value;
+    if (text === target.saved) return saveChain;
+    stockSaving++; setStockState("儲存中…");
+    saveChain = saveChain.then(async () => {
+      if (text === target.saved) return;
+      try {
+        state.notes = await Store.saveNote(target.co, target.name, text);
+        target.saved = text;
+        if (stockNote === target && $("#stockNoteArea").value === text)
+          setStockState(text.trim() ? "已自動儲存 ✓" : "已刪除備註 ✓", "ok");
+        render();                             // 更新表格裡的備註圖示
+      } catch (e) {
+        if (stockNote === target) setStockState("儲存失敗，請稍後再試", "err");
+      }
+    }).finally(() => { stockSaving--; });
+    return saveChain;
+  }
+
+  // 其他地方（表格的備註視窗、從 GitHub 同步）改了備註時，更新框裡的內容（使用者正在打字就不動）
+  function syncStockNote() {
+    if (!stockNote) return;
+    const area = $("#stockNoteArea");
+    if (area.readOnly && Store.hasToken()) { area.readOnly = false; area.placeholder = "在這裡輸入備註…（打字會自動儲存）"; }
+    const t = state.notes[stockNote.co]?.text || "";
+    if (area.value === stockNote.saved && t !== stockNote.saved) { area.value = t; stockNote.saved = t; }
+  }
+
   function noteUnsaved() {
-    return pendingSaves > 0 || (editing && $("#noteText").value !== editing.saved);
+    return pendingSaves > 0 || stockSaving > 0 || (editing && $("#noteText").value !== editing.saved)
+      || (stockNote && $("#stockNoteArea").value !== stockNote.saved);
   }
 
   // ── 設定 token ───────────────────────────────────────────────────────
@@ -323,10 +379,17 @@
       if (confirm("確定刪除這則備註？")) { $("#noteText").value = ""; closeNote(); }
     });
     $("#noteClose").addEventListener("click", closeNote);
+    $("#stockNoteArea").addEventListener("input", () => {
+      if (!stockNote) return;
+      clearTimeout(stockNote.timer);
+      setStockState("編輯中…");
+      stockNote.timer = setTimeout(saveStockNote, 1000);
+    });
+    $("#stockNoteArea").addEventListener("blur", saveStockNote);
     $("#dlgNote").addEventListener("cancel", (e) => { e.preventDefault(); closeNote(); });   // Esc 鍵
     $("#dlgNote").addEventListener("click", (e) => { if (e.target === $("#dlgNote")) closeNote(); }); // 點視窗外
     window.addEventListener("beforeunload", (e) => {
-      if (noteUnsaved()) { queueSave(); e.preventDefault(); e.returnValue = ""; }
+      if (noteUnsaved()) { queueSave(); saveStockNote(); e.preventDefault(); e.returnValue = ""; }
     });
 
     $("#btnExport").addEventListener("click", exportExcel);
@@ -353,7 +416,7 @@
     });
   }
 
-  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope };
+  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope, showStockNote, hideStockNote };
 
   async function init() {
     bind();

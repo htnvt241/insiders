@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>內部人持股異動</title>
-<script src="assets/theme.js?v=20261214a"></script>
-<link rel="stylesheet" href="assets/style.css?v=20261214a">
+<script src="assets/theme.js?v=20261218b"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261218b">
 </head>
 <body>
 <header class="top">
@@ -79,6 +79,13 @@
       </table>
       <div id="empty" class="empty" hidden>沒有符合條件的資料</div>
     </div>
+    <!-- 備註（只在「股票代號」查詢時顯示，放在圖的上方；和網頁整理資料頁的備註是同一份） -->
+    <table class="note-box" id="stockNoteBox" hidden>
+      <tr>
+        <th>備註<div class="note-state" id="stockNoteState"></div></th>
+        <td><textarea id="stockNoteArea" placeholder="在這裡輸入備註…（打字會自動儲存）"></textarea></td>
+      </tr>
+    </table>
     <!-- 股價 vs 內部人買賣圖（只在「股票代號」查詢時顯示） -->
     <div id="chartBox" hidden></div>
   </section>
@@ -129,12 +136,12 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="assets/config.js?v=20261214a"></script>
-<script src="assets/store.js?v=20261214a"></script>
-<script src="assets/excel.js?v=20261214a"></script>
-<script src="assets/app.js?v=20261214a"></script>
-<script src="assets/parser.js?v=20261214a"></script>
-<script src="assets/chart.js?v=20261218a"></script>
-<script src="assets/lookup.js?v=20261214a"></script>
+<script src="assets/config.js?v=20261218b"></script>
+<script src="assets/store.js?v=20261218b"></script>
+<script src="assets/excel.js?v=20261218b"></script>
+<script src="assets/app.js?v=20261218b"></script>
+<script src="assets/parser.js?v=20261218b"></script>
+<script src="assets/chart.js?v=20261218b"></script>
+<script src="assets/lookup.js?v=20261218b"></script>
 </body>
 </html>

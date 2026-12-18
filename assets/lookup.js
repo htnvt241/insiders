@@ -103,7 +103,7 @@
   }
 
   // ── 查詢 ─────────────────────────────────────────────────────────────
-  function cancel() { runId++; window.InsiderChart.hide($("#chartBox")); }
+  function cancel() { runId++; window.InsiderChart.hide($("#chartBox")); window.App.hideStockNote(); }
 
   // 查詢：先跑表格（觀測站公告＋整理資料），完成後再畫「股價 vs 內部人買賣圖」
   let chartReq = null;
@@ -111,11 +111,15 @@
     chartReq = null;
     await runTable();
     const req = chartReq;
-    if (req && req.id === runId && window.App.scope() === "stock") window.InsiderChart.show($("#chartBox"), req);
+    if (req && req.id === runId && window.App.scope() === "stock") {
+      window.App.showStockNote(req.code, req.name);          // 備註放在圖的上方
+      window.InsiderChart.show($("#chartBox"), req);
+    }
   }
 
   async function runTable() {
     window.InsiderChart.hide($("#chartBox"));
+    window.App.hideStockNote();
     const id = ++runId;                                    // 使用者換條件時，舊的查詢結果就丟掉
     const alive = () => id === runId && window.App.scope() === "stock";
     setRecords([]);
