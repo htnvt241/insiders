@@ -75,6 +75,7 @@
 
   function sortValue(r, key) {
     if (key === "n1" || key === "n3" || key === "n5") return r.net[key.slice(1)];
+    if (key === "signal") { Signals.evaluate(r); return r._signalScore; }
     return r[key] ?? "";
   }
 
@@ -112,6 +113,17 @@
     return `<td class="num${v < 0 ? " neg" : ""}">${fmt(v)}</td>`;
   }
 
+  // 多空信號標籤（規則在 assets/signals.js）
+  function signalChips(r) {
+    return Signals.evaluate(r).map((x) =>
+      `<span class="sig c-${x.color}" title="${x.side === "bull" ? "多方" : "空方"}・嚴重度 ${x.level}：${esc(x.why)}">${esc(x.name)}</span>`).join("");
+  }
+
+  // 重點摘要只在「、」後面換行，不會把「董/總(1,5)」這種項目從中間切開
+  function summaryHtml(s) {
+    return String(s ?? "").split("、").map((p) => `<span class="nw">${esc(p)}</span>`).join("、<wbr>");
+  }
+
   function rowHtml(r) {
     const [d, t] = r.announce_time.split(" ");
     const note = state.notes[r.co_id];
@@ -121,8 +133,9 @@
       <td class="time">${esc(d)}<br>${esc(t)}</td>
       <td class="c">${esc(r.co_id)}</td>
       <td>${esc(r.co_name)}</td>
+      <td class="signals">${signalChips(r)}</td>
       <td class="c">${esc(r.market)}</td>
-      <td class="summary">${esc(r.summary)}</td>
+      <td class="summary">${summaryHtml(r.summary)}</td>
       ${numCell(r.net["1"])}${numCell(r.net["3"])}${numCell(r.net["5"])}
       <td class="note-cell"><button type="button" class="note-btn${note ? " has" : ""}"
           data-co="${esc(r.co_id)}" data-name="${esc(r.co_name)}" title="">${note ? "📝" : "＋"}</button></td>
@@ -136,19 +149,20 @@
   function exportRows(list, filename, sheetName) {
     if (!window.XLSX) { alert("Excel 元件載入失敗，請重新整理頁面再試"); return; }
     const base = location.href.replace(/[^/]*$/, "").replace(/#.*$/, "");
-    const head = ["公告主旨", "公告日期時間", "公司代號", "公司簡稱", "上市櫃", "市場產業別", "觸發條件", "重點摘要",
+    const head = ["公告主旨", "公告日期時間", "公司代號", "公司簡稱", "上市櫃", "市場產業別", "觸發條件", "多空信號", "重點摘要",
       "自有股數(集中)增加", "私募股數增加", "設定質權股數增加", "備註", "網頁整理資料", "觀測站原始資料連結"];
     const rows = [head], links = [];
     list.forEach((r, i) => {
       rows.push([r.subject, r.announce_time, r.co_id, r.co_name, r.market, r.industry,
-        (r.conditions || []).join("、") || "不符合", r.summary, r.net["1"], r.net["3"], r.net["5"],
+        (r.conditions || []).join("、") || "不符合",
+        Signals.evaluate(r).map((x) => x.name).join("、"), r.summary, r.net["1"], r.net["3"], r.net["5"],
         state.notes[r.co_id]?.text || "", r._href ? "（個股查詢結果，請在網站上查看）" : "整理資料", "觀測站"]);
-      if (!r._href) links.push([i + 1, 12, base + tidyHref(r)]);
-      links.push([i + 1, 13, r.src_url]);
+      if (!r._href) links.push([i + 1, 13, base + tidyHref(r)]);
+      links.push([i + 1, 14, r.src_url]);
     });
     ExcelExport.download(filename, [{
       name: sheetName, rows, links,
-      widths: [30, 19, 8, 12, 7, 16, 18, 16, 16, 12, 16, 30, 12, 12],
+      widths: [30, 19, 8, 12, 7, 16, 18, 16, 16, 16, 12, 16, 30, 12, 12],
     }]);
   }
 
