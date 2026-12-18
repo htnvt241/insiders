@@ -118,6 +118,51 @@
     return name ? `${name}(${roles.map(shortRole).join("、")})` : label;
   }
 
+  // ── 框框裡的職稱（2026/12/18 與使用者訂的規則）──────────────────────
+  // (1) 順位看「本體職稱」，只顯示這個人擁有的最高順位，該順位的職稱全部列出，依下表順序排：
+  //       第一順位：董事長、副董事長、總經理、財務部門主管、會計部門主管
+  //       第二順位：副總經理、大股東、協理
+  //       第三順位：董事、獨立董事、常務董事、監察人、經理、副理、其他
+  // (2) 附加身分寫成括號一個字：法人代表人→(法)、利用他人名義持有者→(他)、配偶及未成年子女→(配)。
+  //     疊加時只留後者：法人代表＋他人名義→(他)、法人代表＋配偶→(配)。
+  //     同一職稱依 本人、(法)、(他)、(配) 排列，完全一樣的只寫一次，例「董事長/董事長(他)」。
+  // (3) 顯示的職稱少於 3 個：用簡稱（副總、副董、財務、會計，其餘寫全名）；
+  //     3 個以上：每個職稱只寫第一個字，括號保留，例「董/董(他)/總(配)」。
+  // (4) 配偶群組標籤「董事/副總經理(某人)之配偶及未成年子女」（沒有姓名）裡每個職稱都算 (配)，例「副總(配)」。
+  // (5) 找不到歸屬的職稱或附加身分（不在上表、新格式…），整個職稱顯示「?」，代表規則要補，找 Claude 討論。
+  const ROLE_TIERS = [
+    ["董事長", "副董事長", "總經理", "財務部門主管", "會計部門主管"],
+    ["副總經理", "大股東", "協理"],
+    ["董事", "獨立董事", "常務董事", "監察人", "經理", "副理", "其他"],
+  ];
+  const ROLE_SHORT = { 副總經理: "副總", 副董事長: "副董", 財務部門主管: "財務", 會計部門主管: "會計" };
+  const SUFFIXES = ["", "法", "他", "配"];                    // 同一職稱的排列順序
+  const SP = "之配偶及未成年子女", LR = "之法人代表人", NM = "利用他人名義持有者";
+  function parseRole(role, spouseGroup) {                     // 「董事長(某公司)之法人代表人」→ { base: "董事長", suf: "法" }
+    let s = role.replace(/\([^)]*\)/g, ""), suf = "";
+    if (s.endsWith(SP)) { suf = "配"; s = s.slice(0, -SP.length).replace(/之?法人代表人$/, ""); }
+    else if (s.endsWith(NM)) { suf = "他"; s = s.slice(0, -NM.length).replace(/之?法人代表人$/, ""); }
+    else if (s.endsWith(LR)) { suf = "法"; s = s.slice(0, -LR.length); }
+    else if (spouseGroup) suf = "配";
+    s = s.replace(/本人$/, "");
+    const tier = ROLE_TIERS.findIndex((t) => t.includes(s));
+    return tier < 0 ? null : { base: s, suf, tier, order: ROLE_TIERS[tier].indexOf(s) };
+  }
+  function boxRole(label) {
+    const { roles, name } = splitLabel(label);
+    const spouseGroup = !name && label.endsWith(SP);
+    const parsed = roles.map((r) => parseRole(r, spouseGroup));
+    if (!parsed.length || parsed.some((p) => !p)) return "?";
+    const best = Math.min(...parsed.map((p) => p.tier));
+    const seen = new Set(), list = [];
+    for (const p of parsed.filter((q) => q.tier === best).sort((a, b) => a.order - b.order || SUFFIXES.indexOf(a.suf) - SUFFIXES.indexOf(b.suf))) {
+      const k = p.base + "|" + p.suf;
+      if (!seen.has(k)) { seen.add(k); list.push(p); }
+    }
+    const one = list.length >= 3;
+    return list.map((p) => (one ? p.base[0] : ROLE_SHORT[p.base] || p.base) + (p.suf ? `(${p.suf})` : "")).join("/");
+  }
+
   function monthStat(rec, price) {
     let buy = 0, sell = 0;
     const people = [];
@@ -460,7 +505,7 @@
       const boxes = (list, top) => {
         const color = top ? RED : GREEN, gap = 10, L = X0 - 30, R = W - 8;
         let items = list.filter((m) => Math.abs(m.stat.netAmt) >= maxNet * MIN_SHARE).slice(0, BOXES).map((m) => {
-          const t = m.stat.top ? shortRole(splitLabel(m.stat.top.label).roles[0]) : "";
+          const t = m.stat.top ? boxRole(m.stat.top.label) : "";   // 職稱規則見 boxRole
           const title = t + (m.stat.n > 1 ? ` 等 ${m.stat.n} 人` : "");
           const val = `均 ${fmtPrice(m.stat.avg || 0)}・淨${top ? "買" : "賣"} ${fmtWan(Math.abs(m.stat.netAmt))}`;
           const w = Math.ceil(Math.max(textW(title, FS), textW(val, FS))) + 26;
