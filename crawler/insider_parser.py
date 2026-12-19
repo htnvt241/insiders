@@ -8,7 +8,8 @@
   4. 判斷條件01~04（任一個人達標就算）
   5. 產生「重點摘要」（董/總/會/財/大）
   6. 產生「網頁整理資料」要顯示的列（本月增加或減少任一項不為 0）
-  7. 產生 rest：本月沒異動但有持股/質押的人（給多空信號的家族質押比例用）
+  7. 產生 rest：本月沒異動的人（給多空信號的家族質押比例用）
+  8. rows：申報表每一列原始資料（所有人、所有股票種類），爬蟲存到 data/filings 供日後新功能使用
 
 type 編號（「本月增加」「本月減少」欄由上到下）：
   1 自有股數(集中/櫃檯)  2 自有股數(其它原因-不含私募)  3 私募股數
@@ -89,8 +90,8 @@ def _cell_remark(raw: str) -> str:
     return m.group(1).strip() if m else ""
 
 
-def parse_rows(page_html: str) -> list[dict]:
-    """解析明細頁，回傳每一列（只取普通股）。"""
+def parse_all_rows(page_html: str) -> list[dict]:
+    """解析明細頁，回傳每一列原始資料（所有股票種類，原樣保存用）。"""
     rows = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page_html, re.S):
         tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
@@ -106,7 +107,14 @@ def parse_rows(page_html: str) -> list[dict]:
             "after":    _cell_numbers(tds[6]),
             "remark":   _cell_remark(tds[6]),
         })
-    return [r for r in rows if r["kind"] == "普通股"]
+        if len(tds) > 7:                       # 觀測站之後若多出欄位，也原樣留下文字
+            rows[-1]["extra"] = [_cell_text(re.sub(r"<br\s*/?>", "\n", t)) for t in tds[7:]]
+    return rows
+
+
+def parse_rows(page_html: str) -> list[dict]:
+    """解析明細頁，回傳每一列（只取普通股）。"""
+    return [r for r in parse_all_rows(page_html) if r["kind"] == "普通股"]
 
 
 # ── 身分處理 ───────────────────────────────────────────────────────────
@@ -238,16 +246,18 @@ def tidy_rows(persons: list[dict]) -> list[dict]:
     return [p for p in persons if any(p["inc"]) or any(p["dec"])]
 
 
-def rest_rows(persons: list[dict]) -> list[list]:
-    """本月沒有異動、但有持股或質押的人：[身分姓名, 本月實際自有持有股數, 截至本月底累計設質]。
+def rest_rows(persons: list[dict]) -> list[dict]:
+    """本月沒有異動的人（格式同 tidy）。tidy + rest = 申報表上所有內部人（普通股，多重身分已合併）。
     多空信號「質押比例過高」做家族歸戶時，要把沒異動的家族成員的持股、質押也算進去。"""
-    return [[p["label"], p["after"][0], p["after"][3]] for p in persons
-            if not (any(p["inc"]) or any(p["dec"])) and (p["after"][0] or p["after"][3])]
+    return [{"label": p["label"], "before": p["before"], "inc": p["inc"], "dec": p["dec"], "after": p["after"]}
+            for p in persons if not (any(p["inc"]) or any(p["dec"]))]
 
 
 def analyze(page_html: str) -> dict:
-    persons = merge_persons(parse_rows(page_html))
+    all_rows = parse_all_rows(page_html)
+    persons = merge_persons([r for r in all_rows if r["kind"] == "普通股"])
     return {
+        "rows": all_rows,
         "net": company_net(persons),
         "conditions": check_conditions(persons),
         "summary": key_summary(persons),

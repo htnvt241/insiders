@@ -1,6 +1,6 @@
 # 用最新的整理規則重新計算 data/records 裡已抓到的資料（crawler/recompute.py）
 # 整理規則或紀錄欄位改了之後，到 GitHub 網頁 Actions →「recompute」→「Run workflow」手動執行一次
-# 例：2026/12 新增 rest 欄位（沒異動成員的持股/質押，給「質押比例過高」信號用），舊紀錄要重算才會有
+# 只重算總表已有的紀錄；要連「不符合條件」的申報表一起補進 data/filings，改用 crawl 的回補模式（填起日）
 
 name: recompute
 
