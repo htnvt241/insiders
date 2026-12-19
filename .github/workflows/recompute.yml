@@ -1,0 +1,51 @@
+# 用最新的整理規則重新計算 data/records 裡已抓到的資料（crawler/recompute.py）
+# 整理規則或紀錄欄位改了之後，到 GitHub 網頁 Actions →「recompute」→「Run workflow」手動執行一次
+# 例：2026/12 新增 rest 欄位（沒異動成員的持股/質押，給「質押比例過高」信號用），舊紀錄要重算才會有
+
+name: recompute
+
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "要重算的公告月份（民國年月，空白隔開，例 11511 11512）；空白 = 全部"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# 和爬蟲共用同一組，避免同時改 data/records
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  recompute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 重新計算
+        env:
+          MONTHS: ${{ github.event.inputs.months }}
+          PYTHONUTF8: "1"
+        run: python crawler/recompute.py $MONTHS
+
+      - name: 存回結果
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add data/records
+          if git diff --cached --quiet; then
+            echo "沒有變動"
+          else
+            git commit -m "重算資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+            git pull --rebase
+            git push
+          fi

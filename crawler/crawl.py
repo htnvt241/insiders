@@ -240,6 +240,7 @@ def crawl(start: date, end: date, last_times: dict | None):
                 "summary": result["summary"],
                 "tidy": [{"label": p["label"], "before": p["before"], "inc": p["inc"],
                           "dec": p["dec"], "after": p["after"]} for p in result["tidy"]],
+                "rest": result["rest"],
                 "src_url": detail_url(a["co_id"], a["data_year"], a["data_month"]),
             })
         else:

@@ -31,6 +31,7 @@ def main():
                 "summary": res["summary"],
                 "tidy": [{"label": p["label"], "before": p["before"], "inc": p["inc"],
                           "dec": p["dec"], "after": p["after"]} for p in res["tidy"]],
+                "rest": res["rest"],
             }
             diff = [k for k in new if new[k] != r.get(k)]
             if diff:
