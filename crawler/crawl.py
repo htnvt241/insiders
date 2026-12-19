@@ -9,7 +9,8 @@
 
 輸出（都在 data/ 目錄，網站直接讀取）：
   data/status.json             執行時間、上市/上櫃最新公告時間、已有資料的月份
-  data/records/YYYMM.json      依「公告年月」分檔的符合條件公司清單（含網頁整理資料）
+  data/records/YYYMM.json      依「公告年月」分檔的符合條件公司清單（含網頁整理資料）；總表讀這裡
+  data/filings/YYYMM.json      依「公告年月」分檔，每一份抓到的申報表完整內容（所有人、所有欄位、所有股票種類）
 """
 
 import argparse
@@ -30,6 +31,7 @@ from insider_parser import analyze, detail_url, fetch_detail_html  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 RECORD_DIR = DATA_DIR / "records"
+FILING_DIR = DATA_DIR / "filings"        # 每一份申報表的完整內容（不論是否符合條件），供日後新功能使用
 STATUS_FILE = DATA_DIR / "status.json"
 FAILED_FILE = DATA_DIR / "failed.json"   # 抓取失敗、待下次補抓的明細
 VOL_CSV = ROOT / "vol_condition.csv"
@@ -204,17 +206,20 @@ def crawl(start: date, end: date, last_times: dict | None):
         todo = [a for a in todo if a["co_id"] in vol_set]
         print(f"成交量清單過濾：{before} → {len(todo)} 筆（另略過金融保險業 {len(skipped_fin)} 筆）")
 
-    files: dict[str, list] = {}
+    files: dict[tuple, list] = {}
+
+    def month_file(folder: Path, mk: str) -> list:
+        if (folder, mk) not in files:
+            files[(folder, mk)] = load_json(folder / f"{mk}.json", [])
+        return files[(folder, mk)]
 
     def month_records(mk: str) -> list:
-        if mk not in files:
-            files[mk] = load_json(RECORD_DIR / f"{mk}.json", [])
-        return files[mk]
+        return month_file(RECORD_DIR, mk)
 
     def flush():
-        for mk, recs in files.items():
+        for (folder, mk), recs in files.items():
             recs.sort(key=lambda r: roc_dt(r["announce_time"]), reverse=True)
-            save_json(RECORD_DIR / f"{mk}.json", recs)
+            save_json(folder / f"{mk}.json", recs)
 
     def process(a: dict, label: str) -> bool:
         """抓一筆明細並更新紀錄；成功回傳 True。"""
@@ -226,6 +231,11 @@ def crawl(start: date, end: date, last_times: dict | None):
         except Exception as e:
             print(f" → 失敗（{e}）")
             return False
+        # 完整申報表：每一份都存（同一家公司同一資料月份只留最新一份）
+        filings = month_file(FILING_DIR, month_key(a["announce_time"]))
+        filings[:] = [f for f in filings if f["id"] != rid]
+        filings.append({"id": rid, **a, "rows": result["rows"],
+                        "src_url": detail_url(a["co_id"], a["data_year"], a["data_month"])})
         # 移除同一家公司同一資料月份的舊紀錄（更正公告會取代舊的）
         recs = month_records(month_key(a["announce_time"]))
         recs[:] = [r for r in recs if r["id"] != rid]

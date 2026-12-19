@@ -46,7 +46,7 @@
   // 回傳 [{ name, hold: 本月實際自有持有股數, pledged: 截至本月底累計設質, newPledge: 本月設定質權股數, released: 本月解除質權股數 }]
   function pledgeFamilies(r) {
     const tidy = r.tidy || [], rest = r.rest || [];
-    const keys = familyKeys(tidy.map((p) => p.label).concat(rest.map((x) => x[0])));
+    const keys = familyKeys(tidy.map((p) => p.label).concat(rest.map((x) => (Array.isArray(x) ? x[0] : x.label))));
     const fam = {};
     const get = (k) => (fam[k] = fam[k] || { name: k.startsWith("人:") ? k.slice(2) : "", hold: 0, pledged: 0, newPledge: 0, released: 0 });
     tidy.forEach((p, i) => {
@@ -58,8 +58,9 @@
     });
     rest.forEach((x, j) => {
       const f = get(keys[tidy.length + j]);
-      f.hold += x[1] || 0;
-      f.pledged += x[2] || 0;
+      if (Array.isArray(x)) { f.hold += x[1] || 0; f.pledged += x[2] || 0; return; }   // 早期格式 [身分姓名, 持有, 質押]
+      f.hold += (x.after && x.after[0]) || 0;
+      f.pledged += (x.after && x.after[3]) || 0;
     });
     return Object.values(fam);
   }
