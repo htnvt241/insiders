@@ -51,7 +51,134 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4746&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4746&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 程正禹",
+    7702848,
+    1169000
+   ],
+   [
+    "董事長/總經理(程正禹)之配偶及未成年子女",
+    3076944,
+    2674000
+   ],
+   [
+    "董事: 源慶投資股份有限公司",
+    1257511,
+    0
+   ],
+   [
+    "董事(源慶投資股份有限公司)之法人代表人(謝弘旻)之配偶及未成年子女",
+    53365,
+    0
+   ],
+   [
+    "董事(歐加司塔投資股份有限公司)之法人代表人: 方珮維",
+    734934,
+    0
+   ],
+   [
+    "董事: 亨朗股份有限公司",
+    483525,
+    0
+   ],
+   [
+    "董事: 健維生技有限公司",
+    1690452,
+    1690000
+   ],
+   [
+    "董事(健維生技有限公司)之法人代表人: 李建宏",
+    395480,
+    395000
+   ],
+   [
+    "董事(健維生技有限公司)之法人代表人(李建宏)之配偶及未成年子女",
+    134902,
+    0
+   ],
+   [
+    "副總經理: 劉善珍",
+    230703,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管: 羅玉貞",
+    16503,
+    0
+   ],
+   [
+    "副總經理: 陳甲松",
+    28259,
+    0
+   ],
+   [
+    "副總經理: 黃顯貴",
+    10796,
+    0
+   ],
+   [
+    "副總經理: 楊玲芳",
+    13500,
+    0
+   ],
+   [
+    "副總經理(楊玲芳)之配偶及未成年子女",
+    9000,
+    0
+   ],
+   [
+    "副總經理(王四慶)之配偶及未成年子女",
+    4000,
+    0
+   ],
+   [
+    "協理: 黃志強",
+    452,
+    0
+   ],
+   [
+    "協理: 阮岳澤",
+    17516,
+    0
+   ],
+   [
+    "協理: 許人權",
+    1572,
+    0
+   ],
+   [
+    "協理: 洪志昇",
+    1053,
+    0
+   ],
+   [
+    "協理(洪志昇)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "協理: 曾暉元",
+    3000,
+    0
+   ],
+   [
+    "協理(曾暉元)之配偶及未成年子女",
+    230,
+    0
+   ],
+   [
+    "協理: 陳宏成",
+    3099,
+    0
+   ],
+   [
+    "協理(陳宏成)之配偶及未成年子女",
+    13000,
+    0
+   ]
+  ]
  },
  {
   "id": "9941-11509",
@@ -477,7 +604,14 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9941&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9941&year=115&month=09",
+  "rest": [
+   [
+    "董事(樂文實業股份有限公司)之法人代表人(闕源龍)之配偶及未成年子女/總經理(闕源龍)之配偶及未成年子女",
+    2,
+    0
+   ]
+  ]
  },
  {
   "id": "6179-11509",
@@ -655,7 +789,49 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6179&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6179&year=115&month=09",
+  "rest": [
+   [
+    "董事長/其他(呂元瑞)之配偶及未成年子女",
+    102921,
+    0
+   ],
+   [
+    "董事: 亞通能源科技股份有限公司",
+    3248487,
+    2497002
+   ],
+   [
+    "董事: 太吉投資有限公司",
+    2284477,
+    2284000
+   ],
+   [
+    "董事(太吉投資有限公司)之法人代表人(陳啓璋)之配偶及未成年子女",
+    15,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管: 楊智鈞",
+    300000,
+    300000
+   ],
+   [
+    "副總經理: 陳明朝",
+    250346,
+    0
+   ],
+   [
+    "協理: 楊介民",
+    23767,
+    0
+   ],
+   [
+    "協理: 劉鎮樑",
+    17971,
+    0
+   ]
+  ]
  },
  {
   "id": "1616-11509",
@@ -771,7 +947,44 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1616&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1616&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 王銀河",
+    606955,
+    0
+   ],
+   [
+    "董事長(王銀河)之配偶及未成年子女",
+    1178289,
+    0
+   ],
+   [
+    "董事: 張明泉",
+    12915731,
+    0
+   ],
+   [
+    "董事(張明泉)之配偶及未成年子女",
+    3120296,
+    0
+   ],
+   [
+    "董事/協理: 鄒啟弘",
+    2659,
+    0
+   ],
+   [
+    "總經理/副總經理: 張程浩",
+    14322244,
+    0
+   ],
+   [
+    "總經理/副總經理(張程浩)之配偶及未成年子女",
+    3057400,
+    0
+   ]
+  ]
  },
  {
   "id": "9802-11509",
@@ -825,7 +1038,94 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9802&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9802&year=115&month=09",
+  "rest": [
+   [
+    "董事長/大股東: 林文智",
+    5017935,
+    0
+   ],
+   [
+    "董事長/大股東(林文智)之配偶及未成年子女",
+    2327352,
+    0
+   ],
+   [
+    "董事長(林文智)利用他人名義持有者/董事(廖芳祝)利用他人名義持有者/總經理(廖芳祝)利用他人名義持有者/大股東/大股東(林文智)利用他人名義持有者: Lasportiva INT'L Co., LTD.",
+    26579444,
+    0
+   ],
+   [
+    "董事/總經理: 廖芳祝",
+    2327352,
+    0
+   ],
+   [
+    "董事/總經理(廖芳祝)之配偶及未成年子女",
+    5017935,
+    0
+   ],
+   [
+    "董事/副總經理/財務部門主管: 廖志誠",
+    409038,
+    0
+   ],
+   [
+    "副總經理: 陳銘賢",
+    159702,
+    0
+   ],
+   [
+    "副總經理: 吳濟仁",
+    165459,
+    0
+   ],
+   [
+    "副總經理(吳濟仁)之配偶及未成年子女",
+    1038249,
+    0
+   ],
+   [
+    "副總經理(吳濟仁)利用他人名義持有者/其他: MOONLIGHT INT'L CO., LTD.",
+    3194720,
+    0
+   ],
+   [
+    "經理: 沈佳容",
+    22477,
+    0
+   ],
+   [
+    "會計部門主管: 洪健朝",
+    37078,
+    0
+   ],
+   [
+    "其他: 林惠儀",
+    1038249,
+    0
+   ],
+   [
+    "其他(林惠儀)之配偶及未成年子女",
+    165459,
+    0
+   ],
+   [
+    "其他: 林皓儀",
+    897083,
+    0
+   ],
+   [
+    "其他(林皓儀)之配偶及未成年子女",
+    22000,
+    0
+   ],
+   [
+    "其他: Forever Sun international Limited永陽國際有限公司",
+    3518219,
+    0
+   ]
+  ]
  },
  {
   "id": "5469-11509",
@@ -879,7 +1179,74 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5469&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5469&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 焦佑衡",
+    11873404,
+    0
+   ],
+   [
+    "董事長(焦佑衡)之配偶及未成年子女",
+    16969,
+    0
+   ],
+   [
+    "董事/大股東: 華新科技股份有限公司",
+    102950543,
+    0
+   ],
+   [
+    "董事(華新科技股份有限公司)之法人代表人: 賴偉珍",
+    412117,
+    0
+   ],
+   [
+    "董事(華新科技股份有限公司)之法人代表人/總經理: 陶正國",
+    209014,
+    0
+   ],
+   [
+    "董事: 金鑫投資股份有限公司",
+    17249459,
+    5000000
+   ],
+   [
+    "董事: 行行投資有限公司",
+    10463520,
+    0
+   ],
+   [
+    "董事(行行投資有限公司)之法人代表人: 陳昭如",
+    16969,
+    0
+   ],
+   [
+    "董事(行行投資有限公司)之法人代表人(陳昭如)之配偶及未成年子女",
+    11873404,
+    0
+   ],
+   [
+    "總經理: 曾家煋",
+    93853,
+    0
+   ],
+   [
+    "總經理(曾家煋)之配偶及未成年子女",
+    32014,
+    0
+   ],
+   [
+    "副總經理: 黃錦文",
+    151400,
+    0
+   ],
+   [
+    "經理/財務部門主管/會計部門主管: 簡佩琪",
+    113080,
+    0
+   ]
+  ]
  },
  {
   "id": "1605-11509",
@@ -933,7 +1300,99 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1605&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1605&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 焦佑倫",
+    50460440,
+    0
+   ],
+   [
+    "董事長(焦佑倫)之配偶及未成年子女",
+    21011889,
+    0
+   ],
+   [
+    "董事: 焦佑衡",
+    66922810,
+    0
+   ],
+   [
+    "董事(焦佑衡)之配偶及未成年子女",
+    4324192,
+    0
+   ],
+   [
+    "董事: 焦佑麒",
+    52285470,
+    0
+   ],
+   [
+    "董事(焦佑麒)之配偶及未成年子女",
+    244033,
+    0
+   ],
+   [
+    "董事(華邦電子股份有限公司)之法人代表人: 焦子愷",
+    3300438,
+    2500000
+   ],
+   [
+    "總經理(王錫欽)之配偶及未成年子女",
+    5000,
+    0
+   ],
+   [
+    "副總經理/財務部門主管: 陳震強",
+    317484,
+    0
+   ],
+   [
+    "副總經理: 呂錦任",
+    280900,
+    0
+   ],
+   [
+    "副總經理(呂錦任)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "副總經理: 賈齊",
+    50000,
+    0
+   ],
+   [
+    "副總經理(賈齊)之配偶及未成年子女",
+    1559,
+    0
+   ],
+   [
+    "副總經理: 羅慧萍",
+    256000,
+    0
+   ],
+   [
+    "副總經理: 陳忠勳",
+    10000,
+    0
+   ],
+   [
+    "副總經理(陳忠勳)之配偶及未成年子女",
+    4000,
+    0
+   ],
+   [
+    "副總經理: 何心怡",
+    372000,
+    0
+   ],
+   [
+    "會計部門主管: 潘思如",
+    69016,
+    0
+   ]
+  ]
  },
  {
   "id": "1815-11509",
@@ -1793,7 +2252,14 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1815&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1815&year=115&month=09",
+  "rest": [
+   [
+    "協理(曾子銘)之配偶及未成年子女",
+    1,
+    0
+   ]
+  ]
  },
  {
   "id": "8069-11509",
@@ -1941,7 +2407,134 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8069&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8069&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事: 元成發科技股份有限公司",
+    308000,
+    0
+   ],
+   [
+    "董事長(元成發科技股份有限公司)之法人代表人: 李政昊",
+    1193040,
+    0
+   ],
+   [
+    "董事長(元成發科技股份有限公司)之法人代表人(李政昊)之配偶及未成年子女",
+    400000,
+    0
+   ],
+   [
+    "董事長法人代表人利用他人名義持有者: 基信投資股份有限公司",
+    70000,
+    0
+   ],
+   [
+    "董事(元成發科技股份有限公司)之法人代表人: 甘豐源",
+    950000,
+    0
+   ],
+   [
+    "董事(元成發科技股份有限公司)之法人代表人(甘豐源)之配偶及未成年子女",
+    500000,
+    450000
+   ],
+   [
+    "董事: 信誼企業股份有限公司",
+    32842345,
+    0
+   ],
+   [
+    "董事(信誼企業股份有限公司)之法人代表人/總經理: 洪集茂",
+    366000,
+    0
+   ],
+   [
+    "董事(信誼企業股份有限公司)之法人代表人(洪集茂)之配偶及未成年子女/總經理(洪集茂)之配偶及未成年子女",
+    176000,
+    0
+   ],
+   [
+    "副總經理: ＩＡＮＦＲＥＮＣＨ",
+    230000,
+    0
+   ],
+   [
+    "副總經理: 張永昇",
+    270000,
+    0
+   ],
+   [
+    "副總經理: 羅銘鑑",
+    326000,
+    0
+   ],
+   [
+    "副總經理(羅銘鑑)之配偶及未成年子女",
+    33000,
+    0
+   ],
+   [
+    "協理: 周麟恩",
+    142000,
+    0
+   ],
+   [
+    "協理: 陳俊賢",
+    222000,
+    0
+   ],
+   [
+    "協理(陳俊賢)之配偶及未成年子女",
+    22000,
+    0
+   ],
+   [
+    "協理: 彭乾坤",
+    56000,
+    0
+   ],
+   [
+    "協理: 林宗勇",
+    100600,
+    0
+   ],
+   [
+    "協理: 張志明",
+    298000,
+    0
+   ],
+   [
+    "協理(張志明)之配偶及未成年子女",
+    108000,
+    0
+   ],
+   [
+    "協理: 姜彥成",
+    237000,
+    237000
+   ],
+   [
+    "協理: 劉大經",
+    96000,
+    0
+   ],
+   [
+    "大股東: 永豐餘投資控股股份有限公司",
+    133472904,
+    0
+   ],
+   [
+    "會計部門主管: 張元培",
+    120000,
+    120000
+   ],
+   [
+    "會計部門主管(張元培)之配偶及未成年子女",
+    35000,
+    0
+   ]
+  ]
  },
  {
   "id": "6173-11509",
@@ -2026,7 +2619,49 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6173&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6173&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 焦佑衡",
+    1065861,
+    0
+   ],
+   [
+    "董事/大股東: 華新科技股份有限公司",
+    74186468,
+    0
+   ],
+   [
+    "董事: 奧利維有限公司",
+    300000,
+    0
+   ],
+   [
+    "獨立董事: 陳春貴",
+    10312,
+    0
+   ],
+   [
+    "總經理: 陳淳學",
+    20021,
+    0
+   ],
+   [
+    "副總經理: 林文科",
+    223939,
+    0
+   ],
+   [
+    "協理(蔣建文)之配偶及未成年子女",
+    89,
+    0
+   ],
+   [
+    "經理/財務部門主管/會計部門主管: 羅夏盈",
+    133709,
+    0
+   ]
+  ]
  },
  {
   "id": "3028-11509",
@@ -2080,7 +2715,104 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3028&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3028&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 陳信義",
+    1474390,
+    0
+   ],
+   [
+    "董事長(陳信義)之配偶及未成年子女",
+    267182,
+    0
+   ],
+   [
+    "董事長(陳信義)利用他人名義持有者: 信雅達投資股份有限公司",
+    2200000,
+    0
+   ],
+   [
+    "董事: 周友義",
+    5192074,
+    0
+   ],
+   [
+    "董事(周友義)之配偶及未成年子女",
+    9552,
+    0
+   ],
+   [
+    "董事: 方義雄",
+    71867,
+    0
+   ],
+   [
+    "董事(方義雄)之配偶及未成年子女",
+    106004,
+    0
+   ],
+   [
+    "董事: 佑增投資股份有限公司",
+    6090840,
+    0
+   ],
+   [
+    "董事(佑增投資股份有限公司)之法人代表人(周俊光)之配偶及未成年子女/總經理(周俊光)之配偶及未成年子女",
+    977883,
+    0
+   ],
+   [
+    "董事: 增德投資股份有限公司",
+    9862828,
+    0
+   ],
+   [
+    "董事(增德投資股份有限公司)之法人代表人/總經理/其他: 周俊賢",
+    3557925,
+    1200000
+   ],
+   [
+    "董事(增德投資股份有限公司)之法人代表人(周俊賢)之配偶及未成年子女/總經理(周俊賢)之配偶及未成年子女/其他(周俊賢)之配偶及未成年子女",
+    5000,
+    0
+   ],
+   [
+    "董事: 增寶科技投資股份有限公司",
+    8705916,
+    0
+   ],
+   [
+    "副總經理(蘇仲邦)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "副總經理: 夏書賢",
+    14000,
+    0
+   ],
+   [
+    "副總經理: 胡書維",
+    3670,
+    0
+   ],
+   [
+    "副總經理(胡書維)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "副總經理: 游勝雄",
+    3000,
+    0
+   ],
+   [
+    "會計部門主管: 葉秀琦",
+    66,
+    0
+   ]
+  ]
  },
  {
   "id": "3037-11509",
@@ -2506,7 +3238,189 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3037&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3037&year=115&month=09",
+  "rest": [
+   [
+    "董事/大股東: 聯華電子股份有限公司",
+    204423723,
+    0
+   ],
+   [
+    "董事(聯華電子股份有限公司)之法人代表人/總經理: 蘭庭",
+    443637,
+    0
+   ],
+   [
+    "董事(聯華電子股份有限公司)之法人代表人(蘭庭)之配偶及未成年子女/總經理(蘭庭)之配偶及未成年子女",
+    60000,
+    0
+   ],
+   [
+    "董事(聯華電子股份有限公司)之法人代表人/總經理: 馬光華",
+    15557,
+    0
+   ],
+   [
+    "董事: 焱元投資股份有限公司",
+    23778763,
+    0
+   ],
+   [
+    "董事(焱元投資股份有限公司)之法人代表人/總經理: 陳國朝",
+    163527,
+    0
+   ],
+   [
+    "董事(焱元投資股份有限公司)之法人代表人(陳國朝)之配偶及未成年子女/總經理(陳國朝)之配偶及未成年子女",
+    47000,
+    0
+   ],
+   [
+    "總經理: 廖本衛",
+    91729,
+    0
+   ],
+   [
+    "總經理: 王佰偉",
+    5000,
+    0
+   ],
+   [
+    "副總經理: 陳昌甫",
+    29894,
+    0
+   ],
+   [
+    "副總經理(陳昌甫)之配偶及未成年子女",
+    19651,
+    0
+   ],
+   [
+    "副總經理(張世杰)之配偶及未成年子女",
+    20,
+    0
+   ],
+   [
+    "副總經理(鍾明峰)之配偶及未成年子女",
+    521,
+    0
+   ],
+   [
+    "副總經理: 牛銘光",
+    66831,
+    0
+   ],
+   [
+    "副總經理: 楊筑華",
+    543270,
+    0
+   ],
+   [
+    "副總經理: 范智朋",
+    964,
+    0
+   ],
+   [
+    "副總經理: 彭士祐",
+    15000,
+    0
+   ],
+   [
+    "副總經理: 林明程",
+    52624,
+    0
+   ],
+   [
+    "副總經理(王金勝)之配偶及未成年子女",
+    358,
+    0
+   ],
+   [
+    "副總經理: 簡士超",
+    32850,
+    0
+   ],
+   [
+    "副總經理: 褚伯韜",
+    75278,
+    0
+   ],
+   [
+    "副總經理(褚伯韜)之配偶及未成年子女",
+    72148,
+    0
+   ],
+   [
+    "副總經理: 李昇洲",
+    206304,
+    0
+   ],
+   [
+    "副總經理(李昇洲)之配偶及未成年子女",
+    102090,
+    0
+   ],
+   [
+    "副總經理: 吳建德",
+    10748,
+    0
+   ],
+   [
+    "副總經理(吳建德)之配偶及未成年子女",
+    256,
+    0
+   ],
+   [
+    "副總經理: 徐世帝",
+    95308,
+    0
+   ],
+   [
+    "副總經理: 劉志宏",
+    78531,
+    0
+   ],
+   [
+    "副總經理: 吳國賓",
+    74853,
+    0
+   ],
+   [
+    "副總經理(吳國賓)之配偶及未成年子女",
+    36654,
+    0
+   ],
+   [
+    "協理: 張華基",
+    22461,
+    0
+   ],
+   [
+    "協理/財務部門主管: 林瓊梅",
+    59000,
+    0
+   ],
+   [
+    "協理: 林益滋",
+    19651,
+    0
+   ],
+   [
+    "協理(林益滋)之配偶及未成年子女",
+    29894,
+    0
+   ],
+   [
+    "協理(高世泰)之配偶及未成年子女",
+    50,
+    0
+   ],
+   [
+    "會計部門主管: 高琳清",
+    4590,
+    0
+   ]
+  ]
  },
  {
   "id": "5904-11509",
@@ -2622,7 +3536,59 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5904&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5904&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 多慶投資股份有限公司",
+    87566130,
+    2300000
+   ],
+   [
+    "董事長(多慶投資股份有限公司)之法人代表人(陳建造)之配偶及未成年子女",
+    1223750,
+    0
+   ],
+   [
+    "董事/總經理: 陳宗成",
+    32458850,
+    6620000
+   ],
+   [
+    "董事/總經理(陳宗成)之配偶及未成年子女",
+    18770,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管/其他: 沈鴻猷",
+    103000,
+    0
+   ],
+   [
+    "副總經理: 林俊文",
+    426550,
+    0
+   ],
+   [
+    "副總經理: 任世良",
+    200000,
+    0
+   ],
+   [
+    "協理: 蕭力元",
+    1224110,
+    0
+   ],
+   [
+    "協理(蕭力元)之配偶及未成年子女",
+    297120,
+    0
+   ],
+   [
+    "協理: 吳瑞欽",
+    82530,
+    0
+   ]
+  ]
  },
  {
   "id": "6869-11509",
@@ -2800,7 +3766,99 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6869&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6869&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 廖福生",
+    1070587,
+    0
+   ],
+   [
+    "董事/大股東(蘇妍如)利用他人名義持有者/其他: 亞洲電力股份有限公司",
+    1225953,
+    500000
+   ],
+   [
+    "董事: 高林實業股份有限公司",
+    900000,
+    0
+   ],
+   [
+    "副總經理(譚宇軒)之配偶及未成年子女",
+    6308059,
+    1400000
+   ],
+   [
+    "副總經理(譚宇軒)利用他人名義持有者/大股東(王海翎)利用他人名義持有者: 廣沅投資股份有限公司",
+    10000000,
+    6300000
+   ],
+   [
+    "副總經理(譚宇軒)利用他人名義持有者/大股東(王海翎)利用他人名義持有者: 寶圓投資有限公司",
+    1048046,
+    0
+   ],
+   [
+    "協理: 程榮勝",
+    20000,
+    0
+   ],
+   [
+    "協理: 朱致昊",
+    27898,
+    0
+   ],
+   [
+    "協理: 劉朝陽",
+    24000,
+    0
+   ],
+   [
+    "協理: 楊芷宜",
+    38000,
+    0
+   ],
+   [
+    "協理: 張祐慈",
+    3000,
+    0
+   ],
+   [
+    "大股東: 蘇妍如",
+    1172009,
+    0
+   ],
+   [
+    "大股東(蘇妍如)利用他人名義持有者/其他: 如毅控股股份有限公司",
+    13000000,
+    9950000
+   ],
+   [
+    "大股東(蘇妍如)利用他人名義持有者/其他: 旺勢股份有限公司",
+    9500000,
+    0
+   ],
+   [
+    "大股東: 王海翎",
+    4808059,
+    1400000
+   ],
+   [
+    "財務部門主管: 林大翔",
+    351130,
+    0
+   ],
+   [
+    "會計部門主管: 楊恭洲",
+    13000,
+    0
+   ],
+   [
+    "其他(張建偉)之配偶及未成年子女",
+    2072009,
+    0
+   ]
+  ]
  },
  {
   "id": "8096-11509",
@@ -2886,7 +3944,29 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8096&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8096&year=115&month=09",
+  "rest": [
+   [
+    "董事長/大股東: 中國信託商業銀行受託保管必勝益控股股份",
+    30238439,
+    0
+   ],
+   [
+    "董事/副總經理: 周佩妮",
+    7663,
+    0
+   ],
+   [
+    "董事/副總經理(周佩妮)之配偶及未成年子女",
+    1369,
+    0
+   ],
+   [
+    "副總經理(李珼鉅)之配偶及未成年子女",
+    165000,
+    0
+   ]
+  ]
  },
  {
   "id": "3060-11509",
@@ -2940,7 +4020,59 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3060&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3060&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 謝錦興",
+    1612000,
+    0
+   ],
+   [
+    "董事長/總經理(謝錦興)之配偶及未成年子女",
+    276000,
+    0
+   ],
+   [
+    "董事/協理/財務部門主管/其他: 孫德文",
+    190000,
+    0
+   ],
+   [
+    "獨立董事: 呂月森",
+    308000,
+    0
+   ],
+   [
+    "協理: 宋燦勇",
+    80762,
+    0
+   ],
+   [
+    "協理(宋燦勇)之配偶及未成年子女",
+    492,
+    0
+   ],
+   [
+    "協理: 林穎煌",
+    87756,
+    0
+   ],
+   [
+    "協理: 王堯弘",
+    12423,
+    0
+   ],
+   [
+    "協理/會計部門主管: 陳雨蓁",
+    12848,
+    0
+   ],
+   [
+    "協理: 黎龍芳",
+    60000,
+    0
+   ]
+  ]
  },
  {
   "id": "6116-11509",
@@ -2994,7 +4126,49 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6116&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6116&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 焦佑麒",
+    74246570,
+    0
+   ],
+   [
+    "董事長/總經理(焦佑麒)之配偶及未成年子女",
+    14135970,
+    0
+   ],
+   [
+    "董事: 馬維欣",
+    14135970,
+    0
+   ],
+   [
+    "董事(馬維欣)之配偶及未成年子女",
+    74246570,
+    0
+   ],
+   [
+    "副總經理: 邱博興",
+    40000,
+    0
+   ],
+   [
+    "副總經理(邱博興)之配偶及未成年子女",
+    2475,
+    0
+   ],
+   [
+    "大股東: 金鑫投資股份有限公司",
+    310052431,
+    303000000
+   ],
+   [
+    "財務部門主管: 簡宏毅",
+    571,
+    0
+   ]
+  ]
  },
  {
   "id": "8464-11509",
@@ -3079,7 +4253,139 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8464&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8464&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 粘耿豪",
+    28927263,
+    0
+   ],
+   [
+    "董事/總經理: 粘肇紘",
+    27770263,
+    0
+   ],
+   [
+    "董事/副總經理: 邱子豪",
+    296566,
+    113000
+   ],
+   [
+    "董事/副總經理: 莊錫欽",
+    15007047,
+    0
+   ],
+   [
+    "董事/副總經理(莊錫欽)之配偶及未成年子女",
+    1244000,
+    0
+   ],
+   [
+    "董事/副總經理: 彭評",
+    172658,
+    55000
+   ],
+   [
+    "董事/財務部門主管: 祝宗偉",
+    133000,
+    0
+   ],
+   [
+    "副總經理: 李浩輝",
+    430000,
+    420000
+   ],
+   [
+    "副總經理: 粘凱隆",
+    28597263,
+    0
+   ],
+   [
+    "副總經理: 吳泰芳",
+    7277,
+    0
+   ],
+   [
+    "副總經理(吳泰芳)之配偶及未成年子女",
+    80000,
+    0
+   ],
+   [
+    "副總經理: 劉建成",
+    29000,
+    0
+   ],
+   [
+    "副總經理(劉建成)之配偶及未成年子女",
+    24256,
+    0
+   ],
+   [
+    "副總經理(黃建維)之配偶及未成年子女",
+    3000,
+    0
+   ],
+   [
+    "經理: 王淑娟",
+    3766,
+    0
+   ],
+   [
+    "經理(王淑娟)之配偶及未成年子女",
+    19000,
+    0
+   ],
+   [
+    "經理: 趙沛俊",
+    48000,
+    0
+   ],
+   [
+    "協理: 邱文光",
+    72000,
+    0
+   ],
+   [
+    "協理: 林顯儒",
+    3000,
+    0
+   ],
+   [
+    "協理(林顯儒)之配偶及未成年子女",
+    87347,
+    0
+   ],
+   [
+    "協理: 許文哲",
+    1000,
+    0
+   ],
+   [
+    "協理: 劉郁莎",
+    49000,
+    0
+   ],
+   [
+    "協理: 洪文欽",
+    34000,
+    0
+   ],
+   [
+    "協理(洪文欽)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "協理(張振勵)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "會計部門主管(陳永專)之配偶及未成年子女",
+    56000,
+    0
+   ]
+  ]
  },
  {
   "id": "8070-11509",
@@ -3133,7 +4439,84 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8070&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8070&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 娟耀投資股份有限公司",
+    100000,
+    0
+   ],
+   [
+    "董事/大股東: 華立企業股份有限公司",
+    197902180,
+    0
+   ],
+   [
+    "董事: 倍斯捷投資股份有限公司",
+    21734050,
+    0
+   ],
+   [
+    "董事(倍斯捷投資股份有限公司)之法人代表人/副總經理: 黃思穎",
+    479000,
+    0
+   ],
+   [
+    "董事(倍斯捷投資股份有限公司)之法人代表人(黃思穎)之配偶及未成年子女/副總經理(黃思穎)之配偶及未成年子女",
+    11000,
+    0
+   ],
+   [
+    "董事(倍斯捷投資股份有限公司)之法人代表人: 李幸娟",
+    111000,
+    0
+   ],
+   [
+    "總經理: 黃俊勳",
+    105270,
+    0
+   ],
+   [
+    "副總經理: 趙芝緯",
+    81790,
+    0
+   ],
+   [
+    "副總經理: 陳明軒",
+    83390,
+    0
+   ],
+   [
+    "副總經理: 張振榮",
+    80000,
+    0
+   ],
+   [
+    "副總經理(張振榮)之配偶及未成年子女",
+    6650,
+    0
+   ],
+   [
+    "協理: 蔣華文",
+    50000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 邱怡亭",
+    44000,
+    0
+   ],
+   [
+    "其他: 吳聲濤",
+    100000,
+    0
+   ],
+   [
+    "其他: 顏淑萍",
+    50720,
+    0
+   ]
+  ]
  },
  {
   "id": "2324-11509",
@@ -3218,7 +4601,254 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2324&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2324&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 陳瑞聰",
+    37352587,
+    0
+   ],
+   [
+    "董事長(陳瑞聰)之配偶及未成年子女",
+    1069405,
+    0
+   ],
+   [
+    "董事: 金寶電子工業股份有限公司",
+    151628692,
+    0
+   ],
+   [
+    "董事: 翁宗斌",
+    6618618,
+    0
+   ],
+   [
+    "董事(翁宗斌)之配偶及未成年子女",
+    1398,
+    0
+   ],
+   [
+    "董事: 許(火冏)奇",
+    2117731,
+    0
+   ],
+   [
+    "董事(許(火冏)奇)之配偶及未成年子女",
+    30000,
+    0
+   ],
+   [
+    "董事: 許勝傑",
+    9204201,
+    0
+   ],
+   [
+    "董事(許勝傑)之配偶及未成年子女",
+    8152928,
+    0
+   ],
+   [
+    "董事(許勝傑)利用他人名義持有者: 成志投資股份有限公司",
+    2578000,
+    2500000
+   ],
+   [
+    "董事: 斌寶投資股份有限公司",
+    5000000,
+    0
+   ],
+   [
+    "董事(斌寶投資股份有限公司)之法人代表人: 許吳椿",
+    21000,
+    0
+   ],
+   [
+    "董事/副總經理: 彭聖華",
+    835000,
+    0
+   ],
+   [
+    "董事: 許介立",
+    4117569,
+    4117569
+   ],
+   [
+    "董事(許介立)之配偶及未成年子女",
+    631,
+    0
+   ],
+   [
+    "董事: 台灣創業投資股份有限公司",
+    1680000,
+    0
+   ],
+   [
+    "董事(台灣創業投資股份有限公司)之法人代表人: 柯長崎",
+    7896867,
+    0
+   ],
+   [
+    "董事(台灣創業投資股份有限公司)之法人代表人(柯長崎)之配偶及未成年子女",
+    30645,
+    0
+   ],
+   [
+    "獨立董事: 沈文忠",
+    2836000,
+    0
+   ],
+   [
+    "獨立董事(沈文忠)之配偶及未成年子女",
+    2315000,
+    0
+   ],
+   [
+    "副總經理: 王柏堂",
+    510548,
+    0
+   ],
+   [
+    "副總經理(王柏堂)之配偶及未成年子女",
+    486,
+    0
+   ],
+   [
+    "副總經理: 梁志賢",
+    58000,
+    0
+   ],
+   [
+    "副總經理: 徐文達",
+    1333000,
+    0
+   ],
+   [
+    "副總經理(譚仲興)之配偶及未成年子女",
+    6000,
+    0
+   ],
+   [
+    "副總經理: 張以昀",
+    85246,
+    0
+   ],
+   [
+    "副總經理: 張明智",
+    1919489,
+    0
+   ],
+   [
+    "副總經理: 邱逸強",
+    280000,
+    0
+   ],
+   [
+    "副總經理(邱逸強)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "副總經理: 陳柏亨",
+    280010,
+    0
+   ],
+   [
+    "副總經理/會計部門主管: 王正強",
+    955808,
+    0
+   ],
+   [
+    "副總經理/會計部門主管(王正強)之配偶及未成年子女",
+    30,
+    0
+   ],
+   [
+    "副總經理: 蘇政暉",
+    105000,
+    0
+   ],
+   [
+    "副總經理/財務部門主管: 余國棟",
+    60000,
+    0
+   ],
+   [
+    "副總經理: 陳信仲",
+    10862383,
+    0
+   ],
+   [
+    "副總經理(陳信仲)之配偶及未成年子女",
+    200000,
+    0
+   ],
+   [
+    "副總經理: 汪偉佳",
+    120000,
+    0
+   ],
+   [
+    "副總經理: 蔣乃瑕",
+    27000,
+    0
+   ],
+   [
+    "副總經理(蔣乃瑕)之配偶及未成年子女",
+    50000,
+    0
+   ],
+   [
+    "副總經理(陳建昌)之配偶及未成年子女",
+    454000,
+    0
+   ],
+   [
+    "副總經理: 陳朝榮",
+    15000,
+    0
+   ],
+   [
+    "副總經理(陳朝榮)之配偶及未成年子女",
+    18000,
+    0
+   ],
+   [
+    "副總經理: 陳益昌",
+    1000,
+    0
+   ],
+   [
+    "副總經理(陳益昌)之配偶及未成年子女",
+    15000,
+    0
+   ],
+   [
+    "副總經理: 楊聯全",
+    35000,
+    0
+   ],
+   [
+    "副總經理(李德治)之配偶及未成年子女",
+    10000,
+    0
+   ],
+   [
+    "副總經理(蔡賢諭)之配偶及未成年子女",
+    80000,
+    0
+   ],
+   [
+    "副總經理(劉慕德)之配偶及未成年子女",
+    8100,
+    0
+   ],
+   [
+    "協理: 余慧均",
+    4000,
+    0
+   ]
+  ]
  },
  {
   "id": "2323-11509",
@@ -3303,7 +4933,54 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2323&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2323&year=115&month=09",
+  "rest": [
+   [
+    "董事長/其他: 翁明顯",
+    82284355,
+    0
+   ],
+   [
+    "董事長/其他(翁明顯)之配偶及未成年子女",
+    23617318,
+    0
+   ],
+   [
+    "董事/副總經理: 楊雅琇",
+    9317996,
+    0
+   ],
+   [
+    "董事: 蔡文",
+    1439167,
+    0
+   ],
+   [
+    "董事: 曾逸安",
+    1064273,
+    0
+   ],
+   [
+    "董事: 蔡宗翰",
+    1439328,
+    0
+   ],
+   [
+    "獨立董事(陳慶昌)之配偶及未成年子女",
+    3,
+    0
+   ],
+   [
+    "副總經理: 楊麗容",
+    23617318,
+    0
+   ],
+   [
+    "副總經理(楊麗容)之配偶及未成年子女",
+    82284355,
+    0
+   ]
+  ]
  },
  {
   "id": "8436-11509",
@@ -3419,7 +5096,54 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8436&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8436&year=115&month=09",
+  "rest": [
+   [
+    "董事長(詠江投資股份有限公司)之法人代表人(林詠翔)之配偶及未成年子女/總經理(林詠翔)之配偶及未成年子女",
+    46000,
+    0
+   ],
+   [
+    "董事: 陽光投資股份有限公司",
+    3851053,
+    0
+   ],
+   [
+    "董事(陽光投資股份有限公司)之法人代表人: 李碧淑",
+    1324,
+    0
+   ],
+   [
+    "董事: 和康生物科技股份有限公司",
+    2531000,
+    0
+   ],
+   [
+    "董事(和康生物科技股份有限公司)之法人代表人: 陳敬亭",
+    70985,
+    0
+   ],
+   [
+    "獨立董事: 何淑敏",
+    1000,
+    0
+   ],
+   [
+    "副總經理: 陳信良",
+    3474,
+    0
+   ],
+   [
+    "副總經理: 詹淑婷",
+    24148,
+    0
+   ],
+   [
+    "協理: 黃振嘉",
+    27900,
+    0
+   ]
+  ]
  },
  {
   "id": "6592-11509",
@@ -3505,7 +5229,54 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6592&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6592&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/大股東: 和展投資股份有限公司",
+    291371701,
+    0
+   ],
+   [
+    "董事/大股東: 日商豊田財務服務株式會社",
+    147374814,
+    0
+   ],
+   [
+    "董事(和展投資股份有限公司)之法人代表人(黃怡然)之配偶及未成年子女",
+    12463,
+    0
+   ],
+   [
+    "總經理: 林彥良",
+    196009,
+    0
+   ],
+   [
+    "副總經理: 李佳峰",
+    49852,
+    0
+   ],
+   [
+    "協理(杜俊毅)之配偶及未成年子女",
+    82255,
+    0
+   ],
+   [
+    "協理: 廖欽佐",
+    24926,
+    0
+   ],
+   [
+    "協理(林瑋)之配偶及未成年子女",
+    31157,
+    0
+   ],
+   [
+    "會計部門主管(張富結)之配偶及未成年子女",
+    2163,
+    0
+   ]
+  ]
  },
  {
   "id": "6217-11509",
@@ -3591,7 +5362,44 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6217&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6217&year=115&month=09",
+  "rest": [
+   [
+    "董事: 立齊投資有限公司",
+    845700,
+    0
+   ],
+   [
+    "董事: 蔡宗明",
+    257423,
+    0
+   ],
+   [
+    "總經理: 馮明欽",
+    9000,
+    0
+   ],
+   [
+    "副總經理: 楊璽邁",
+    2000,
+    0
+   ],
+   [
+    "協理: 劉立德",
+    33000,
+    0
+   ],
+   [
+    "協理(劉立德)之配偶及未成年子女",
+    6602,
+    0
+   ],
+   [
+    "協理: 林芳玉",
+    14464,
+    0
+   ]
+  ]
  },
  {
   "id": "1532-11509",
@@ -3645,7 +5453,94 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1532&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1532&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 焜源開發股份有限公司",
+    1421000,
+    0
+   ],
+   [
+    "董事長(焜源開發股份有限公司)之法人代表人: 林廷芳",
+    980420,
+    0
+   ],
+   [
+    "董事長(焜源開發股份有限公司)之法人代表人(林廷芳)之配偶及未成年子女",
+    23413,
+    0
+   ],
+   [
+    "副董事長: 何承育",
+    4056384,
+    0
+   ],
+   [
+    "副董事長(何承育)利用他人名義持有者: 啾寶投資股份有限公司",
+    142000,
+    0
+   ],
+   [
+    "董事: 吳淑娟",
+    5702198,
+    2145649
+   ],
+   [
+    "董事(吳淑娟)之配偶及未成年子女",
+    26312540,
+    12059000
+   ],
+   [
+    "董事: 曹明宏",
+    3092879,
+    0
+   ],
+   [
+    "董事(曹明宏)利用他人名義持有者: 宏雨投資股份有限公司",
+    15676900,
+    14000000
+   ],
+   [
+    "董事: 何佩芬",
+    6750833,
+    0
+   ],
+   [
+    "董事(何佩芬)利用他人名義持有者: 翊熙投資股份有限公司",
+    3249167,
+    0
+   ],
+   [
+    "總經理: 麥聖偉",
+    11000,
+    0
+   ],
+   [
+    "協理: 陳鴻毅",
+    167265,
+    0
+   ],
+   [
+    "協理(陳鴻毅)之配偶及未成年子女",
+    62546,
+    0
+   ],
+   [
+    "協理: 曹力仁",
+    658821,
+    0
+   ],
+   [
+    "協理(曹力仁)利用他人名義持有者: 牧股份有限公司",
+    720000,
+    0
+   ],
+   [
+    "協理: 許鳳容",
+    60,
+    0
+   ]
+  ]
  },
  {
   "id": "5351-11509",
@@ -3730,7 +5625,114 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5351&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5351&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 盧超群",
+    11949727,
+    0
+   ],
+   [
+    "董事長(盧超群)之配偶及未成年子女",
+    12967744,
+    0
+   ],
+   [
+    "董事長(盧超群)利用他人名義持有者: 天成智匯科技股份有限公司",
+    750000,
+    0
+   ],
+   [
+    "董事: 久疆投資股份有限公司",
+    853155,
+    0
+   ],
+   [
+    "董事: 凱駿投資股份有限公司",
+    7322,
+    0
+   ],
+   [
+    "董事(凱駿投資股份有限公司)之法人代表人/其他: 戎博斗",
+    90315,
+    0
+   ],
+   [
+    "董事(凱駿投資股份有限公司)之法人代表人(戎博斗)之配偶及未成年子女/其他(戎博斗)之配偶及未成年子女",
+    35463,
+    0
+   ],
+   [
+    "董事(凱駿投資股份有限公司)之法人代表人: 徐美玲",
+    59783,
+    0
+   ],
+   [
+    "董事(凱駿投資股份有限公司)之法人代表人(徐美玲)之配偶及未成年子女",
+    37000,
+    0
+   ],
+   [
+    "董事/總經理: 鄧茂松",
+    1348219,
+    0
+   ],
+   [
+    "副總經理: 王騰緯",
+    10000,
+    0
+   ],
+   [
+    "副總經理: 夏濬",
+    38152,
+    0
+   ],
+   [
+    "副總經理(夏濬)之配偶及未成年子女",
+    7147,
+    0
+   ],
+   [
+    "副總經理: 鍾榮坤",
+    214720,
+    0
+   ],
+   [
+    "協理: 洪富勇",
+    130574,
+    0
+   ],
+   [
+    "協理: 王文祺",
+    220211,
+    0
+   ],
+   [
+    "協理: 姚子欽",
+    112000,
+    0
+   ],
+   [
+    "協理: 闕壯穎",
+    158820,
+    0
+   ],
+   [
+    "協理: 王國斌",
+    140000,
+    0
+   ],
+   [
+    "協理: 陳和穎",
+    140167,
+    0
+   ],
+   [
+    "財務部門主管: 謝瑞玲",
+    20700,
+    0
+   ]
+  ]
  },
  {
   "id": "4934-11509",
@@ -3784,7 +5786,49 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4934&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4934&year=115&month=09",
+  "rest": [
+   [
+    "董事長/其他: 謝明凱",
+    11588,
+    0
+   ],
+   [
+    "董事長/其他(謝明凱)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "董事/大股東: 廣運機械工程股份有限公司",
+    61132856,
+    0
+   ],
+   [
+    "董事(廣運機械工程股份有限公司)之法人代表人: 林宛萱",
+    2000,
+    0
+   ],
+   [
+    "董事(廣運機械工程股份有限公司)之法人代表人(林宛萱)之配偶及未成年子女",
+    11588,
+    0
+   ],
+   [
+    "董事: 謝明智",
+    522,
+    0
+   ],
+   [
+    "董事(謝明智)之配偶及未成年子女",
+    20000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他: 余秀珍",
+    29087,
+    0
+   ]
+  ]
  },
  {
   "id": "1108-11509",
@@ -3838,7 +5882,54 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1108&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1108&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事: 世易水泥股份有限公司",
+    6632588,
+    0
+   ],
+   [
+    "董事長(世易水泥股份有限公司)之法人代表人/財務部門主管: 陳韻如",
+    7952298,
+    2580000
+   ],
+   [
+    "董事: 張祥麟",
+    7539587,
+    0
+   ],
+   [
+    "董事(世易水泥股份有限公司)之法人代表人: 蕭宇翔",
+    2266891,
+    0
+   ],
+   [
+    "董事: 程尚楷",
+    1832666,
+    0
+   ],
+   [
+    "總經理: 陳明賢",
+    204197,
+    0
+   ],
+   [
+    "總經理(陳明賢)之配偶及未成年子女",
+    9740,
+    0
+   ],
+   [
+    "經理: 溫秀菊",
+    13717,
+    0
+   ],
+   [
+    "會計部門主管: 張擎天",
+    21000,
+    0
+   ]
+  ]
  },
  {
   "id": "2402-11509",
@@ -3892,7 +5983,79 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2402&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2402&year=115&month=09",
+  "rest": [
+   [
+    "董事長/大股東/其他: 黃秋永",
+    12355089,
+    0
+   ],
+   [
+    "董事長/大股東/其他(黃秋永)之配偶及未成年子女",
+    3180790,
+    0
+   ],
+   [
+    "董事長(黃秋永)利用他人名義持有者/大股東(黃秋永)利用他人名義持有者/其他: 法拉利投資股份有限公司",
+    21928481,
+    0
+   ],
+   [
+    "董事長(黃秋永)利用他人名義持有者/副總經理/大股東(黃秋永)利用他人名義持有者/其他: 許玲瑜",
+    550802,
+    0
+   ],
+   [
+    "董事長(黃秋永)利用他人名義持有者/大股東(黃秋永)利用他人名義持有者/其他: 創意投資股份有限公司",
+    21587480,
+    0
+   ],
+   [
+    "副董事長: 黃麗玲",
+    4707083,
+    0
+   ],
+   [
+    "副董事長(黃麗玲)之配偶及未成年子女",
+    2513994,
+    0
+   ],
+   [
+    "董事/總經理: 曾恭勝",
+    1362000,
+    0
+   ],
+   [
+    "董事/總經理(曾恭勝)之配偶及未成年子女",
+    986000,
+    0
+   ],
+   [
+    "副總經理: 吳烽鑫",
+    810000,
+    0
+   ],
+   [
+    "副總經理: 杜宗穎",
+    200000,
+    0
+   ],
+   [
+    "副總經理(許玲瑜)之配偶及未成年子女",
+    12000,
+    0
+   ],
+   [
+    "財務部門主管/其他: 黃彥翔",
+    300000,
+    0
+   ],
+   [
+    "會計部門主管: 鄭靜怡",
+    40040,
+    0
+   ]
+  ]
  },
  {
   "id": "2211-11509",
@@ -3977,7 +6140,84 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2211&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2211&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/大股東: 長榮海運股份有限公司",
+    79248000,
+    0
+   ],
+   [
+    "董事長(長榮海運股份有限公司)之法人代表人: 林耿立",
+    139000,
+    0
+   ],
+   [
+    "董事長(長榮海運股份有限公司)之法人代表人(林耿立)之配偶及未成年子女",
+    62943,
+    0
+   ],
+   [
+    "董事: 繪股份有限公司",
+    3200000,
+    0
+   ],
+   [
+    "獨立董事(楊春欽)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "總經理: 劉邦恩",
+    63058,
+    0
+   ],
+   [
+    "副總經理: 簡枝龍",
+    20000,
+    0
+   ],
+   [
+    "協理: 歐南興",
+    47467,
+    0
+   ],
+   [
+    "協理: 蔡素雲",
+    1935,
+    0
+   ],
+   [
+    "協理: 李貞宜",
+    3000,
+    0
+   ],
+   [
+    "協理(林家陞)之配偶及未成年子女",
+    10000,
+    0
+   ],
+   [
+    "協理: 王朝君",
+    6000,
+    0
+   ],
+   [
+    "協理(王朝君)之配偶及未成年子女",
+    9000,
+    0
+   ],
+   [
+    "大股東: 張國華",
+    25756820,
+    0
+   ],
+   [
+    "大股東(張國華)之配偶及未成年子女",
+    20330000,
+    0
+   ]
+  ]
  },
  {
   "id": "5388-11509",
@@ -4062,7 +6302,84 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5388&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5388&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 超越投資股份有限公司",
+    3000000,
+    1200000
+   ],
+   [
+    "董事長(超越投資股份有限公司)之法人代表人: 王煒",
+    3141006,
+    1500000
+   ],
+   [
+    "董事: 怡和財務顧問股份有限公司",
+    3671926,
+    1380000
+   ],
+   [
+    "董事(怡和財務顧問股份有限公司)之法人代表人(王伯元)之配偶及未成年子女",
+    4809322,
+    500000
+   ],
+   [
+    "董事(焯見投資股份有限公司)之法人代表人/總經理: 林斌",
+    1262201,
+    900000
+   ],
+   [
+    "董事(焯見投資股份有限公司)之法人代表人(林斌)之配偶及未成年子女/總經理(林斌)之配偶及未成年子女",
+    186896,
+    0
+   ],
+   [
+    "董事: 允周投資股份有限公司",
+    3090000,
+    1545000
+   ],
+   [
+    "副總經理: 王迪胤",
+    1095000,
+    0
+   ],
+   [
+    "副總經理: 李銘煒",
+    827890,
+    0
+   ],
+   [
+    "副總經理(李銘煒)利用他人名義持有者: 貞前股份有限公司",
+    1100000,
+    440000
+   ],
+   [
+    "副總經理: 劉維宇",
+    350000,
+    0
+   ],
+   [
+    "副總經理: 李惠茹",
+    90000,
+    0
+   ],
+   [
+    "副總經理: 黃恩旭",
+    60000,
+    0
+   ],
+   [
+    "副總經理: 韓慶仁",
+    373000,
+    0
+   ],
+   [
+    "協理/會計部門主管/其他: 鄭吉利",
+    19000,
+    0
+   ]
+  ]
  },
  {
   "id": "3703-11509",
@@ -4116,7 +6433,44 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3703&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3703&year=115&month=09",
+  "rest": [
+   [
+    "董事長(維達開發股份有限公司)之法人代表人: 殷琪",
+    903298,
+    0
+   ],
+   [
+    "董事: 吉劭股份有限公司",
+    63755667,
+    31800000
+   ],
+   [
+    "董事(吉劭股份有限公司)之法人代表人: 江雄",
+    124953,
+    0
+   ],
+   [
+    "董事(吉劭股份有限公司)之法人代表人(江雄)之配偶及未成年子女",
+    7000,
+    0
+   ],
+   [
+    "副總經理(王偉凡)之配偶及未成年子女",
+    20000,
+    0
+   ],
+   [
+    "協理: 王志宏",
+    1000,
+    0
+   ],
+   [
+    "大股東: 英屬維京群島商坦摩頓有限公司",
+    85672300,
+    0
+   ]
+  ]
  },
  {
   "id": "8454-11509",
@@ -4201,7 +6555,109 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8454&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8454&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/大股東: 大富媒體科技股份有限公司",
+    119278374,
+    0
+   ],
+   [
+    "董事(大富媒體科技股份有限公司)之法人代表人: 林之晨",
+    2668,
+    0
+   ],
+   [
+    "董事(大富媒體科技股份有限公司)之法人代表人: 蔡承道",
+    208925,
+    0
+   ],
+   [
+    "董事(大富媒體科技股份有限公司)之法人代表人/總經理: 谷元宏",
+    23579,
+    0
+   ],
+   [
+    "董事/大股東: 東安投資股份有限公司",
+    27903922,
+    0
+   ],
+   [
+    "副總經理: 洪偉釗",
+    4534,
+    0
+   ],
+   [
+    "副總經理: 王莉蓉",
+    4534,
+    0
+   ],
+   [
+    "副總經理(王莉蓉)之配偶及未成年子女",
+    1891,
+    0
+   ],
+   [
+    "副總經理: 謝友甄",
+    59179,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管: 呂鈺萍",
+    137766,
+    0
+   ],
+   [
+    "副總經理: 林合壎",
+    2434,
+    0
+   ],
+   [
+    "副總經理: 林雅雯",
+    1485,
+    0
+   ],
+   [
+    "協理: 黃畹婷",
+    1891,
+    0
+   ],
+   [
+    "協理: 李力安",
+    5255,
+    0
+   ],
+   [
+    "協理: 吳佩如",
+    77616,
+    0
+   ],
+   [
+    "協理(林唯堯)之配偶及未成年子女",
+    148,
+    0
+   ],
+   [
+    "協理(莊欽印)之配偶及未成年子女",
+    154,
+    0
+   ],
+   [
+    "協理: 吳康德",
+    64,
+    0
+   ],
+   [
+    "協理(吳康德)之配偶及未成年子女",
+    149,
+    0
+   ],
+   [
+    "協理: 劉珮昀",
+    4000,
+    0
+   ]
+  ]
  },
  {
   "id": "2439-11509",
@@ -4286,7 +6742,129 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2439&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2439&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 通虔投資股份有限公司",
+    7053316,
+    0
+   ],
+   [
+    "董事長(通虔投資股份有限公司)之法人代表人: 廖耕彬",
+    31655,
+    0
+   ],
+   [
+    "董事長(通虔投資股份有限公司)之法人代表人(廖耕彬)之配偶及未成年子女",
+    101667,
+    0
+   ],
+   [
+    "董事: 宗泉投資股份有限公司",
+    3218272,
+    0
+   ],
+   [
+    "董事(宗泉投資股份有限公司)之法人代表人: 廖祿立",
+    1016754,
+    0
+   ],
+   [
+    "董事(宗泉投資股份有限公司)之法人代表人(廖祿立)之配偶及未成年子女",
+    270723,
+    0
+   ],
+   [
+    "董事: 魏文傑",
+    7762611,
+    0
+   ],
+   [
+    "董事(魏文傑)之配偶及未成年子女",
+    139426,
+    0
+   ],
+   [
+    "董事(魏文傑)利用他人名義持有者: 恕正投資有限公司",
+    2181433,
+    0
+   ],
+   [
+    "董事(呈昇投資股份有限公司)之法人代表人/總經理: 黃朝豊",
+    243158,
+    0
+   ],
+   [
+    "董事(呈昇投資股份有限公司)之法人代表人(黃朝豊)之配偶及未成年子女/總經理(黃朝豊)之配偶及未成年子女",
+    42535,
+    0
+   ],
+   [
+    "董事法人代表人利用他人名義持有者: 善德投資（股）公司",
+    1184239,
+    0
+   ],
+   [
+    "董事(呈昇投資股份有限公司)之法人代表人(廖崇熙)之配偶及未成年子女",
+    1189,
+    0
+   ],
+   [
+    "董事: 恕正投資股份有限公司",
+    2181433,
+    0
+   ],
+   [
+    "董事(恕正投資股份有限公司)之法人代表人/副總經理: 蘇勇盛",
+    358244,
+    0
+   ],
+   [
+    "總經理(黃朝豊)利用他人名義持有者: 善德投資股份有限公司",
+    1184239,
+    0
+   ],
+   [
+    "副總經理: 張瑞成",
+    128415,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管: 林洳萱",
+    101652,
+    0
+   ],
+   [
+    "副總經理: 梁坤棠",
+    47267,
+    0
+   ],
+   [
+    "副總經理(梁坤棠)之配偶及未成年子女",
+    8293,
+    0
+   ],
+   [
+    "副總經理: 陳文娟",
+    129839,
+    0
+   ],
+   [
+    "經理: 江詠樂",
+    73952,
+    0
+   ],
+   [
+    "經理: 蔡有智",
+    192,
+    0
+   ],
+   [
+    "其他: 翁英傑",
+    32305,
+    0
+   ]
+  ]
  },
  {
   "id": "6873-11509",
@@ -4403,7 +6981,94 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6873&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6873&year=115&month=09",
+  "rest": [
+   [
+    "董事: 超能詠盛有限公司",
+    1172566,
+    150000
+   ],
+   [
+    "董事(超能詠盛有限公司)之法人代表人(鄭涵)之配偶及未成年子女",
+    74100,
+    0
+   ],
+   [
+    "董事/董事法人代表人利用他人名義持有者: 薩摩亞商ＧＲＥＥＮＲＩＶＥＲＩＮＴＥＲＮＡＴＩＯＮＡＬＬＴＤ．",
+    558314,
+    0
+   ],
+   [
+    "獨立董事: 吳豐盛",
+    110023,
+    0
+   ],
+   [
+    "獨立董事(鄧人豪)之配偶及未成年子女",
+    4000,
+    0
+   ],
+   [
+    "副總經理: 李永清",
+    550610,
+    0
+   ],
+   [
+    "協理: 謝紫燕",
+    906521,
+    0
+   ],
+   [
+    "協理: 葉慧蘭",
+    37818,
+    0
+   ],
+   [
+    "協理: 鄭羨蓉",
+    177813,
+    0
+   ],
+   [
+    "協理(鄭羨蓉)之配偶及未成年子女",
+    89202,
+    0
+   ],
+   [
+    "協理: 蔡宗恩",
+    54670,
+    50000
+   ],
+   [
+    "協理: 甘霖",
+    51102,
+    0
+   ],
+   [
+    "協理: 吳俊儀",
+    212744,
+    90000
+   ],
+   [
+    "協理: 鍾志民",
+    31431,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他: 廖彥凱",
+    248661,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他(廖彥凱)之配偶及未成年子女",
+    46675,
+    0
+   ],
+   [
+    "其他: 張勁皓",
+    43221,
+    0
+   ]
+  ]
  },
  {
   "id": "2442-11509",
@@ -4830,7 +7495,8 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2442&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2442&year=115&month=09",
+  "rest": []
  },
  {
   "id": "4919-11509",
@@ -4884,7 +7550,59 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4919&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4919&year=115&month=09",
+  "rest": [
+   [
+    "董事長(華邦電子股份有限公司)之法人代表人/其他: 蘇源茂",
+    65000,
+    0
+   ],
+   [
+    "董事: 金鑫投資股份有限公司",
+    5440219,
+    0
+   ],
+   [
+    "董事: 林任烈",
+    307421,
+    0
+   ],
+   [
+    "總經理: 楊欣龍",
+    99362,
+    0
+   ],
+   [
+    "副總經理/財務部門主管: 賴秀芬",
+    75000,
+    0
+   ],
+   [
+    "副總經理: 鄭又菘",
+    29000,
+    0
+   ],
+   [
+    "副總經理: 曾經翔",
+    10000,
+    0
+   ],
+   [
+    "副總經理: 林光論",
+    843,
+    0
+   ],
+   [
+    "會計部門主管: 賴惠君",
+    10,
+    0
+   ],
+   [
+    "其他: 范祥雲",
+    354463,
+    0
+   ]
+  ]
  },
  {
   "id": "3036-11509",
@@ -4938,7 +7656,109 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3036&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3036&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理/大股東: 鄭文宗",
+    25757112,
+    4500000
+   ],
+   [
+    "董事長/總經理/大股東(鄭文宗)之配偶及未成年子女",
+    5035194,
+    4178000
+   ],
+   [
+    "董事長(鄭文宗)利用他人名義持有者/董事/董事法人代表人利用他人名義持有者/總經理(鄭文宗)利用他人名義持有者/副總經理(許文紅)利用他人名義持有者/大股東(鄭文宗)利用他人名義持有者: 文友投資股份有限公司",
+    3493760,
+    679480
+   ],
+   [
+    "董事長(鄭文宗)利用他人名義持有者/董事法人代表人利用他人名義持有者/總經理(鄭文宗)利用他人名義持有者/副總經理(許文紅)利用他人名義持有者/大股東(鄭文宗)利用他人名義持有者: 紹成投資股份有限公司",
+    8000000,
+    0
+   ],
+   [
+    "董事長(鄭文宗)利用他人名義持有者/董事法人代表人利用他人名義持有者/總經理(鄭文宗)利用他人名義持有者/副總經理(許文紅)利用他人名義持有者/大股東(鄭文宗)利用他人名義持有者: 紹陽投資股份有限公司",
+    86590066,
+    39061780
+   ],
+   [
+    "董事(文友投資股份有限公司)之法人代表人/副總經理: 許文紅",
+    5035194,
+    4178000
+   ],
+   [
+    "董事(文友投資股份有限公司)之法人代表人(許文紅)之配偶及未成年子女/副總經理(許文紅)之配偶及未成年子女",
+    25757112,
+    4500000
+   ],
+   [
+    "董事/大股東: 祥碩科技股份有限公司",
+    188720421,
+    0
+   ],
+   [
+    "董事(祥碩科技股份有限公司)之法人代表人: 林哲偉",
+    1000,
+    0
+   ],
+   [
+    "董事: 高新明",
+    4474434,
+    0
+   ],
+   [
+    "董事: ＢＡＩＧＭＩＲＺＡ ＯＭＡＲ",
+    120000,
+    0
+   ],
+   [
+    "董事: 黃仁虎",
+    2000000,
+    0
+   ],
+   [
+    "獨立董事(丁克華)之配偶及未成年子女",
+    450000,
+    0
+   ],
+   [
+    "獨立董事(張家麒)之配偶及未成年子女",
+    5000,
+    0
+   ],
+   [
+    "副總經理: 文興康",
+    1167875,
+    0
+   ],
+   [
+    "副總經理(文興康)之配偶及未成年子女",
+    213816,
+    200000
+   ],
+   [
+    "副總經理: 張文聰",
+    479675,
+    0
+   ],
+   [
+    "副總經理(張文聰)之配偶及未成年子女",
+    19147,
+    0
+   ],
+   [
+    "副總經理: 張嘉昌",
+    258193,
+    0
+   ],
+   [
+    "副總經理/財務部門主管: 呂勇宏",
+    753821,
+    0
+   ]
+  ]
  },
  {
   "id": "5512-11509",
@@ -5023,7 +7843,84 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5512&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5512&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 郭濟綱",
+    719034,
+    0
+   ],
+   [
+    "董事長/總經理(郭濟綱)之配偶及未成年子女",
+    2918360,
+    0
+   ],
+   [
+    "董事: 郭濟安",
+    114323,
+    0
+   ],
+   [
+    "董事: 順煜投資股份有限公司",
+    13406334,
+    0
+   ],
+   [
+    "董事(順煜投資股份有限公司)之法人代表人: 郭可中",
+    332772,
+    0
+   ],
+   [
+    "董事(冠翔投資股份有限公司)之法人代表人: 洪全福",
+    1516901,
+    0
+   ],
+   [
+    "董事(冠翔投資股份有限公司)之法人代表人(洪全福)之配偶及未成年子女",
+    224234,
+    0
+   ],
+   [
+    "董事: 力慈事業股份有限公司",
+    2925669,
+    2840000
+   ],
+   [
+    "董事(力慈事業股份有限公司)之法人代表人: 郭亞婷",
+    942,
+    0
+   ],
+   [
+    "董事(力慈事業股份有限公司)之法人代表人(郭亞婷)之配偶及未成年子女",
+    1806800,
+    0
+   ],
+   [
+    "獨立董事(林俊良)之配偶及未成年子女",
+    9074,
+    0
+   ],
+   [
+    "財務部門主管: 鍾莉燕",
+    1788,
+    0
+   ],
+   [
+    "財務部門主管(鍾莉燕)之配偶及未成年子女",
+    10000,
+    0
+   ],
+   [
+    "會計部門主管: 柯賢仁",
+    102605,
+    0
+   ],
+   [
+    "會計部門主管(柯賢仁)之配偶及未成年子女",
+    1069,
+    0
+   ]
+  ]
  },
  {
   "id": "4532-11509",
@@ -5077,7 +7974,134 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4532&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4532&year=115&month=09",
+  "rest": [
+   [
+    "董事長/副董事長/董事/大股東: 聲寶股份有限公司",
+    143220160,
+    0
+   ],
+   [
+    "董事長(聲寶股份有限公司)之法人代表人(陳盛沺)之配偶及未成年子女/其他(陳盛沺)之配偶及未成年子女",
+    733,
+    0
+   ],
+   [
+    "副董事長(聲寶股份有限公司)之法人代表人: 楊正民",
+    100000,
+    0
+   ],
+   [
+    "董事(聲寶股份有限公司)之法人代表人/總經理: 馮明法",
+    349879,
+    0
+   ],
+   [
+    "董事: 銓寶投資有限公司",
+    6147762,
+    0
+   ],
+   [
+    "董事: 中國鋼鐵股份有限公司",
+    23002022,
+    0
+   ],
+   [
+    "董事(中國鋼鐵股份有限公司)之法人代表人: 黃慶淵",
+    12000,
+    0
+   ],
+   [
+    "董事: 日商夏普株式會社",
+    22771289,
+    0
+   ],
+   [
+    "副總經理: 吳以文",
+    478957,
+    0
+   ],
+   [
+    "協理: 劉士傑",
+    92193,
+    0
+   ],
+   [
+    "協理: 簡正中",
+    45823,
+    0
+   ],
+   [
+    "協理(簡正中)之配偶及未成年子女",
+    3000,
+    0
+   ],
+   [
+    "協理: 羅培宙",
+    50000,
+    0
+   ],
+   [
+    "協理: 謝明峰",
+    20050,
+    0
+   ],
+   [
+    "協理: 張君豪",
+    19000,
+    0
+   ],
+   [
+    "協理: 徐錫崑",
+    69552,
+    0
+   ],
+   [
+    "財務部門主管/其他: 柯志成",
+    247783,
+    0
+   ],
+   [
+    "會計部門主管: 吳金梅",
+    42767,
+    0
+   ],
+   [
+    "會計部門主管(吳金梅)之配偶及未成年子女",
+    266,
+    0
+   ],
+   [
+    "其他: 郭文振",
+    200000,
+    0
+   ],
+   [
+    "其他(郭文振)之配偶及未成年子女",
+    8833,
+    0
+   ],
+   [
+    "其他: 王曉文",
+    51000,
+    0
+   ],
+   [
+    "其他: 王周強",
+    27000,
+    0
+   ],
+   [
+    "其他: 廖學衍",
+    50000,
+    0
+   ],
+   [
+    "其他: 余中原",
+    15000,
+    0
+   ]
+  ]
  },
  {
   "id": "6589-11509",
@@ -5162,7 +8186,109 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6589&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6589&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 劉理成",
+    2573690,
+    0
+   ],
+   [
+    "董事長/總經理(劉理成)之配偶及未成年子女",
+    115914,
+    0
+   ],
+   [
+    "董事: 行政院國家發展基金管理會",
+    15288860,
+    0
+   ],
+   [
+    "董事: 耀華玻璃股份有限公司管理委員會",
+    13078082,
+    0
+   ],
+   [
+    "董事: 鴻準精密工業股份有限公司",
+    27500000,
+    0
+   ],
+   [
+    "獨立董事: 江耀國",
+    34486,
+    0
+   ],
+   [
+    "副總經理: 張志榮",
+    863276,
+    0
+   ],
+   [
+    "副總經理(張志榮)之配偶及未成年子女",
+    280000,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管: 楊秀權",
+    684227,
+    0
+   ],
+   [
+    "副總經理: 林靜雯",
+    31966,
+    0
+   ],
+   [
+    "副總經理(林靜雯)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "協理: 朱勝忠",
+    502997,
+    0
+   ],
+   [
+    "協理: 林藹寧",
+    539766,
+    0
+   ],
+   [
+    "協理: 吳燦輝",
+    255904,
+    0
+   ],
+   [
+    "協理: 劉聿紋",
+    184510,
+    0
+   ],
+   [
+    "協理: 王宗智",
+    54824,
+    0
+   ],
+   [
+    "協理(王宗智)之配偶及未成年子女",
+    578,
+    0
+   ],
+   [
+    "協理: 陳箐瓔",
+    102234,
+    0
+   ],
+   [
+    "協理: 李元鳳",
+    59995,
+    0
+   ],
+   [
+    "協理: 吳思緯",
+    25163,
+    0
+   ]
+  ]
  },
  {
   "id": "6165-11509",
@@ -5247,7 +8373,34 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6165&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6165&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事長法人代表人利用他人名義持有者/總經理(王亦衡)利用他人名義持有者/其他: 展曄投資有限公司",
+    12000,
+    0
+   ],
+   [
+    "董事/大股東(智通科創股份有限公司)利用他人名義持有者: 永美投資有限公司",
+    26000,
+    0
+   ],
+   [
+    "獨立董事: 施靜慧",
+    2000,
+    0
+   ],
+   [
+    "大股東(智通科創股份有限公司)利用他人名義持有者: 聯和科創股份有限公司",
+    410000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他: 陳華滋",
+    84000,
+    0
+   ]
+  ]
  },
  {
   "id": "2393-11509",
@@ -5332,7 +8485,34 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2393&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2393&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 葉寅夫",
+    14168553,
+    0
+   ],
+   [
+    "董事長(葉寅夫)之配偶及未成年子女",
+    651333,
+    0
+   ],
+   [
+    "董事: 周博文",
+    9100000,
+    0
+   ],
+   [
+    "董事(周博文)之配偶及未成年子女",
+    6460000,
+    0
+   ],
+   [
+    "董事/副總經理: 葉丁瑋",
+    500000,
+    0
+   ]
+  ]
  },
  {
   "id": "5457-11509",
@@ -5450,7 +8630,69 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5457&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5457&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事長法人代表人利用他人名義持有者/董事/總經理(蔡鎮隆)利用他人名義持有者: 立康企管顧問股份有限公司",
+    12352369,
+    8510000
+   ],
+   [
+    "董事長(立康企管顧問股份有限公司)之法人代表人/總經理: 蔡鎮隆",
+    638513,
+    0
+   ],
+   [
+    "董事/大股東: 香港商聯滔電子有限公司",
+    39989551,
+    0
+   ],
+   [
+    "董事(香港商聯滔電子有限公司)之法人代表人(蔡佳衛)之配偶及未成年子女",
+    10000,
+    0
+   ],
+   [
+    "董事(立康企管顧問股份有限公司)之法人代表人: 徐嘉德",
+    1169451,
+    0
+   ],
+   [
+    "董事法人代表人利用他人名義持有者: 和麗投資有限公司",
+    497239,
+    270000
+   ],
+   [
+    "董事法人代表人利用他人名義持有者: 宸歆有限公司",
+    659584,
+    0
+   ],
+   [
+    "獨立董事: 鍾鼎君",
+    55000,
+    0
+   ],
+   [
+    "獨立董事: 連祥一",
+    50000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他: 林宏昇",
+    21500,
+    0
+   ],
+   [
+    "其他: 謝淑芬",
+    153000,
+    0
+   ],
+   [
+    "其他: 王俐璇",
+    205132,
+    0
+   ]
+  ]
  },
  {
   "id": "8111-11509",
@@ -5535,7 +8777,79 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8111&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8111&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理/大股東: 童義興",
+    10675543,
+    0
+   ],
+   [
+    "董事長/總經理/大股東(童義興)之配偶及未成年子女",
+    1419259,
+    0
+   ],
+   [
+    "董事: 周文宗",
+    4217062,
+    0
+   ],
+   [
+    "董事(周文宗)之配偶及未成年子女",
+    3115,
+    0
+   ],
+   [
+    "董事: 劉于竹",
+    1419259,
+    0
+   ],
+   [
+    "董事(劉于竹)之配偶及未成年子女",
+    10675543,
+    0
+   ],
+   [
+    "董事: 吳啟全",
+    454416,
+    0
+   ],
+   [
+    "董事: 楊肇胤",
+    743062,
+    0
+   ],
+   [
+    "獨立董事(黃成助)之配偶及未成年子女",
+    3000,
+    0
+   ],
+   [
+    "副總經理: 吳武龍",
+    17553,
+    0
+   ],
+   [
+    "副總經理: 彭貴圓",
+    90366,
+    0
+   ],
+   [
+    "副總經理(彭貴圓)之配偶及未成年子女",
+    43,
+    0
+   ],
+   [
+    "財務部門主管/其他: 曹書溶",
+    10694,
+    0
+   ],
+   [
+    "會計部門主管: 楊美麗",
+    83623,
+    0
+   ]
+  ]
  },
  {
   "id": "3535-11509",
@@ -5620,7 +8934,29 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3535&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3535&year=115&month=09",
+  "rest": [
+   [
+    "董事/大股東: 由田新技股份有限公司",
+    8971272,
+    0
+   ],
+   [
+    "董事: 林宏仁",
+    1394000,
+    0
+   ],
+   [
+    "董事(林宏仁)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "副總經理: 葉東益",
+    17,
+    0
+   ]
+  ]
  },
  {
   "id": "3078-11509",
@@ -5674,7 +9010,104 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3078&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3078&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 宣合投資股份有限公司",
+    21727369,
+    0
+   ],
+   [
+    "董事長(宣合投資股份有限公司)之法人代表人: 潘君威",
+    3134085,
+    0
+   ],
+   [
+    "董事長(宣合投資股份有限公司)之法人代表人(潘君威)之配偶及未成年子女",
+    1028249,
+    0
+   ],
+   [
+    "董事: 尚擎投資股份有限公司",
+    940000,
+    0
+   ],
+   [
+    "董事(尚擎投資股份有限公司)之法人代表人/副總經理: 潘彥呈",
+    230625,
+    0
+   ],
+   [
+    "董事(豪盛國際投資股份有限公司)之法人代表人/總經理: 楊琇華",
+    1028249,
+    0
+   ],
+   [
+    "董事(豪盛國際投資股份有限公司)之法人代表人(楊琇華)之配偶及未成年子女/總經理(楊琇華)之配偶及未成年子女",
+    3134085,
+    0
+   ],
+   [
+    "董事: 京富投資有限公司",
+    5000,
+    0
+   ],
+   [
+    "董事(京富投資有限公司)之法人代表人: 佘欣欣",
+    783,
+    0
+   ],
+   [
+    "董事: 霖達投資股份有限公司",
+    3952303,
+    0
+   ],
+   [
+    "董事: 吳建東",
+    201075,
+    0
+   ],
+   [
+    "獨立董事(邱雲灶)之配偶及未成年子女",
+    52050,
+    0
+   ],
+   [
+    "副總經理: 蘇浩忠",
+    45035,
+    0
+   ],
+   [
+    "副總經理: 呂孟毓",
+    276,
+    0
+   ],
+   [
+    "副總經理: 陳守正",
+    499,
+    0
+   ],
+   [
+    "經理/財務部門主管/會計部門主管: 楊丹純",
+    45517,
+    0
+   ],
+   [
+    "協理: 陳曉慧",
+    2657,
+    0
+   ],
+   [
+    "協理: 姜律華",
+    991,
+    0
+   ],
+   [
+    "協理: 黃誌強",
+    576,
+    0
+   ]
+  ]
  },
  {
   "id": "4105-11509",
@@ -5728,7 +9161,49 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4105&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4105&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 林全",
+    120000,
+    0
+   ],
+   [
+    "董事長(林全)之配偶及未成年子女",
+    130000,
+    0
+   ],
+   [
+    "副董事長: 張文華",
+    4409800,
+    0
+   ],
+   [
+    "董事(大灣科技股份有限公司)之法人代表人: 蕭家斌（ＣＡＲＬ ＨＳＩＡＯ）",
+    881712,
+    0
+   ],
+   [
+    "董事(楊子江)利用他人名義持有者: 匯宏顧問股份有限公司",
+    260000,
+    0
+   ],
+   [
+    "總經理(侯靜蘭)利用他人名義持有者: 蘭心有限公司",
+    384000,
+    0
+   ],
+   [
+    "副總經理(陳喬松)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "會計部門主管: 陳如儀",
+    2816,
+    0
+   ]
+  ]
  },
  {
   "id": "9917-11509",
@@ -6155,7 +9630,14 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9917&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9917&year=115&month=09",
+  "rest": [
+   [
+    "總經理: 詹瑞通",
+    17,
+    0
+   ]
+  ]
  },
  {
   "id": "1215-11509",
@@ -6209,7 +9691,54 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1215&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1215&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/大股東: 泰商Charoen Pokphand Foods Public Company Limited",
+    83676832,
+    0
+   ],
+   [
+    "董事長(泰商Charoen Pokphand Foods Public Company Limited)之法人代表人: 鄭武樾",
+    7021320,
+    0
+   ],
+   [
+    "董事長(泰商Charoen Pokphand Foods Public Company Limited)之法人代表人(鄭武樾)之配偶及未成年子女",
+    112138,
+    0
+   ],
+   [
+    "董事長(泰商Charoen Pokphand Foods Public Company Limited)利用他人名義持有者/董事(泰商Charoen Pokphand Foods Public Company Limited)利用他人名義持有者/大股東(泰商Charoen Pokphand Foods Public Company Limited)利用他人名義持有者: 大中投資股份有限公司",
+    14176098,
+    0
+   ],
+   [
+    "董事長(泰商Charoen Pokphand Foods Public Company Limited)利用他人名義持有者/董事(泰商Charoen Pokphand Foods Public Company Limited)利用他人名義持有者/大股東(泰商Charoen Pokphand Foods Public Company Limited)利用他人名義持有者: 鈞大投資股份有限公司",
+    17120207,
+    0
+   ],
+   [
+    "董事(泰商Charoen Pokphand Foods Public Company Limited)之法人代表人: 林竹雄",
+    663823,
+    0
+   ],
+   [
+    "副總經理(王寧)之配偶及未成年子女",
+    231,
+    0
+   ],
+   [
+    "副總經理: 張維岳",
+    5009,
+    0
+   ],
+   [
+    "副總經理(陳昭仁)之配偶及未成年子女",
+    41500,
+    0
+   ]
+  ]
  },
  {
   "id": "1477-11509",
@@ -6387,7 +9916,159 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1477&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1477&year=115&month=09",
+  "rest": [
+   [
+    "董事長/其他: 周理平",
+    4188143,
+    0
+   ],
+   [
+    "董事長/其他(周理平)之配偶及未成年子女",
+    1143302,
+    0
+   ],
+   [
+    "董事長(周理平)利用他人名義持有者/董事(王謙)利用他人名義持有者/董事/董事法人代表人利用他人名義持有者/其他: 聚穩投資股份有限公司",
+    1530000,
+    0
+   ],
+   [
+    "副董事長: 林憲章",
+    206719,
+    0
+   ],
+   [
+    "副董事長(林憲章)之配偶及未成年子女",
+    204000,
+    0
+   ],
+   [
+    "董事: 王謙",
+    1561337,
+    750000
+   ],
+   [
+    "董事(王謙)之配偶及未成年子女",
+    302828,
+    0
+   ],
+   [
+    "董事: 周秋玲",
+    371101,
+    0
+   ],
+   [
+    "董事: 何煌清",
+    1226172,
+    0
+   ],
+   [
+    "董事: 劉雙全",
+    3100128,
+    0
+   ],
+   [
+    "董事(劉雙全)利用他人名義持有者: 昊昱投資事業股份有限公司",
+    1020000,
+    0
+   ],
+   [
+    "董事: 陳國隆",
+    1290311,
+    0
+   ],
+   [
+    "董事/副總經理(黃渝晴)之配偶及未成年子女",
+    28596,
+    0
+   ],
+   [
+    "董事(泉元國際股份有限公司)之法人代表人/總經理: 周心鵬",
+    347382,
+    0
+   ],
+   [
+    "董事(泉元國際股份有限公司)之法人代表人(周心鵬)之配偶及未成年子女/總經理(周心鵬)之配偶及未成年子女",
+    320600,
+    0
+   ],
+   [
+    "董事(聚穩投資股份有限公司)之法人代表人: 黃宏仁",
+    1940000,
+    0
+   ],
+   [
+    "董事(聚穩投資股份有限公司)之法人代表人(黃宏仁)之配偶及未成年子女",
+    150000,
+    0
+   ],
+   [
+    "副總經理: 蔡宏麟",
+    253008,
+    0
+   ],
+   [
+    "經理: 林恆宇",
+    128520,
+    0
+   ],
+   [
+    "協理/會計部門主管: 溫玉岑",
+    240712,
+    0
+   ],
+   [
+    "協理: 呂少傑",
+    21345,
+    0
+   ],
+   [
+    "協理(呂少傑)之配偶及未成年子女",
+    4479,
+    0
+   ],
+   [
+    "協理: 賴曉瑄",
+    48168,
+    0
+   ],
+   [
+    "協理: 許皓白",
+    90483,
+    0
+   ],
+   [
+    "協理(許皓白)之配偶及未成年子女",
+    9289,
+    0
+   ],
+   [
+    "協理: 李元富",
+    78000,
+    0
+   ],
+   [
+    "協理(李元富)之配偶及未成年子女",
+    18072,
+    0
+   ],
+   [
+    "協理: 陳瑋今",
+    34245,
+    0
+   ],
+   [
+    "協理: 許佳瑛",
+    32000,
+    0
+   ],
+   [
+    "財務部門主管: 林伯峰",
+    14282,
+    0
+   ]
+  ]
  },
  {
   "id": "6617-11509",
@@ -6534,7 +10215,74 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6617&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6617&year=115&month=09",
+  "rest": [
+   [
+    "董事長/大股東: ＬＥＳＴＥＲＪＯＨＮＷＵ",
+    18734525,
+    6200000
+   ],
+   [
+    "董事長/大股東(ＬＥＳＴＥＲＪＯＨＮＷＵ)之配偶及未成年子女",
+    430975,
+    0
+   ],
+   [
+    "董事: 簡紹峰",
+    69276,
+    0
+   ],
+   [
+    "董事(簡紹峰)之配偶及未成年子女",
+    105890,
+    0
+   ],
+   [
+    "董事: 謝衣玲",
+    430975,
+    0
+   ],
+   [
+    "董事(謝衣玲)之配偶及未成年子女",
+    18734525,
+    6200000
+   ],
+   [
+    "董事/總經理: 林懋元",
+    2875954,
+    0
+   ],
+   [
+    "董事(林懋元)利用他人名義持有者/總經理(林懋元)利用他人名義持有者: ＪＵＭＰＳＴＡＲＴＭＡＮＡＧＥＭＥ",
+    1710000,
+    0
+   ],
+   [
+    "董事(林懋元)利用他人名義持有者/董事/總經理(林懋元)利用他人名義持有者: 元大商業銀行受託保管幸運投資有限公司投資專戶",
+    1774000,
+    0
+   ],
+   [
+    "董事(元大商業銀行受託保管幸運投資有限公司投資專戶)之法人代表人: 楊友華",
+    2010,
+    0
+   ],
+   [
+    "獨立董事: 林俊宇",
+    51200,
+    0
+   ],
+   [
+    "協理: 王昌恩",
+    64049,
+    0
+   ],
+   [
+    "協理: 洪一峰",
+    3000,
+    0
+   ]
+  ]
  },
  {
   "id": "2516-11509",
@@ -6619,7 +10367,64 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2516&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2516&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 鄒宏基",
+    10845271,
+    0
+   ],
+   [
+    "董事: 徐徵祥",
+    2081419,
+    0
+   ],
+   [
+    "董事(徐徵祥)之配偶及未成年子女",
+    8886046,
+    0
+   ],
+   [
+    "董事/副總經理(鄒仁斌)之配偶及未成年子女",
+    415441,
+    0
+   ],
+   [
+    "董事(國統國際股份有限公司)利用他人名義持有者: 建壹營造股份有限公司",
+    7190000,
+    0
+   ],
+   [
+    "獨立董事(姜茂林)之配偶及未成年子女",
+    10000,
+    0
+   ],
+   [
+    "副總經理: 林明和",
+    896,
+    0
+   ],
+   [
+    "副總經理(林明和)之配偶及未成年子女",
+    51,
+    0
+   ],
+   [
+    "副總經理(高文銓)之配偶及未成年子女",
+    8167,
+    0
+   ],
+   [
+    "協理: 鄒仁傑",
+    4966907,
+    0
+   ],
+   [
+    "協理(鄒仁傑)之配偶及未成年子女",
+    154000,
+    0
+   ]
+  ]
  },
  {
   "id": "2413-11509",
@@ -6673,7 +10478,119 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2413&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2413&year=115&month=09",
+  "rest": [
+   [
+    "董事長(歐美亞投資股份有限公司)之法人代表人/總經理: 歐仁傑",
+    1391582,
+    0
+   ],
+   [
+    "董事長法人代表人利用他人名義持有者/董事/總經理(歐仁傑)利用他人名義持有者: 招讚投資股份有限公司",
+    855000,
+    0
+   ],
+   [
+    "董事: 萬安投資股份有限公司",
+    704000,
+    0
+   ],
+   [
+    "董事(萬安投資股份有限公司)之法人代表人/副總經理: 蔡進德",
+    100159,
+    0
+   ],
+   [
+    "董事: 蔡國基",
+    700929,
+    0
+   ],
+   [
+    "董事(蔡國基)之配偶及未成年子女",
+    109780,
+    0
+   ],
+   [
+    "董事(招讚投資股份有限公司)之法人代表人/副總經理: 閻慧芳",
+    65944,
+    0
+   ],
+   [
+    "董事(招讚投資股份有限公司)之法人代表人(閻慧芳)之配偶及未成年子女/副總經理(閻慧芳)之配偶及未成年子女",
+    44056,
+    0
+   ],
+   [
+    "董事: 程泰機械股份有限公司",
+    278462,
+    0
+   ],
+   [
+    "董事: 源榮投資股份有限公司",
+    803000,
+    0
+   ],
+   [
+    "董事(源榮投資股份有限公司)之法人代表人: 歐慈惠",
+    1354356,
+    0
+   ],
+   [
+    "副總經理: 歐慶川",
+    167105,
+    0
+   ],
+   [
+    "副總經理(歐慶川)之配偶及未成年子女",
+    8168,
+    0
+   ],
+   [
+    "副總經理: 張嘉男",
+    10000,
+    0
+   ],
+   [
+    "副總經理: 謝振銘",
+    15000,
+    0
+   ],
+   [
+    "協理: 廖建勛",
+    10000,
+    0
+   ],
+   [
+    "協理: 張芳銘",
+    5000,
+    0
+   ],
+   [
+    "協理: 李春霖",
+    10092,
+    0
+   ],
+   [
+    "協理: 曾吉宏",
+    8580,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 薛靜宜",
+    30000,
+    0
+   ],
+   [
+    "其他: 廖志偉",
+    5000,
+    0
+   ],
+   [
+    "其他: 王靜儀",
+    5000,
+    0
+   ]
+  ]
  },
  {
   "id": "1786-11509",
@@ -6758,7 +10675,69 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1786&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1786&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 韓開程",
+    1887880,
+    0
+   ],
+   [
+    "董事長(韓開程)之配偶及未成年子女",
+    419540,
+    0
+   ],
+   [
+    "董事: 楊明恭",
+    2936230,
+    0
+   ],
+   [
+    "董事(楊李淑蘭)之配偶及未成年子女",
+    2936230,
+    0
+   ],
+   [
+    "董事: 韓臺偉",
+    255513,
+    0
+   ],
+   [
+    "董事/副總經理: 潘宗衛",
+    2848,
+    0
+   ],
+   [
+    "董事: 鼎鈺國際開發股份有限公司",
+    100000,
+    0
+   ],
+   [
+    "董事(鼎鈺國際開發股份有限公司)之法人代表人: 林子正",
+    2361000,
+    0
+   ],
+   [
+    "總經理: 韓台賢",
+    1693015,
+    1300000
+   ],
+   [
+    "總經理(韓台賢)之配偶及未成年子女",
+    298296,
+    0
+   ],
+   [
+    "經理: 陳俊彰",
+    20009,
+    0
+   ],
+   [
+    "協理: 蔡侑蓁",
+    29991,
+    0
+   ]
+  ]
  },
  {
   "id": "6233-11509",
@@ -6812,7 +10791,24 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6233&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6233&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理(張景棠)之配偶及未成年子女",
+    891672,
+    0
+   ],
+   [
+    "董事: 林健鴻",
+    90419,
+    0
+   ],
+   [
+    "獨立董事: 柳金堂",
+    100000,
+    0
+   ]
+  ]
  },
  {
   "id": "3305-11509",
@@ -6866,7 +10862,59 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3305&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3305&year=115&month=09",
+  "rest": [
+   [
+    "董事長/大股東: 李三蓮",
+    10922870,
+    0
+   ],
+   [
+    "董事長/大股東(李三蓮)之配偶及未成年子女",
+    2474435,
+    0
+   ],
+   [
+    "董事/總經理: 李弘偉",
+    1190264,
+    0
+   ],
+   [
+    "董事/總經理(李弘偉)之配偶及未成年子女",
+    114123,
+    0
+   ],
+   [
+    "董事: 李美紅",
+    1000,
+    0
+   ],
+   [
+    "董事(李美紅)之配偶及未成年子女",
+    164711,
+    0
+   ],
+   [
+    "獨立董事: 曾瑩琤",
+    148,
+    0
+   ],
+   [
+    "副總經理: 林國書",
+    15000,
+    0
+   ],
+   [
+    "大股東: 弘大事業有限公司",
+    13326746,
+    10000000
+   ],
+   [
+    "大股東: 嘉貿投資股份有限公司",
+    15447073,
+    8500000
+   ]
+  ]
  },
  {
   "id": "2504-11509",
@@ -6982,7 +11030,164 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2504&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2504&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 徐蘭英",
+    1066832,
+    0
+   ],
+   [
+    "董事長(徐蘭英)利用他人名義持有者/總經理(徐蘭英)利用他人名義持有者: 曾威翰",
+    1508944,
+    0
+   ],
+   [
+    "副董事長(源信投資有限公司)之法人代表人(林明昇)之配偶及未成年子女",
+    143423,
+    0
+   ],
+   [
+    "董事: 中興保全科技股份有限公司",
+    77705747,
+    0
+   ],
+   [
+    "董事(中興保全科技股份有限公司)之法人代表人: 林郁方",
+    185581,
+    0
+   ],
+   [
+    "董事(中興保全科技股份有限公司)之法人代表人(林郁方)之配偶及未成年子女",
+    43116,
+    0
+   ],
+   [
+    "董事(欣蘭投資股份有限公司)之法人代表人: 林建涵",
+    3848950,
+    1283716
+   ],
+   [
+    "董事: 尚璟投資股份有限公司",
+    5928563,
+    0
+   ],
+   [
+    "董事(尚璟投資股份有限公司)之法人代表人: 林宏俊",
+    87261,
+    0
+   ],
+   [
+    "董事: 昌明開發股份有限公司",
+    11747263,
+    0
+   ],
+   [
+    "董事: 王勝弘",
+    13811720,
+    0
+   ],
+   [
+    "董事(王勝弘)之配偶及未成年子女",
+    8000,
+    0
+   ],
+   [
+    "董事/總經理: 吳志仁",
+    62790,
+    0
+   ],
+   [
+    "董事/總經理(吳志仁)之配偶及未成年子女",
+    228000,
+    0
+   ],
+   [
+    "總經理: 溫上元",
+    60000,
+    0
+   ],
+   [
+    "總經理(溫上元)之配偶及未成年子女",
+    20371,
+    0
+   ],
+   [
+    "總經理: 黃錦益",
+    141310,
+    0
+   ],
+   [
+    "總經理(黃錦益)之配偶及未成年子女",
+    6667,
+    0
+   ],
+   [
+    "副總經理(馬靜邦)之配偶及未成年子女",
+    4279,
+    0
+   ],
+   [
+    "副總經理: 林國忠",
+    1275,
+    0
+   ],
+   [
+    "副總經理(林國忠)之配偶及未成年子女",
+    875,
+    0
+   ],
+   [
+    "副總經理: 楊志強",
+    2454,
+    0
+   ],
+   [
+    "副總經理(馬齊文)之配偶及未成年子女",
+    3000,
+    0
+   ],
+   [
+    "副總經理: 余榮耀",
+    4000,
+    0
+   ],
+   [
+    "協理: 徐馫元",
+    110000,
+    0
+   ],
+   [
+    "協理: 張銘棟",
+    4000,
+    0
+   ],
+   [
+    "協理(張銘棟)之配偶及未成年子女",
+    2600,
+    0
+   ],
+   [
+    "協理: 張慧霜",
+    6000,
+    0
+   ],
+   [
+    "協理: 陳文德",
+    13864,
+    0
+   ],
+   [
+    "協理(陳文德)之配偶及未成年子女",
+    86,
+    0
+   ],
+   [
+    "其他: 張介堂",
+    1252,
+    0
+   ]
+  ]
  },
  {
   "id": "6944-11509",
@@ -7098,7 +11303,184 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6944&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6944&year=115&month=09",
+  "rest": [
+   [
+    "董事長/副總經理: 林國清",
+    3253221,
+    0
+   ],
+   [
+    "董事長(林國清)利用他人名義持有者/副總經理(林國清)利用他人名義持有者: 柏云投資有限公司",
+    4853085,
+    0
+   ],
+   [
+    "董事/董事法人代表人利用他人名義持有者: 逸雲國際投資有限公司",
+    1716000,
+    0
+   ],
+   [
+    "董事(逸雲國際投資有限公司)之法人代表人: 曹逸昌",
+    982087,
+    250000
+   ],
+   [
+    "董事(逸雲國際投資有限公司)之法人代表人(曹逸昌)之配偶及未成年子女",
+    843993,
+    250000
+   ],
+   [
+    "董事: 陳宜卉",
+    2397406,
+    200000
+   ],
+   [
+    "董事/總經理: 周志銘",
+    1068429,
+    512000
+   ],
+   [
+    "董事/總經理(周志銘)之配偶及未成年子女",
+    1167227,
+    0
+   ],
+   [
+    "董事(周志銘)利用他人名義持有者/總經理(周志銘)利用他人名義持有者: 欣妍投資有限公司",
+    1032311,
+    0
+   ],
+   [
+    "副總經理: 陳冠穎",
+    299093,
+    132000
+   ],
+   [
+    "副總經理(陳冠穎)利用他人名義持有者: 冠蒲投資有限公司",
+    1731243,
+    0
+   ],
+   [
+    "副總經理: 江永成",
+    583235,
+    0
+   ],
+   [
+    "副總經理: 陳鏡廉",
+    204028,
+    0
+   ],
+   [
+    "副總經理(陳鏡廉)之配偶及未成年子女",
+    976722,
+    0
+   ],
+   [
+    "副總經理(陳鏡廉)利用他人名義持有者: 阿睿創新股份有限公司",
+    520000,
+    400000
+   ],
+   [
+    "協理: 詹子龍",
+    827876,
+    0
+   ],
+   [
+    "協理(詹子龍)之配偶及未成年子女",
+    143000,
+    0
+   ],
+   [
+    "協理: 鄧惟心",
+    454404,
+    0
+   ],
+   [
+    "協理(鄧惟心)利用他人名義持有者: 阿心實業股份有限公司",
+    71500,
+    0
+   ],
+   [
+    "協理: 蕭雅婷",
+    249922,
+    140000
+   ],
+   [
+    "協理(蕭雅婷)利用他人名義持有者: 勻晴實業股份有限公司",
+    260000,
+    80000
+   ],
+   [
+    "協理: 吳秉融",
+    117780,
+    0
+   ],
+   [
+    "協理(吳秉融)之配偶及未成年子女",
+    1300,
+    0
+   ],
+   [
+    "協理/財務部門主管: 金保華",
+    148959,
+    50000
+   ],
+   [
+    "協理: 林宏恩",
+    104425,
+    42000
+   ],
+   [
+    "協理(林宏恩)利用他人名義持有者: 鉦峰投資股份有限公司",
+    156000,
+    0
+   ],
+   [
+    "協理: 陳昌隆",
+    93743,
+    0
+   ],
+   [
+    "協理(陳昌隆)之配偶及未成年子女",
+    520,
+    0
+   ],
+   [
+    "協理/其他: 廖女琇",
+    94703,
+    0
+   ],
+   [
+    "協理: 許詩韓",
+    93254,
+    50000
+   ],
+   [
+    "協理: 侯傑耀",
+    39000,
+    30000
+   ],
+   [
+    "協理(侯傑耀)之配偶及未成年子女",
+    16458,
+    0
+   ],
+   [
+    "協理(侯傑耀)利用他人名義持有者: 致耀投資股份有限公司",
+    124930,
+    0
+   ],
+   [
+    "會計部門主管(周湘菱)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "其他: 張惠佳",
+    31426,
+    0
+   ]
+  ]
  },
  {
   "id": "6590-11509",
@@ -7680,7 +12062,14 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6590&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6590&year=115&month=09",
+  "rest": [
+   [
+    "協理: 王士杰",
+    36543,
+    0
+   ]
+  ]
  },
  {
   "id": "2520-11509",
@@ -7765,7 +12154,44 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2520&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2520&year=115&month=09",
+  "rest": [
+   [
+    "董事長(宇德投資股份有限公司)之法人代表人: 馬志綱",
+    19163456,
+    0
+   ],
+   [
+    "董事(宇德投資股份有限公司)之法人代表人/總經理: 張勝安",
+    9640,
+    0
+   ],
+   [
+    "董事(宇德投資股份有限公司)之法人代表人/大股東: 劉美朱",
+    65663365,
+    0
+   ],
+   [
+    "董事(宇德投資股份有限公司)之法人代表人(賀陳旦)之配偶及未成年子女",
+    2200,
+    0
+   ],
+   [
+    "總經理: 林敬淵",
+    4400,
+    0
+   ],
+   [
+    "協理(張詠晴)之配偶及未成年子女",
+    4840,
+    0
+   ],
+   [
+    "協理: 詹逸晨",
+    1100,
+    0
+   ]
+  ]
  },
  {
   "id": "6269-11509",
@@ -7850,7 +12276,84 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6269&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6269&year=115&month=09",
+  "rest": [
+   [
+    "董事長(鄭明智)之配偶及未成年子女",
+    814546,
+    0
+   ],
+   [
+    "董事/總經理: CHENG DAVID",
+    449351,
+    0
+   ],
+   [
+    "董事/總經理(CHENG DAVID)之配偶及未成年子女",
+    181000,
+    0
+   ],
+   [
+    "董事: 林珮如",
+    1459255,
+    1438000
+   ],
+   [
+    "董事(林珮如)之配偶及未成年子女",
+    341451,
+    341000
+   ],
+   [
+    "董事: 智聯投資股份有限公司",
+    2825017,
+    0
+   ],
+   [
+    "董事(智聯投資股份有限公司)之法人代表人: 陳常修",
+    1008004,
+    0
+   ],
+   [
+    "董事: 台鵬開發股份有限公司",
+    15459784,
+    7000000
+   ],
+   [
+    "董事(台鵬開發股份有限公司)之法人代表人: 施振四",
+    304131,
+    0
+   ],
+   [
+    "獨立董事: 張金塗",
+    15000,
+    0
+   ],
+   [
+    "獨立董事(吳珮君)利用他人名義持有者: 松揚投資股份有限公司",
+    167000,
+    0
+   ],
+   [
+    "副總經理: 單益文",
+    432132,
+    0
+   ],
+   [
+    "副總經理: 鄭崴",
+    437800,
+    0
+   ],
+   [
+    "協理: 張富貴",
+    71100,
+    0
+   ],
+   [
+    "其他: 廖怡雯",
+    9200,
+    0
+   ]
+  ]
  },
  {
   "id": "3059-11509",
@@ -8090,7 +12593,34 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3059&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3059&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 夏汝文",
+    1573459,
+    0
+   ],
+   [
+    "董事長(夏汝文)之配偶及未成年子女",
+    753439,
+    0
+   ],
+   [
+    "董事: 陳孟芬",
+    56000,
+    0
+   ],
+   [
+    "獨立董事: 王婉貞",
+    22000,
+    0
+   ],
+   [
+    "總經理: 林捷昇",
+    438,
+    0
+   ]
+  ]
  },
  {
   "id": "4976-11509",
@@ -8268,7 +12798,29 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4976&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4976&year=115&month=09",
+  "rest": [
+   [
+    "董事長(劉嘉彬)之配偶及未成年子女",
+    30467,
+    0
+   ],
+   [
+    "董事/大股東: 中部投資股份有限公司",
+    28086397,
+    0
+   ],
+   [
+    "董事(中部投資股份有限公司)之法人代表人(張於正)之配偶及未成年子女",
+    345,
+    0
+   ],
+   [
+    "董事: 吳宗亮",
+    7000,
+    0
+   ]
+  ]
  },
  {
   "id": "4720-11509",
@@ -8322,7 +12874,159 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4720&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4720&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 蕭向志",
+    6604242,
+    0
+   ],
+   [
+    "董事長/總經理(蕭向志)之配偶及未成年子女",
+    156195,
+    0
+   ],
+   [
+    "董事: 德圓投資股份有限公司",
+    7356119,
+    3620000
+   ],
+   [
+    "董事(德圓投資股份有限公司)之法人代表人(蕭向婷)之配偶及未成年子女",
+    3661,
+    0
+   ],
+   [
+    "董事: 黃立宏",
+    2173340,
+    0
+   ],
+   [
+    "董事: 陳正仁",
+    1321823,
+    0
+   ],
+   [
+    "董事: 賴智弘",
+    2994214,
+    0
+   ],
+   [
+    "董事: 翁維駿",
+    10000,
+    0
+   ],
+   [
+    "獨立董事: 曾再微",
+    318286,
+    0
+   ],
+   [
+    "獨立董事(曾再微)之配偶及未成年子女",
+    175557,
+    0
+   ],
+   [
+    "副總經理: 葉益彰",
+    23000,
+    0
+   ],
+   [
+    "副總經理: 翁振華",
+    228818,
+    0
+   ],
+   [
+    "副總經理(翁振華)之配偶及未成年子女",
+    44,
+    0
+   ],
+   [
+    "副總經理: 莊孝根",
+    6065,
+    0
+   ],
+   [
+    "副總經理: 曹連第",
+    11804,
+    0
+   ],
+   [
+    "副總經理(曹連第)之配偶及未成年子女",
+    49411,
+    0
+   ],
+   [
+    "副總經理: 黃清容",
+    170623,
+    0
+   ],
+   [
+    "副總經理(黃清容)之配偶及未成年子女",
+    3767,
+    0
+   ],
+   [
+    "協理: 蘇秀蓉",
+    2000,
+    0
+   ],
+   [
+    "協理: 胡占鰲",
+    5000,
+    0
+   ],
+   [
+    "協理: 鄭玉慧",
+    3741,
+    0
+   ],
+   [
+    "協理: 黃書揚",
+    26568,
+    0
+   ],
+   [
+    "協理: 林淑雯",
+    3000,
+    0
+   ],
+   [
+    "協理: 方以文",
+    17742,
+    0
+   ],
+   [
+    "協理: 姚玉貞",
+    14485,
+    0
+   ],
+   [
+    "協理: 陳盛德",
+    384,
+    0
+   ],
+   [
+    "大股東: 蕭錦聰",
+    13586570,
+    6700000
+   ],
+   [
+    "大股東(蕭錦聰)之配偶及未成年子女",
+    22000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 高志文",
+    15002,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管(高志文)之配偶及未成年子女",
+    80,
+    0
+   ]
+  ]
  },
  {
   "id": "2101-11509",
@@ -8407,7 +13111,54 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2101&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2101&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事: 詮曄投資股份有限公司",
+    25255179,
+    0
+   ],
+   [
+    "董事長(詮曄投資股份有限公司)之法人代表人: 郭林諒",
+    291913,
+    0
+   ],
+   [
+    "董事(詮曄投資股份有限公司)之法人代表人/總經理: 林君穎",
+    16663181,
+    0
+   ],
+   [
+    "董事(詮曄投資股份有限公司)之法人代表人(黃佳盈)之配偶及未成年子女",
+    81848,
+    0
+   ],
+   [
+    "董事(詮曄投資股份有限公司)之法人代表人: 陳孟秀",
+    7040,
+    0
+   ],
+   [
+    "董事(詮曄投資股份有限公司)之法人代表人(張景溢)之配偶及未成年子女",
+    41108,
+    0
+   ],
+   [
+    "協理: 吳圓生",
+    8800,
+    0
+   ],
+   [
+    "協理/財務部門主管/會計部門主管: 郭美航",
+    144698,
+    0
+   ],
+   [
+    "協理: 邱啟平",
+    70768,
+    0
+   ]
+  ]
  },
  {
   "id": "1524-11509",
@@ -8461,7 +13212,69 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1524&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1524&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理/大股東: 李茂源",
+    12235873,
+    3808800
+   ],
+   [
+    "董事長/總經理/大股東(李茂源)之配偶及未成年子女",
+    6869398,
+    0
+   ],
+   [
+    "董事/大股東: 方建春",
+    12335643,
+    0
+   ],
+   [
+    "董事/大股東(方建春)之配偶及未成年子女",
+    5463262,
+    0
+   ],
+   [
+    "董事: 李王秀慧",
+    6869398,
+    0
+   ],
+   [
+    "董事(李王秀慧)之配偶及未成年子女",
+    12235873,
+    3808800
+   ],
+   [
+    "董事(昭輝實業股份有限公司)之法人代表人: 林宜宏",
+    396023,
+    0
+   ],
+   [
+    "董事(昭輝實業股份有限公司)之法人代表人(林宜宏)之配偶及未成年子女",
+    2575337,
+    0
+   ],
+   [
+    "董事: 禾翰投資股份有限公司",
+    6051760,
+    0
+   ],
+   [
+    "董事(禾翰投資股份有限公司)之法人代表人: 林睿澤",
+    237360,
+    0
+   ],
+   [
+    "獨立董事(彭慶恩)之配偶及未成年子女",
+    100400,
+    0
+   ],
+   [
+    "協理(黃瑞財)之配偶及未成年子女",
+    58,
+    0
+   ]
+  ]
  },
  {
   "id": "6209-11509",
@@ -8546,7 +13359,89 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6209&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6209&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 陳慶棋",
+    8630385,
+    3000000
+   ],
+   [
+    "董事長(陳慶棋)之配偶及未成年子女",
+    4626408,
+    0
+   ],
+   [
+    "副董事長/總經理: 陳義方",
+    1496094,
+    0
+   ],
+   [
+    "董事: 陳慶福",
+    7011098,
+    0
+   ],
+   [
+    "董事(陳慶福)之配偶及未成年子女",
+    1060633,
+    0
+   ],
+   [
+    "董事: 張春美",
+    295000,
+    0
+   ],
+   [
+    "董事(張春美)之配偶及未成年子女",
+    118714,
+    0
+   ],
+   [
+    "董事(王基楚)之配偶及未成年子女",
+    255627,
+    0
+   ],
+   [
+    "董事: 陳錦明",
+    2037829,
+    0
+   ],
+   [
+    "獨立董事: 陳文弘",
+    45581,
+    0
+   ],
+   [
+    "獨立董事: 尤惠民",
+    210,
+    0
+   ],
+   [
+    "獨立董事: 陳玉河",
+    250355,
+    0
+   ],
+   [
+    "副總經理: 蔡明宗",
+    24000,
+    0
+   ],
+   [
+    "副總經理(蔡明宗)之配偶及未成年子女",
+    150000,
+    0
+   ],
+   [
+    "協理: 簡惠民",
+    24000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 黃莞婷",
+    1300,
+    0
+   ]
+  ]
  },
  {
   "id": "3708-11509",
@@ -8693,7 +13588,44 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3708&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3708&year=115&month=09",
+  "rest": [
+   [
+    "董事長(蔡氏家族控股股份有限公司)之法人代表人/大股東: 蔡朝陽",
+    3811198,
+    1430000
+   ],
+   [
+    "董事長法人代表人利用他人名義持有者/大股東(蔡朝陽)利用他人名義持有者: 上創投資有限公司",
+    250000,
+    0
+   ],
+   [
+    "副董事長(蔡孝毅)利用他人名義持有者/董事法人代表人利用他人名義持有者/總經理(蔡孝德)利用他人名義持有者: 蔡氏家族控股股份有限公司",
+    2461727,
+    0
+   ],
+   [
+    "董事(蔡氏家族控股股份有限公司)之法人代表人/總經理: 蔡孝德",
+    1523816,
+    1333816
+   ],
+   [
+    "董事(蔡氏家族控股股份有限公司)之法人代表人(蔡孝德)之配偶及未成年子女/總經理(蔡孝德)之配偶及未成年子女",
+    34000,
+    0
+   ],
+   [
+    "董事(王秀鈞)之配偶及未成年子女",
+    9360,
+    0
+   ],
+   [
+    "副總經理/財務部門主管: 陳健南",
+    3000,
+    0
+   ]
+  ]
  },
  {
   "id": "3260-11509",
@@ -8747,7 +13679,109 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3260&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3260&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 陳立白",
+    7146827,
+    3800000
+   ],
+   [
+    "董事: 保達投資股份有限公司",
+    2928651,
+    2700000
+   ],
+   [
+    "董事/總經理: 陳玲娟",
+    8658352,
+    0
+   ],
+   [
+    "董事(陳玲娟)利用他人名義持有者: 音一投資股份有限公司",
+    3716064,
+    0
+   ],
+   [
+    "董事(保達投資股份有限公司)之法人代表人: 賴佳惠",
+    119305,
+    0
+   ],
+   [
+    "獨立董事: 黃淑真",
+    37000,
+    0
+   ],
+   [
+    "副總經理: 林天瓊",
+    33550,
+    0
+   ],
+   [
+    "副總經理: 吳宗庭",
+    242753,
+    0
+   ],
+   [
+    "副總經理: 鄭勵雄",
+    167350,
+    0
+   ],
+   [
+    "副總經理(鄭勵雄)之配偶及未成年子女",
+    43,
+    0
+   ],
+   [
+    "副總經理: 江昌憲",
+    33107,
+    0
+   ],
+   [
+    "副總經理: 張振紘",
+    52000,
+    0
+   ],
+   [
+    "副總經理: 林昭陽",
+    105000,
+    0
+   ],
+   [
+    "副總經理: 陳志瑋",
+    42276,
+    0
+   ],
+   [
+    "副總經理: 劉怡君",
+    73594,
+    0
+   ],
+   [
+    "副總經理: 呂聖智",
+    36000,
+    0
+   ],
+   [
+    "副總經理: 李家瑋",
+    30000,
+    0
+   ],
+   [
+    "副總經理: 李英豪",
+    81350,
+    0
+   ],
+   [
+    "副總經理/財務部門主管: 陳言書",
+    195007,
+    0
+   ],
+   [
+    "會計部門主管: 曾淑玲",
+    25534,
+    0
+   ]
+  ]
  },
  {
   "id": "4960-11509",
@@ -8802,7 +13836,64 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4960&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4960&year=115&month=09",
+  "rest": [
+   [
+    "董事長/其他: 宋妍儀",
+    1470634,
+    0
+   ],
+   [
+    "董事: 晟霖投資股份有限公司",
+    765000,
+    0
+   ],
+   [
+    "董事(晟霖投資股份有限公司)之法人代表人: 甘錦地",
+    925113,
+    0
+   ],
+   [
+    "董事: 黃江煌",
+    200000,
+    0
+   ],
+   [
+    "董事: 亞伯拉罕投資股份有限公司",
+    3175000,
+    0
+   ],
+   [
+    "董事(亞伯拉罕投資股份有限公司)之法人代表人: 宋政勳",
+    10000,
+    0
+   ],
+   [
+    "董事: 甘霖國際物流股份有限公司",
+    14525863,
+    0
+   ],
+   [
+    "財務部門主管: 楊朝智",
+    1010393,
+    0
+   ],
+   [
+    "財務部門主管(楊朝智)之配偶及未成年子女",
+    50691,
+    0
+   ],
+   [
+    "會計部門主管: 鄭湘蓉",
+    31016,
+    0
+   ],
+   [
+    "其他: 謝寬達",
+    1432708,
+    0
+   ]
+  ]
  },
  {
   "id": "6146-11509",
@@ -8918,7 +14009,89 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6146&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6146&year=115&month=09",
+  "rest": [
+   [
+    "董事長(友興投資股份有限公司)之法人代表人(黃文亮)之配偶及未成年子女/總經理(黃文亮)之配偶及未成年子女",
+    449029,
+    0
+   ],
+   [
+    "董事(友興投資股份有限公司)之法人代表人/總經理: 楊志祥",
+    202212,
+    0
+   ],
+   [
+    "董事(友興投資股份有限公司)之法人代表人(楊志祥)之配偶及未成年子女/總經理(楊志祥)之配偶及未成年子女",
+    35140,
+    0
+   ],
+   [
+    "董事/副總經理: 張昭彬",
+    330450,
+    0
+   ],
+   [
+    "董事/副總經理(張昭彬)之配偶及未成年子女",
+    110307,
+    0
+   ],
+   [
+    "董事/副總經理: 黃明智",
+    5838,
+    0
+   ],
+   [
+    "董事: 林嚴山",
+    19885,
+    0
+   ],
+   [
+    "獨立董事: 吳大任",
+    720,
+    0
+   ],
+   [
+    "副總經理: 蔡書孔",
+    496,
+    0
+   ],
+   [
+    "副總經理: 陳天賜",
+    46713,
+    0
+   ],
+   [
+    "副總經理(陳天賜)之配偶及未成年子女",
+    35418,
+    0
+   ],
+   [
+    "協理: 楊富舜",
+    93,
+    0
+   ],
+   [
+    "協理: 許智良",
+    10,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 潘鳳雯",
+    18000,
+    0
+   ],
+   [
+    "其他: 劉燕卿",
+    21000,
+    0
+   ],
+   [
+    "其他(劉燕卿)之配偶及未成年子女",
+    10,
+    0
+   ]
+  ]
  },
  {
   "id": "1904-11509",
@@ -9003,7 +14176,144 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1904&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1904&year=115&month=09",
+  "rest": [
+   [
+    "董事長(鄭人銘)之配偶及未成年子女",
+    3000,
+    0
+   ],
+   [
+    "副董事長: 鄭舒云",
+    11676197,
+    0
+   ],
+   [
+    "董事: 陳彥豪",
+    11820692,
+    0
+   ],
+   [
+    "董事: 山發股份有限公司",
+    27236182,
+    13500000
+   ],
+   [
+    "董事(山發股份有限公司)之法人代表人/副總經理: 彭木祥",
+    48633,
+    0
+   ],
+   [
+    "董事(山發股份有限公司)之法人代表人(彭木祥)之配偶及未成年子女/副總經理(彭木祥)之配偶及未成年子女",
+    4626,
+    0
+   ],
+   [
+    "董事: 民豐塑膠股份有限公司",
+    16413611,
+    13000000
+   ],
+   [
+    "董事(民豐塑膠股份有限公司)之法人代表人/副總經理: 游晴輝",
+    816612,
+    0
+   ],
+   [
+    "董事(民豐塑膠股份有限公司)之法人代表人(游晴輝)之配偶及未成年子女/副總經理(游晴輝)之配偶及未成年子女",
+    1165,
+    0
+   ],
+   [
+    "董事: 山富貿易股份有限公司",
+    73359078,
+    6000000
+   ],
+   [
+    "董事(山富貿易股份有限公司)之法人代表人/總經理: 張清標",
+    161376,
+    0
+   ],
+   [
+    "董事(山富貿易股份有限公司)之法人代表人(張清標)之配偶及未成年子女/總經理(張清標)之配偶及未成年子女",
+    14884,
+    0
+   ],
+   [
+    "副總經理: 侯增富",
+    96632,
+    0
+   ],
+   [
+    "副總經理(侯增富)之配偶及未成年子女",
+    3564,
+    0
+   ],
+   [
+    "副總經理: 莊尊輝",
+    95907,
+    0
+   ],
+   [
+    "副總經理(莊尊輝)之配偶及未成年子女",
+    296,
+    0
+   ],
+   [
+    "副總經理: 黃念青",
+    128000,
+    0
+   ],
+   [
+    "副總經理(黃念青)之配偶及未成年子女",
+    16329,
+    0
+   ],
+   [
+    "副總經理: 張榮毅",
+    50357,
+    0
+   ],
+   [
+    "副總經理(張榮毅)之配偶及未成年子女",
+    3058,
+    0
+   ],
+   [
+    "協理: 吳文棧",
+    3913,
+    0
+   ],
+   [
+    "協理: 彭旭(火宣)",
+    17723,
+    0
+   ],
+   [
+    "協理: 劉正光",
+    6860,
+    0
+   ],
+   [
+    "協理(劉正光)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "財務部門主管: 楊坤洺",
+    60241,
+    0
+   ],
+   [
+    "會計部門主管: 何台桹",
+    318743,
+    0
+   ],
+   [
+    "會計部門主管(何台桹)之配偶及未成年子女",
+    23000,
+    0
+   ]
+  ]
  },
  {
   "id": "9914-11509",
@@ -9088,7 +14398,134 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9914&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9914&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理/大股東: 曾崧柱",
+    48664715,
+    0
+   ],
+   [
+    "董事長/總經理/大股東(曾崧柱)之配偶及未成年子女",
+    10500819,
+    0
+   ],
+   [
+    "董事: 曾呂敏華",
+    10500819,
+    0
+   ],
+   [
+    "董事(曾呂敏華)之配偶及未成年子女",
+    48664715,
+    0
+   ],
+   [
+    "董事: 羅才仁",
+    395754,
+    0
+   ],
+   [
+    "董事(羅才仁)之配偶及未成年子女",
+    5412000,
+    0
+   ],
+   [
+    "董事: 鼎晟投資股份有限公司",
+    7314925,
+    0
+   ],
+   [
+    "董事(鼎晟投資股份有限公司)之法人代表人: 江嘉軒",
+    64825,
+    0
+   ],
+   [
+    "董事(鼎晟投資股份有限公司)之法人代表人: 曾崧鈴",
+    6259934,
+    0
+   ],
+   [
+    "董事(鼎晟投資股份有限公司)之法人代表人(曾崧鈴)之配偶及未成年子女",
+    101000,
+    0
+   ],
+   [
+    "董事: 鼎弘投資股份有限公司",
+    390022,
+    0
+   ],
+   [
+    "董事(鼎弘投資股份有限公司)之法人代表人/副總經理: 張振墉",
+    100075,
+    0
+   ],
+   [
+    "董事(鼎弘投資股份有限公司)之法人代表人/副總經理/財務部門主管/會計部門主管/其他: 劉明根",
+    50000,
+    0
+   ],
+   [
+    "董事(鼎弘投資股份有限公司)之法人代表人(劉明根)之配偶及未成年子女/副總經理(劉明根)之配偶及未成年子女/財務部門主管(劉明根)之配偶及未成年子女/會計部門主管(劉明根)之配偶及未成年子女/其他(劉明根)之配偶及未成年子女",
+    105,
+    0
+   ],
+   [
+    "董事(鼎弘投資股份有限公司)之法人代表人/副總經理: 賴入定",
+    153763,
+    0
+   ],
+   [
+    "董事(鼎弘投資股份有限公司)之法人代表人/副總經理: 曾進成",
+    108789,
+    0
+   ],
+   [
+    "獨立董事: 蔡武穎",
+    1389450,
+    0
+   ],
+   [
+    "獨立董事(蔡武穎)之配偶及未成年子女",
+    25539,
+    0
+   ],
+   [
+    "協理: 吳民方",
+    3788,
+    0
+   ],
+   [
+    "協理: 施啟翔",
+    15000,
+    0
+   ],
+   [
+    "協理: 賴同沙",
+    3042,
+    0
+   ],
+   [
+    "協理(賴同沙)之配偶及未成年子女",
+    1207,
+    0
+   ],
+   [
+    "協理: 蔡維聲",
+    2100,
+    0
+   ],
+   [
+    "協理: 施文淋",
+    2000,
+    0
+   ],
+   [
+    "協理: 廖俊嵐",
+    32000,
+    0
+   ]
+  ]
  },
  {
   "id": "6919-11509",
@@ -9204,7 +14641,49 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6919&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6919&year=115&month=09",
+  "rest": [
+   [
+    "董事長/其他: 徐坴暉",
+    107547980,
+    14300000
+   ],
+   [
+    "董事/總經理: 凌玉芳",
+    152297260,
+    0
+   ],
+   [
+    "董事: 張高榮",
+    17600080,
+    0
+   ],
+   [
+    "董事(張高榮)之配偶及未成年子女",
+    64890090,
+    1200000
+   ],
+   [
+    "副總經理: 鍾琭璣",
+    1970080,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 張慧敏",
+    10000,
+    0
+   ],
+   [
+    "其他: 陳彥妙",
+    274838,
+    0
+   ],
+   [
+    "其他(陳彥妙)之配偶及未成年子女",
+    200,
+    0
+   ]
+  ]
  },
  {
   "id": "8039-11509",
@@ -9351,7 +14830,69 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8039&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8039&year=115&month=09",
+  "rest": [
+   [
+    "董事長/副董事長/董事/大股東: 元太科技工業股份有限公司",
+    19527000,
+    0
+   ],
+   [
+    "董事長(元太科技工業股份有限公司)利用他人名義持有者/副董事長(元太科技工業股份有限公司)利用他人名義持有者/董事(元太科技工業股份有限公司)利用他人名義持有者/大股東(元太科技工業股份有限公司)利用他人名義持有者: 中外古今股份有限公司",
+    9050000,
+    0
+   ],
+   [
+    "董事長(元太科技工業股份有限公司)利用他人名義持有者/副董事長(元太科技工業股份有限公司)利用他人名義持有者/董事(元太科技工業股份有限公司)利用他人名義持有者/大股東(元太科技工業股份有限公司)利用他人名義持有者: 元瀚材料股份有限公司",
+    12400000,
+    0
+   ],
+   [
+    "副董事長法人代表人利用他人名義持有者: 正琦投資股份有限公司",
+    10275,
+    0
+   ],
+   [
+    "董事: 長華電材股份有限公司",
+    15002336,
+    0
+   ],
+   [
+    "副總經理: 劉崇成",
+    12345,
+    0
+   ],
+   [
+    "副總經理: 夏國雄",
+    5059,
+    0
+   ],
+   [
+    "副總經理(林震)之配偶及未成年子女",
+    2091,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管: 潘祈愿",
+    8000,
+    0
+   ],
+   [
+    "協理: 張炳勛",
+    362000,
+    0
+   ],
+   [
+    "協理: 黃愉涵",
+    50000,
+    0
+   ],
+   [
+    "協理: 李泰城",
+    9000,
+    0
+   ]
+  ]
  },
  {
   "id": "9958-11509",
@@ -9870,7 +15411,24 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9958&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9958&year=115&month=09",
+  "rest": [
+   [
+    "董事/副總經理(陳志昌)之配偶及未成年子女",
+    260893,
+    0
+   ],
+   [
+    "協理: 林元偉",
+    143,
+    0
+   ],
+   [
+    "其他(楊天豪)之配偶及未成年子女",
+    2000,
+    0
+   ]
+  ]
  },
  {
   "id": "2258-11509",
@@ -9924,7 +15482,49 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2258&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2258&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/大股東: 鴻海精密工業股份有限公司",
+    794400000,
+    0
+   ],
+   [
+    "董事長(鴻海精密工業股份有限公司)之法人代表人: 李秉彥",
+    1926000,
+    0
+   ],
+   [
+    "董事長(鴻海精密工業股份有限公司)利用他人名義持有者/董事(鴻海精密工業股份有限公司)利用他人名義持有者/大股東(鴻海精密工業股份有限公司)利用他人名義持有者: 利億國際投資股份有限公司",
+    929000,
+    0
+   ],
+   [
+    "董事長(鴻海精密工業股份有限公司)利用他人名義持有者/董事(鴻海精密工業股份有限公司)利用他人名義持有者/大股東(鴻海精密工業股份有限公司)利用他人名義持有者: 鴻揚創業投資股份有限公司",
+    5800000,
+    0
+   ],
+   [
+    "副董事長/董事/大股東: 華創車電技術中心股份有限公司",
+    763200000,
+    0
+   ],
+   [
+    "總經理: 陳清亞",
+    946500,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 黃致穎",
+    202000,
+    0
+   ],
+   [
+    "其他: 呂妙芝",
+    30000,
+    0
+   ]
+  ]
  },
  {
   "id": "6176-11509",
@@ -10134,7 +15734,59 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6176&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6176&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理(王昱超)之配偶及未成年子女",
+    75000,
+    0
+   ],
+   [
+    "董事(龍生投資股份有限公司)之法人代表人: 王本鋒",
+    83547,
+    0
+   ],
+   [
+    "董事(瑞盛投資股份有限公司)之法人代表人: 蘇惠珠",
+    1720308,
+    0
+   ],
+   [
+    "董事(瑞盛投資股份有限公司)之法人代表人(蘇惠珠)之配偶及未成年子女",
+    807764,
+    0
+   ],
+   [
+    "董事: 王本欽",
+    174087,
+    0
+   ],
+   [
+    "董事(王本欽)之配偶及未成年子女",
+    304792,
+    0
+   ],
+   [
+    "獨立董事: 黃子成",
+    187843,
+    0
+   ],
+   [
+    "獨立董事: 謝榮堯",
+    57750,
+    0
+   ],
+   [
+    "會計部門主管: 潘政仁",
+    33000,
+    0
+   ],
+   [
+    "其他: 黃如玉",
+    4027,
+    0
+   ]
+  ]
  },
  {
   "id": "6026-11509",
@@ -10343,7 +15995,124 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6026&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6026&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 黃炳鈞",
+    330000,
+    0
+   ],
+   [
+    "董事: 鄭更義",
+    1527920,
+    0
+   ],
+   [
+    "董事: 財契爾資產管理股份有限公司",
+    682809,
+    0
+   ],
+   [
+    "董事: 達友投資有限公司",
+    1066926,
+    0
+   ],
+   [
+    "副總經理: 施威州",
+    154104,
+    0
+   ],
+   [
+    "副總經理: 黃俊榮",
+    988,
+    0
+   ],
+   [
+    "副總經理: 藍順得",
+    24000,
+    0
+   ],
+   [
+    "副總經理: 王美娟",
+    21398,
+    0
+   ],
+   [
+    "協理/財務部門主管/會計部門主管: 朱室澄",
+    206000,
+    0
+   ],
+   [
+    "協理: 黃駿逸",
+    2000,
+    0
+   ],
+   [
+    "協理: 徐斌惟",
+    161274,
+    0
+   ],
+   [
+    "協理: 李莉綾",
+    134346,
+    0
+   ],
+   [
+    "協理: 謝灼梅",
+    50000,
+    0
+   ],
+   [
+    "協理(謝灼梅)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "協理: 楊穆郁",
+    63660,
+    0
+   ],
+   [
+    "協理: 黃婉珍",
+    124872,
+    0
+   ],
+   [
+    "協理: 王國連",
+    2468,
+    0
+   ],
+   [
+    "協理: 陳韻淇",
+    322792,
+    0
+   ],
+   [
+    "協理: 吳文瑞",
+    15000,
+    0
+   ],
+   [
+    "協理: 吳孟穎",
+    164756,
+    0
+   ],
+   [
+    "協理: 連偉琦",
+    17959,
+    0
+   ],
+   [
+    "協理: 蔡易錢",
+    112241,
+    0
+   ],
+   [
+    "協理(周慶同)之配偶及未成年子女",
+    3000,
+    0
+   ]
+  ]
  },
  {
   "id": "2106-11509",
@@ -10490,7 +16259,79 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2106&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2106&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 楊啟仁",
+    88141725,
+    0
+   ],
+   [
+    "董事長(楊啟仁)之配偶及未成年子女",
+    2763800,
+    0
+   ],
+   [
+    "董事長(楊啟仁)利用他人名義持有者: 玉豹投資股份有限公司",
+    150000,
+    0
+   ],
+   [
+    "副董事長(張宏德)之配偶及未成年子女",
+    149690,
+    0
+   ],
+   [
+    "董事/其他: 楊銀明",
+    62003772,
+    0
+   ],
+   [
+    "董事/其他(楊銀明)之配偶及未成年子女",
+    11631334,
+    0
+   ],
+   [
+    "董事/總經理: 林建良",
+    45545,
+    0
+   ],
+   [
+    "董事: 陳昭榮",
+    100000,
+    0
+   ],
+   [
+    "董事: 楊佳玲",
+    30081817,
+    4400000
+   ],
+   [
+    "董事(林宗祺)之配偶及未成年子女",
+    1131855,
+    0
+   ],
+   [
+    "董事: 楊瑩元",
+    29856682,
+    0
+   ],
+   [
+    "經理(楊雅婷)之配偶及未成年子女",
+    2904000,
+    0
+   ],
+   [
+    "協理: 李宗",
+    11550,
+    0
+   ],
+   [
+    "協理(王清儀)之配偶及未成年子女",
+    6150,
+    0
+   ]
+  ]
  },
  {
   "id": "4123-11509",
@@ -10544,7 +16385,79 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4123&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4123&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 佳軒科技股份有限公司",
+    28045232,
+    7500000
+   ],
+   [
+    "董事長(佳軒科技股份有限公司)之法人代表人/副總經理: 王素琦",
+    1428973,
+    0
+   ],
+   [
+    "董事/大股東: 歐室食品股份有限公司",
+    45766680,
+    780000
+   ],
+   [
+    "董事(歐室食品股份有限公司)之法人代表人: 葉聖文",
+    13209,
+    0
+   ],
+   [
+    "董事: 柏昌投資股份有限公司",
+    88249,
+    0
+   ],
+   [
+    "董事/大股東: 儷榮科技股份有限公司",
+    72984515,
+    36080000
+   ],
+   [
+    "董事(儷榮科技股份有限公司)之法人代表人: 林佳陵",
+    5672801,
+    1100000
+   ],
+   [
+    "董事: 張博智",
+    1415022,
+    0
+   ],
+   [
+    "董事(張博智)之配偶及未成年子女",
+    901913,
+    0
+   ],
+   [
+    "協理: 林秀月",
+    3411297,
+    3177000
+   ],
+   [
+    "協理: 蔡佩珍",
+    1689545,
+    1350000
+   ],
+   [
+    "協理: 林君郁",
+    51457,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 毛安妮",
+    18342,
+    0
+   ],
+   [
+    "其他: 唐清玉",
+    73976,
+    40000
+   ]
+  ]
  },
  {
   "id": "2033-11509",
@@ -10660,7 +16573,39 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2033&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2033&year=115&month=09",
+  "rest": [
+   [
+    "董事長(吳大和)之配偶及未成年子女",
+    1729931,
+    0
+   ],
+   [
+    "副董事長: 豪富投資股份有限公司",
+    1049946,
+    0
+   ],
+   [
+    "董事: 曾文俊",
+    3285730,
+    0
+   ],
+   [
+    "董事(曾文俊)之配偶及未成年子女",
+    279106,
+    0
+   ],
+   [
+    "董事: 李世民",
+    338000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他: 王秋月",
+    316,
+    0
+   ]
+  ]
  },
  {
   "id": "6186-11509",
@@ -10745,7 +16690,44 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6186&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6186&year=115&month=09",
+  "rest": [
+   [
+    "董事長(展欣投資有限公司)之法人代表人(郭長庚)之配偶及未成年子女/總經理(郭長庚)之配偶及未成年子女",
+    102136,
+    0
+   ],
+   [
+    "董事: 萬開發投資股份有限公司",
+    18446326,
+    4000000
+   ],
+   [
+    "董事(萬開發投資股份有限公司)之法人代表人/副總經理: 黃文興",
+    127967,
+    0
+   ],
+   [
+    "董事: 辰睿開發投資股份有限公司",
+    16602522,
+    0
+   ],
+   [
+    "協理(康育淇)之配偶及未成年子女",
+    18391,
+    0
+   ],
+   [
+    "協理: 郭仲凱",
+    121008,
+    0
+   ],
+   [
+    "副理: 郭美惠",
+    18391,
+    0
+   ]
+  ]
  },
  {
   "id": "1584-11509",
@@ -10799,7 +16781,29 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1584&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1584&year=115&month=09",
+  "rest": [
+   [
+    "董事: 台灣鋼鐵股份有限公司",
+    20000000,
+    20000000
+   ],
+   [
+    "董事(台灣鋼鐵股份有限公司)之法人代表人(顏慶利)之配偶及未成年子女",
+    50000,
+    0
+   ],
+   [
+    "副總經理: 蔡政哲",
+    507232,
+    0
+   ],
+   [
+    "副總經理(蔡政哲)之配偶及未成年子女",
+    8165,
+    0
+   ]
+  ]
  },
  {
   "id": "8473-11509",
@@ -11256,7 +17260,8 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8473&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8473&year=115&month=09",
+  "rest": []
  },
  {
   "id": "2641-11509",
@@ -11310,7 +17315,54 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2641&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2641&year=115&month=09",
+  "rest": [
+   [
+    "董事長(正展投資顧問股份有限公司)之法人代表人/總經理: 蔡秉叡",
+    1685862,
+    0
+   ],
+   [
+    "董事長(正展投資顧問股份有限公司)之法人代表人(蔡秉叡)之配偶及未成年子女/總經理(蔡秉叡)之配偶及未成年子女",
+    131981,
+    0
+   ],
+   [
+    "董事(正展投資顧問股份有限公司)之法人代表人: 蔡吳辛香",
+    84523,
+    0
+   ],
+   [
+    "董事(正展投資顧問股份有限公司)之法人代表人(蔡吳辛香)之配偶及未成年子女",
+    37000,
+    0
+   ],
+   [
+    "董事: 駱軍佑",
+    7064590,
+    0
+   ],
+   [
+    "董事: 沈逸文",
+    258535,
+    0
+   ],
+   [
+    "獨立董事: 吳天明",
+    190568,
+    0
+   ],
+   [
+    "總經理: 張寶安",
+    120000,
+    0
+   ],
+   [
+    "會計部門主管(申翔宇)之配偶及未成年子女",
+    6000,
+    0
+   ]
+  ]
  },
  {
   "id": "3704-11509",
@@ -11395,7 +17447,34 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3704&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=3704&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理/大股東(朱順一)之配偶及未成年子女",
+    15218525,
+    0
+   ],
+   [
+    "董事: 李炳欽",
+    579482,
+    0
+   ],
+   [
+    "董事(李炳欽)之配偶及未成年子女",
+    185839,
+    0
+   ],
+   [
+    "董事/其他: 林錦蘭",
+    410938,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 卜嘉慶",
+    77481,
+    0
+   ]
+  ]
  },
  {
   "id": "6190-11509",
@@ -11542,7 +17621,89 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6190&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6190&year=115&month=09",
+  "rest": [
+   [
+    "副董事長: 張明華",
+    1859660,
+    0
+   ],
+   [
+    "副董事長(張明華)之配偶及未成年子女",
+    886017,
+    0
+   ],
+   [
+    "董事: 鐘榮志",
+    348246,
+    0
+   ],
+   [
+    "董事(鐘榮志)之配偶及未成年子女",
+    42,
+    0
+   ],
+   [
+    "董事/其他: 張程雅",
+    440613,
+    0
+   ],
+   [
+    "董事/其他(張程雅)之配偶及未成年子女",
+    327401,
+    0
+   ],
+   [
+    "董事: 張程欽",
+    647000,
+    300000
+   ],
+   [
+    "董事(張程欽)利用他人名義持有者: 雷克投資股份有限公司",
+    360000,
+    0
+   ],
+   [
+    "獨立董事(陳世洋)之配偶及未成年子女",
+    201,
+    0
+   ],
+   [
+    "獨立董事: 黃逸嫺",
+    15000,
+    0
+   ],
+   [
+    "總經理: 謝明遠",
+    138000,
+    0
+   ],
+   [
+    "副總經理: 張程博",
+    344443,
+    0
+   ],
+   [
+    "副總經理(張程博)之配偶及未成年子女",
+    41009,
+    0
+   ],
+   [
+    "副總經理(張程博)利用他人名義持有者: 美程投資股份有限公司",
+    500000,
+    0
+   ],
+   [
+    "副總經理(張程博)利用他人名義持有者: 軒恆投資股份有限公司",
+    800000,
+    350000
+   ],
+   [
+    "經理: 黃琡媚",
+    95000,
+    0
+   ]
+  ]
  },
  {
   "id": "1504-11509",
@@ -11596,7 +17757,134 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1504&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1504&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 利明（南犬）",
+    727000,
+    0
+   ],
+   [
+    "副董事長/董事: 合遠國際投資有限公司",
+    50420000,
+    0
+   ],
+   [
+    "副董事長(合遠國際投資有限公司)之法人代表人(吳素秋)之配偶及未成年子女",
+    100000,
+    0
+   ],
+   [
+    "董事: 東光投資股份有限公司",
+    31991364,
+    9000000
+   ],
+   [
+    "董事(東光投資股份有限公司)之法人代表人: 邱純枝",
+    2224068,
+    0
+   ],
+   [
+    "董事(東光投資股份有限公司)之法人代表人(邱純枝)之配偶及未成年子女",
+    16987,
+    0
+   ],
+   [
+    "董事: 東和國際投資股份有限公司",
+    2240262,
+    350000
+   ],
+   [
+    "董事(東和國際投資股份有限公司)之法人代表人: 黃呈琮",
+    15279849,
+    10364000
+   ],
+   [
+    "董事(東和國際投資股份有限公司)之法人代表人(黃呈琮)之配偶及未成年子女",
+    2110934,
+    0
+   ],
+   [
+    "董事(合遠國際投資有限公司)之法人代表人: 周守訓",
+    6000,
+    0
+   ],
+   [
+    "董事: 菱光科技股份有限公司",
+    46987000,
+    38000000
+   ],
+   [
+    "總經理: 高飛鳶",
+    310612,
+    0
+   ],
+   [
+    "總經理(高飛鳶)之配偶及未成年子女",
+    305,
+    0
+   ],
+   [
+    "協理: 陳恆偉",
+    16000,
+    0
+   ],
+   [
+    "協理/財務部門主管: 劉安炳",
+    729654,
+    0
+   ],
+   [
+    "協理/財務部門主管(劉安炳)之配偶及未成年子女",
+    889,
+    0
+   ],
+   [
+    "協理: 王榮邦",
+    104233,
+    0
+   ],
+   [
+    "協理(王榮邦)之配偶及未成年子女",
+    1056,
+    0
+   ],
+   [
+    "協理: 蔡尚育",
+    19200,
+    0
+   ],
+   [
+    "協理: 廖怡惠",
+    18240,
+    0
+   ],
+   [
+    "協理(饒達仁)之配偶及未成年子女",
+    2000,
+    0
+   ],
+   [
+    "協理(郭明倫)之配偶及未成年子女",
+    20000,
+    0
+   ],
+   [
+    "協理: 何謙永",
+    30014,
+    0
+   ],
+   [
+    "大股東: 寶佳資產管理股份有限公司",
+    373237991,
+    0
+   ],
+   [
+    "會計部門主管: 吳國明",
+    43768,
+    0
+   ]
+  ]
  },
  {
   "id": "8415-11509",
@@ -11681,7 +17969,79 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8415&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=8415&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/大股東: 大成不銹鋼工業股份有限公司",
+    445081040,
+    27000000
+   ],
+   [
+    "董事長(大成不銹鋼工業股份有限公司)之法人代表人: 謝麗雲",
+    298700,
+    0
+   ],
+   [
+    "董事長(大成不銹鋼工業股份有限公司)之法人代表人(謝麗雲)之配偶及未成年子女",
+    32450,
+    0
+   ],
+   [
+    "董事(大成不銹鋼工業股份有限公司)之法人代表人(謝榮坤)之配偶及未成年子女/總經理(謝榮坤)之配偶及未成年子女",
+    5211981,
+    0
+   ],
+   [
+    "董事: 東羿投資股份有限公司",
+    29464000,
+    20600000
+   ],
+   [
+    "董事: 朝勝股份有限公司",
+    30850000,
+    0
+   ],
+   [
+    "董事(朝勝股份有限公司)之法人代表人: 蔡朝進",
+    3036750,
+    0
+   ],
+   [
+    "董事(晉禾企業股份有限公司)之法人代表人(蔡永裕)之配偶及未成年子女",
+    10060000,
+    0
+   ],
+   [
+    "董事: 立智投資有限公司",
+    354089,
+    0
+   ],
+   [
+    "董事(立智投資有限公司)之法人代表人: 歐怡蘭",
+    1150000,
+    0
+   ],
+   [
+    "董事: 林芳寬",
+    22355500,
+    10000000
+   ],
+   [
+    "副總經理: 張地金",
+    1071000,
+    800000
+   ],
+   [
+    "副總經理(張地金)之配偶及未成年子女",
+    481000,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管: 李建德",
+    289000,
+    230000
+   ]
+  ]
  },
  {
   "id": "2528-11509",
@@ -11766,7 +18126,39 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2528&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2528&year=115&month=09",
+  "rest": [
+   [
+    "董事/大股東: 和築投資有限公司",
+    184882967,
+    136699000
+   ],
+   [
+    "董事法人代表人利用他人名義持有者: 耀泰國際投資有限公司",
+    1289610,
+    1121000
+   ],
+   [
+    "董事/副總經理/其他: 許連晉",
+    180750,
+    100000
+   ],
+   [
+    "財務部門主管: 陳玠吟",
+    14000,
+    0
+   ],
+   [
+    "財務部門主管(陳玠吟)之配偶及未成年子女",
+    8740,
+    0
+   ],
+   [
+    "會計部門主管: 張雅卿",
+    18000,
+    0
+   ]
+  ]
  },
  {
   "id": "9938-11509",
@@ -11882,7 +18274,69 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9938&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=9938&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/總經理(鄭森煤)利用他人名義持有者: 再興投資股份有限公司",
+    13641652,
+    0
+   ],
+   [
+    "董事長(再興投資股份有限公司)之法人代表人/總經理: 鄭誠禕",
+    8660553,
+    0
+   ],
+   [
+    "董事長(再興投資股份有限公司)之法人代表人(鄭誠禕)之配偶及未成年子女/總經理(鄭誠禕)之配偶及未成年子女",
+    800551,
+    0
+   ],
+   [
+    "董事: 鄭怡倫",
+    2593021,
+    0
+   ],
+   [
+    "董事: 陳水金",
+    50000,
+    0
+   ],
+   [
+    "董事/副總經理: 葉桂珠",
+    295588,
+    0
+   ],
+   [
+    "總經理: 鄭森煤",
+    4943976,
+    0
+   ],
+   [
+    "副總經理: 黃棟煜",
+    46740,
+    0
+   ],
+   [
+    "副總經理: 黃輝煌",
+    15000,
+    0
+   ],
+   [
+    "協理: 賴國智",
+    24492,
+    0
+   ],
+   [
+    "協理/財務部門主管/會計部門主管: 黃耀達",
+    16000,
+    0
+   ],
+   [
+    "協理/財務部門主管/會計部門主管(黃耀達)之配偶及未成年子女",
+    1210,
+    0
+   ]
+  ]
  },
  {
   "id": "2030-11509",
@@ -11967,7 +18421,64 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2030&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2030&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理(張炳耀)之配偶及未成年子女",
+    8388978,
+    0
+   ],
+   [
+    "副董事長/副總經理: 張鑫達",
+    21648931,
+    9800000
+   ],
+   [
+    "副董事長/副總經理(張鑫達)之配偶及未成年子女",
+    525000,
+    0
+   ],
+   [
+    "董事/協理: 李濬騏",
+    3952000,
+    0
+   ],
+   [
+    "董事/協理(李濬騏)之配偶及未成年子女",
+    609684,
+    0
+   ],
+   [
+    "董事/大股東: 鑫捷欣股份有限公司",
+    28206372,
+    14000000
+   ],
+   [
+    "獨立董事(陳惠桂)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "副總經理: 李仁祥",
+    134390,
+    0
+   ],
+   [
+    "經理: 楊連嘉",
+    2000,
+    0
+   ],
+   [
+    "協理: 李文智",
+    172029,
+    0
+   ],
+   [
+    "協理: 李文秀",
+    8182,
+    0
+   ]
+  ]
  },
  {
   "id": "6016-11509",
@@ -12021,7 +18532,154 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6016&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6016&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事: 太昕投資股份有限公司",
+    12577433,
+    0
+   ],
+   [
+    "董事長(太昕投資股份有限公司)之法人代表人: 鄭大宇",
+    6573750,
+    0
+   ],
+   [
+    "董事長(太昕投資股份有限公司)之法人代表人(鄭大宇)之配偶及未成年子女",
+    3382584,
+    0
+   ],
+   [
+    "董事: 太明開發股份有限公司",
+    29454819,
+    0
+   ],
+   [
+    "董事: 士凱投資股份有限公司",
+    16794763,
+    0
+   ],
+   [
+    "董事: 德業投資股份有限公司",
+    213274,
+    0
+   ],
+   [
+    "總經理: 陳志豪",
+    170100,
+    0
+   ],
+   [
+    "副總經理: 丁永康",
+    134235,
+    0
+   ],
+   [
+    "副總經理: 陳威同",
+    91591,
+    0
+   ],
+   [
+    "副總經理: 黃美玲",
+    179652,
+    0
+   ],
+   [
+    "副總經理: 呂素玲",
+    143930,
+    0
+   ],
+   [
+    "副總經理: 廖繼弘",
+    64968,
+    0
+   ],
+   [
+    "副總經理: 施淑珍",
+    130846,
+    0
+   ],
+   [
+    "副總經理: 姚懿珊",
+    104676,
+    0
+   ],
+   [
+    "副總經理: 顏志隆",
+    1171,
+    0
+   ],
+   [
+    "副總經理: 康景泰",
+    2007399,
+    0
+   ],
+   [
+    "副總經理: 李育儒",
+    91591,
+    0
+   ],
+   [
+    "協理: 陳建勳",
+    45795,
+    0
+   ],
+   [
+    "協理: 何博明",
+    20063,
+    0
+   ],
+   [
+    "協理: 黃允謙",
+    29,
+    0
+   ],
+   [
+    "協理(黃允謙)之配偶及未成年子女",
+    10148,
+    0
+   ],
+   [
+    "協理(高昊岑)之配偶及未成年子女",
+    325,
+    0
+   ],
+   [
+    "協理: 王建常",
+    7804,
+    0
+   ],
+   [
+    "協理: 羅玉婕",
+    45841,
+    0
+   ],
+   [
+    "協理/財務部門主管: 蔡琬琪",
+    104676,
+    0
+   ],
+   [
+    "協理/財務部門主管(蔡琬琪)之配偶及未成年子女",
+    132080,
+    0
+   ],
+   [
+    "協理: 陳銘尉",
+    17341,
+    0
+   ],
+   [
+    "協理: 黃世昌",
+    77798,
+    0
+   ],
+   [
+    "協理: 許淑雯",
+    68294,
+    0
+   ]
+  ]
  },
  {
   "id": "6743-11509",
@@ -12137,7 +18795,64 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6743&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=6743&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理/大股東(黃常青)之配偶及未成年子女",
+    3889575,
+    0
+   ],
+   [
+    "董事長(黃常青)利用他人名義持有者/總經理(黃常青)利用他人名義持有者/大股東(黃常青)利用他人名義持有者: 常安投資有限公司",
+    11681569,
+    0
+   ],
+   [
+    "董事長(黃常青)利用他人名義持有者/總經理(黃常青)利用他人名義持有者/大股東(黃常青)利用他人名義持有者: 龍安投資有限公司",
+    11907304,
+    0
+   ],
+   [
+    "副董事長/副總經理: 許明仁",
+    244050,
+    0
+   ],
+   [
+    "副董事長/副總經理(許明仁)之配偶及未成年子女",
+    107158,
+    0
+   ],
+   [
+    "董事/副總經理: 林玉鳳",
+    1498000,
+    0
+   ],
+   [
+    "董事: 陳進福",
+    10000,
+    0
+   ],
+   [
+    "獨立董事(黃志鵬)之配偶及未成年子女",
+    53000,
+    0
+   ],
+   [
+    "副總經理: 何永堂",
+    429983,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他: 林仁傑",
+    344580,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他(林仁傑)之配偶及未成年子女",
+    100656,
+    0
+   ]
+  ]
  },
  {
   "id": "1217-11509",
@@ -12253,7 +18968,139 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1217&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1217&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 台灣第一生化科技股份有限公司",
+    15075450,
+    0
+   ],
+   [
+    "董事長(台灣第一生化科技股份有限公司)之法人代表人/其他: 陳冠翰",
+    5676180,
+    0
+   ],
+   [
+    "董事長(台灣第一生化科技股份有限公司)之法人代表人(陳冠翰)之配偶及未成年子女/其他(陳冠翰)之配偶及未成年子女",
+    300000,
+    0
+   ],
+   [
+    "副董事長: 村園和業股份有限公司",
+    2982196,
+    0
+   ],
+   [
+    "副董事長(村園和業股份有限公司)之法人代表人: 陳志展",
+    2556324,
+    0
+   ],
+   [
+    "副董事長(村園和業股份有限公司)之法人代表人(陳志展)之配偶及未成年子女",
+    96425,
+    0
+   ],
+   [
+    "董事: 耐斯企業股份有限公司",
+    20780494,
+    3000000
+   ],
+   [
+    "董事(耐斯企業股份有限公司)之法人代表人: 陳志鴻",
+    2184622,
+    0
+   ],
+   [
+    "董事(耐斯企業股份有限公司)之法人代表人(陳志鴻)之配偶及未成年子女",
+    648514,
+    0
+   ],
+   [
+    "董事(英吉利國際諮詢顧問股份有限公司)之法人代表人: 陳冠舟",
+    4465482,
+    0
+   ],
+   [
+    "董事: 樂山投資股份有限公司",
+    6167049,
+    0
+   ],
+   [
+    "董事(樂山投資股份有限公司)之法人代表人/總經理: 陳冠豪",
+    2155163,
+    0
+   ],
+   [
+    "副總經理: 陳冠鏵",
+    2155592,
+    0
+   ],
+   [
+    "副總經理: 樊謙騰",
+    2,
+    0
+   ],
+   [
+    "副總經理/財務部門主管: 林賓",
+    20000,
+    0
+   ],
+   [
+    "副總經理: 陳建華",
+    95637,
+    0
+   ],
+   [
+    "副總經理(蕭宏基)之配偶及未成年子女",
+    40000,
+    0
+   ],
+   [
+    "副總經理: 溫富惠",
+    10000,
+    0
+   ],
+   [
+    "副總經理: 陳宣潓",
+    2155501,
+    0
+   ],
+   [
+    "協理: 蔡月足",
+    39224,
+    0
+   ],
+   [
+    "協理: 張海豐",
+    10150,
+    0
+   ],
+   [
+    "協理: 黃麗雀",
+    30213,
+    0
+   ],
+   [
+    "協理: 蔡梅花",
+    1015,
+    0
+   ],
+   [
+    "協理(蔡梅花)之配偶及未成年子女",
+    1269,
+    0
+   ],
+   [
+    "協理: 周俊良",
+    115,
+    0
+   ],
+   [
+    "協理(周俊良)之配偶及未成年子女",
+    115,
+    0
+   ]
+  ]
  },
  {
   "id": "5521-11509",
@@ -12307,7 +19154,59 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5521&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5521&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事: 如祥投資有限公司",
+    5507594,
+    0
+   ],
+   [
+    "董事長(如祥投資有限公司)之法人代表人: 潘瑩娟",
+    22000,
+    0
+   ],
+   [
+    "董事: 全富投資股份有限公司",
+    13321163,
+    0
+   ],
+   [
+    "董事(全富投資股份有限公司)之法人代表人: 江啟靖",
+    126659,
+    0
+   ],
+   [
+    "董事(全富投資股份有限公司)之法人代表人(江啟靖)之配偶及未成年子女",
+    11900,
+    0
+   ],
+   [
+    "副總經理: 張文吉",
+    266000,
+    0
+   ],
+   [
+    "大股東: 潘冠儒",
+    27099963,
+    0
+   ],
+   [
+    "大股東(潘冠儒)之配偶及未成年子女",
+    14160000,
+    0
+   ],
+   [
+    "大股東(潘冠儒)利用他人名義持有者: 弘輝開發建設股份有限公司",
+    72282100,
+    0
+   ],
+   [
+    "財務部門主管: 黃麗宛",
+    22627,
+    0
+   ]
+  ]
  },
  {
   "id": "1447-11509",
@@ -12361,7 +19260,89 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1447&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=1447&year=115&month=09",
+  "rest": [
+   [
+    "董事長: 郭紹儀",
+    10222819,
+    0
+   ],
+   [
+    "董事長(郭紹儀)之配偶及未成年子女",
+    838153,
+    0
+   ],
+   [
+    "董事長(郭紹儀)利用他人名義持有者: 東廷投資股份有限公司",
+    8346403,
+    0
+   ],
+   [
+    "董事: 陳炳煌",
+    27343,
+    0
+   ],
+   [
+    "董事: 郭濟綱",
+    400644,
+    0
+   ],
+   [
+    "董事: 力茂投資股份有限公司",
+    34177995,
+    0
+   ],
+   [
+    "董事(力茂投資股份有限公司)之法人代表人: 郭淑珍",
+    335,
+    0
+   ],
+   [
+    "董事: 順煜投資股份有限公司",
+    11991397,
+    0
+   ],
+   [
+    "董事(順煜投資股份有限公司)之法人代表人: 郭可中",
+    1541516,
+    0
+   ],
+   [
+    "副總經理/會計部門主管: 袁佩環",
+    87114,
+    0
+   ],
+   [
+    "副總經理: 王春發",
+    183525,
+    0
+   ],
+   [
+    "副總經理(王春發)之配偶及未成年子女",
+    5000,
+    0
+   ],
+   [
+    "副總經理: 蘇彥銘",
+    6715,
+    0
+   ],
+   [
+    "副總經理(蘇彥銘)之配偶及未成年子女",
+    47818,
+    0
+   ],
+   [
+    "協理: 郭里卿",
+    6930,
+    0
+   ],
+   [
+    "協理: 蕭篤信",
+    60,
+    0
+   ]
+  ]
  },
  {
   "id": "4927-11509",
@@ -12415,7 +19396,19 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4927&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4927&year=115&month=09",
+  "rest": [
+   [
+    "董事長/總經理: 王樹木",
+    1574777,
+    0
+   ],
+   [
+    "獨立董事: 洪瑞華",
+    13524,
+    0
+   ]
+  ]
  },
  {
   "id": "4966-11509",
@@ -12469,7 +19462,74 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4966&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=4966&year=115&month=09",
+  "rest": [
+   [
+    "董事長: Ji Zhao",
+    1148208,
+    0
+   ],
+   [
+    "副董事長/總經理: Ming Qu",
+    1620485,
+    0
+   ],
+   [
+    "董事: 楊榮恭",
+    171155,
+    170000
+   ],
+   [
+    "董事(黃大倫)之配偶及未成年子女",
+    19000,
+    0
+   ],
+   [
+    "獨立董事: Dennis Lynn Segers",
+    54004,
+    0
+   ],
+   [
+    "副總經理: Ding Lu",
+    296207,
+    0
+   ],
+   [
+    "副總經理: 屈經武",
+    705704,
+    0
+   ],
+   [
+    "副總經理: 楊國賓",
+    72375,
+    0
+   ],
+   [
+    "副總經理: Joseph Domenick Montalbo",
+    46125,
+    0
+   ],
+   [
+    "副總經理: Peter Roy Oaklander",
+    144375,
+    0
+   ],
+   [
+    "副總經理/財務部門主管/會計部門主管: 吳國維",
+    40825,
+    0
+   ],
+   [
+    "副總經理: Dale Edmondson",
+    26000,
+    0
+   ],
+   [
+    "其他: 張祐銘",
+    1251,
+    0
+   ]
+  ]
  },
  {
   "id": "5439-11509",
@@ -12616,7 +19676,79 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5439&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=5439&year=115&month=09",
+  "rest": [
+   [
+    "董事長(張景山)之配偶及未成年子女",
+    12234,
+    0
+   ],
+   [
+    "董事: 廖智煌",
+    750200,
+    0
+   ],
+   [
+    "董事/總經理: 李泰輝",
+    850000,
+    0
+   ],
+   [
+    "董事/總經理(李泰輝)之配偶及未成年子女",
+    31,
+    0
+   ],
+   [
+    "董事: 林有成",
+    1000,
+    0
+   ],
+   [
+    "董事(景玉投資股份有限公司)之法人代表人(湯坤道)之配偶及未成年子女/副總經理(湯坤道)之配偶及未成年子女",
+    32017,
+    0
+   ],
+   [
+    "董事: 久舜投資股份有限公司",
+    3000000,
+    0
+   ],
+   [
+    "董事(久舜投資股份有限公司)之法人代表人: 黃奕欽",
+    806274,
+    0
+   ],
+   [
+    "董事(久舜投資股份有限公司)之法人代表人(黃奕欽)之配偶及未成年子女",
+    64,
+    0
+   ],
+   [
+    "獨立董事(楊淑鈴)之配偶及未成年子女",
+    129038,
+    0
+   ],
+   [
+    "副總經理: 王志瑜",
+    357720,
+    0
+   ],
+   [
+    "副總經理(王志瑜)之配偶及未成年子女",
+    1000,
+    0
+   ],
+   [
+    "副總經理: 許戎帥",
+    380031,
+    0
+   ],
+   [
+    "財務部門主管/會計部門主管/其他: 張秋雄",
+    144673,
+    0
+   ]
+  ]
  },
  {
   "id": "2108-11509",
@@ -12670,6 +19802,138 @@
     ]
    }
   ],
-  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2108&year=115&month=09"
+  "src_url": "https://mopsov.twse.com.tw/mops/web/ajax_query6_1?encodeURIComponent=1&step=1&firstin=1&off=1&keyword4=&code1=&TYPEK2=&checkbtn=&queryName=co_id&inpuType=co_id&TYPEK=all&isnew=false&co_id=2108&year=115&month=09",
+  "rest": [
+   [
+    "董事長/董事/大股東: 臺南紡織股份有限公司",
+    105549052,
+    0
+   ],
+   [
+    "董事(臺南紡織股份有限公司)之法人代表人: 吳亮宏",
+    2096044,
+    0
+   ],
+   [
+    "董事(臺南紡織股份有限公司)之法人代表人(吳亮宏)之配偶及未成年子女",
+    13653,
+    0
+   ],
+   [
+    "董事(臺南紡織股份有限公司)之法人代表人: 侯博明",
+    1075454,
+    0
+   ],
+   [
+    "董事法人代表人利用他人名義持有者: 啟流投資股份有限公司",
+    1271000,
+    0
+   ],
+   [
+    "董事/董事法人代表人利用他人名義持有者: 政品投資股份有限公司",
+    565000,
+    0
+   ],
+   [
+    "董事: 鄭麗玲",
+    7403782,
+    0
+   ],
+   [
+    "董事(鄭麗玲)之配偶及未成年子女",
+    129572,
+    0
+   ],
+   [
+    "董事: 瑾雅投資股份有限公司",
+    715359,
+    0
+   ],
+   [
+    "董事(瑾雅投資股份有限公司)之法人代表人: 莊昀臻",
+    2000,
+    0
+   ],
+   [
+    "董事(瑾雅投資股份有限公司)之法人代表人(莊昀臻)之配偶及未成年子女",
+    23071,
+    0
+   ],
+   [
+    "董事(臺南紡織股份有限公司)之法人代表人: 侯博裕",
+    24021,
+    0
+   ],
+   [
+    "董事: 太子建設開發股份有限公司",
+    20892471,
+    0
+   ],
+   [
+    "董事(太子建設開發股份有限公司)之法人代表人: 林宏俊",
+    20000,
+    0
+   ],
+   [
+    "董事: 永原投資股份有限公司",
+    1173150,
+    0
+   ],
+   [
+    "董事(永原投資股份有限公司)之法人代表人: 吳中和",
+    1787580,
+    251000
+   ],
+   [
+    "董事(永原投資股份有限公司)之法人代表人(吳中和)之配偶及未成年子女",
+    53397,
+    0
+   ],
+   [
+    "董事: 鄭碧英",
+    3942940,
+    0
+   ],
+   [
+    "董事: 鴻漢企業有限公司",
+    10734869,
+    0
+   ],
+   [
+    "董事(鴻漢企業有限公司)之法人代表人: 廖孟省",
+    49833,
+    0
+   ],
+   [
+    "董事: 九福投資股份有限公司",
+    23960668,
+    0
+   ],
+   [
+    "董事(九福投資股份有限公司)之法人代表人: 杜柏蒼",
+    129572,
+    0
+   ],
+   [
+    "董事(九福投資股份有限公司)之法人代表人(杜柏蒼)之配偶及未成年子女",
+    7403782,
+    0
+   ],
+   [
+    "董事: 新和興投資股份有限公司",
+    10129684,
+    0
+   ],
+   [
+    "協理(黃耀德)之配偶及未成年子女",
+    20861,
+    0
+   ],
+   [
+    "協理/會計部門主管(黃勝仲)之配偶及未成年子女",
+    1,
+    0
+   ]
+  ]
  }
 ]
