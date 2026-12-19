@@ -7,7 +7,8 @@
   3. 計算公司層級淨額（type 1 / 3 / 5，本月增加 - 本月減少，所有內部人）
   4. 判斷條件01~04（任一個人達標就算）
   5. 產生「重點摘要」（董/總/會/財/大）
-  6. 產生「網頁整理資料」要顯示的列（type 1/3/5 本月增加不為 0）
+  6. 產生「網頁整理資料」要顯示的列（本月增加或減少任一項不為 0）
+  7. 產生 rest：本月沒異動但有持股/質押的人（給多空信號的家族質押比例用）
 
 type 編號（「本月增加」「本月減少」欄由上到下）：
   1 自有股數(集中/櫃檯)  2 自有股數(其它原因-不含私募)  3 私募股數
@@ -237,6 +238,13 @@ def tidy_rows(persons: list[dict]) -> list[dict]:
     return [p for p in persons if any(p["inc"]) or any(p["dec"])]
 
 
+def rest_rows(persons: list[dict]) -> list[list]:
+    """本月沒有異動、但有持股或質押的人：[身分姓名, 本月實際自有持有股數, 截至本月底累計設質]。
+    多空信號「質押比例過高」做家族歸戶時，要把沒異動的家族成員的持股、質押也算進去。"""
+    return [[p["label"], p["after"][0], p["after"][3]] for p in persons
+            if not (any(p["inc"]) or any(p["dec"])) and (p["after"][0] or p["after"][3])]
+
+
 def analyze(page_html: str) -> dict:
     persons = merge_persons(parse_rows(page_html))
     return {
@@ -244,5 +252,6 @@ def analyze(page_html: str) -> dict:
         "conditions": check_conditions(persons),
         "summary": key_summary(persons),
         "tidy": tidy_rows(persons),
+        "rest": rest_rows(persons),
         "persons": persons,
     }

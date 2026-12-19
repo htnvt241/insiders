@@ -7,14 +7,15 @@
   const NOMINEE = "利用他人名義持有者";
   const fmt = (n) => Number(n).toLocaleString("en-US");
 
-  // 把每一列（已去除多重身分重複的人）歸成家族：本人＋配偶及未成年子女＋利用他人名義持有者
+  // 把每個人（已去除多重身分重複的人）歸成家族：本人＋配偶及未成年子女＋利用他人名義持有者
   // 家族用「本人姓名」辨識；同一個人頭替好幾個人持有時，那幾個家族合併成一個
-  function families(tidy) {
+  // 傳入身分姓名 label 的陣列，回傳每個人所屬家族的代號（同家族代號相同，"人:姓名" 或認不出本人的 "?:序號"）
+  function familyKeys(labels) {
     const parent = {};
     const find = (k) => (parent[k] === undefined ? (parent[k] = k) : parent[k] === k ? k : (parent[k] = find(parent[k])));
     const union = (a, b) => { parent[find(a)] = find(b); };
-    const keys = tidy.map((p, i) => {
-      const label = p.label || "";
+    const keys = labels.map((label, i) => {
+      label = label || "";
       const cut = label.indexOf(": ");
       const roles = cut >= 0 ? label.slice(0, cut) : label;
       const name = cut >= 0 ? label.slice(cut + 2) : "";
@@ -28,13 +29,42 @@
       owners.forEach((o) => union("人:" + o, key));
       return key;
     });
+    return keys.map(find);
+  }
+
+  // { 家族: 自有股數(集中) 淨增減 }（只看本月有異動的人）
+  function families(tidy) {
+    const keys = familyKeys(tidy.map((p) => p.label));
     const net = {};
     tidy.forEach((p, i) => {
-      const k = find(keys[i]);
-      net[k] = (net[k] || 0) + ((p.inc && p.inc[0]) || 0) - ((p.dec && p.dec[0]) || 0);
+      net[keys[i]] = (net[keys[i]] || 0) + ((p.inc && p.inc[0]) || 0) - ((p.dec && p.dec[0]) || 0);
     });
-    return net;                                   // { 家族: 自有股數(集中) 淨增減 }
+    return net;
   }
+
+  // 各家族的持股與質押：本月有異動的人（tidy）＋沒異動但有持股/質押的人（rest）一起歸戶
+  // 回傳 [{ name, hold: 本月實際自有持有股數, pledged: 截至本月底累計設質, newPledge: 本月設定質權股數, released: 本月解除質權股數 }]
+  function pledgeFamilies(r) {
+    const tidy = r.tidy || [], rest = r.rest || [];
+    const keys = familyKeys(tidy.map((p) => p.label).concat(rest.map((x) => x[0])));
+    const fam = {};
+    const get = (k) => (fam[k] = fam[k] || { name: k.startsWith("人:") ? k.slice(2) : "", hold: 0, pledged: 0, newPledge: 0, released: 0 });
+    tidy.forEach((p, i) => {
+      const f = get(keys[i]);
+      f.hold += (p.after && p.after[0]) || 0;
+      f.pledged += (p.after && p.after[3]) || 0;
+      f.newPledge += (p.inc && p.inc[4]) || 0;
+      f.released += (p.dec && p.dec[4]) || 0;
+    });
+    rest.forEach((x, j) => {
+      const f = get(keys[tidy.length + j]);
+      f.hold += x[1] || 0;
+      f.pledged += x[2] || 0;
+    });
+    return Object.values(fam);
+  }
+
+  const lots = (n) => (n >= 10000 ? fmt(Math.round(n / 1000)) : String(Math.round(n / 100) / 10));   // 股 → 張
 
   const RULES = [
     {
@@ -46,6 +76,19 @@
         const total = fam.reduce((a, b) => a + b, 0);
         if (sellers >= 3 && total < 0) return `${sellers} 個家族淨賣出，全公司淨賣 ${fmt(-total)} 股`;
         return null;
+      },
+    },
+    {
+      id: "pledge_high", name: "質押比例過高", side: "bear", level: 3, color: "red",
+      // 任一家族：累計質押 ÷ 目前持有 > 70%，而且本月有新設定質權（只是存量高、本月沒新押的不算）
+      check(r) {
+        const hits = pledgeFamilies(r)
+          .filter((f) => f.newPledge > 0 && f.hold > 0 && f.pledged / f.hold > 0.7)
+          .sort((a, b) => b.pledged / b.hold - a.pledged / a.hold);
+        if (!hits.length) return null;
+        return hits.map((f) => `${f.name || "（未具名）"}家族質押 ${Math.round((f.pledged / f.hold) * 1000) / 10}%`
+          + `（${lots(f.pledged)} 張／持有 ${lots(f.hold)} 張），本月新質押 ${lots(f.newPledge)} 張`).join("；")
+          + (r.rest ? "" : "（舊資料：未含本月沒異動的家族成員）");
       },
     },
   ];
@@ -63,5 +106,5 @@
     return r._signals;
   }
 
-  window.Signals = { evaluate, families, RULES };
+  window.Signals = { evaluate, families, familyKeys, pledgeFamilies, RULES };
 })();

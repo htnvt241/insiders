@@ -115,7 +115,10 @@
     // 網頁整理資料：本月增加或本月減少（全部 5 項）任一項不為 0 的人都列出（與 insider_parser.py 相同）
     const tidy = persons.filter((p) => p.inc.some((v) => v !== 0) || p.dec.some((v) => v !== 0))
       .map((p) => ({ label: p.label, before: p.before, inc: p.inc, dec: p.dec, after: p.after }));
-    return { net, conditions: [...conds].sort(), summary: [...new Set(parts)].join("、"), tidy };
+    // 本月沒異動但有持股或質押的人：[身分姓名, 本月實際自有持有股數, 截至本月底累計設質]（與 insider_parser.py 相同）
+    const rest = persons.filter((p) => !(p.inc.some((v) => v !== 0) || p.dec.some((v) => v !== 0)) && (p.after[0] || p.after[3]))
+      .map((p) => [p.label, p.after[0], p.after[3]]);
+    return { net, conditions: [...conds].sort(), summary: [...new Set(parts)].join("、"), tidy, rest };
   }
 
   // 整理規則版本：insider_parser.py / parser.js 的規則改了就把數字加 1，已存的個股查詢結果會自動重抓
