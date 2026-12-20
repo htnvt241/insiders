@@ -1,0 +1,64 @@
+# 每月自動產生 vol_condition.csv（crawler/vol_list.py）：取代在 XQ 執行、匯出、整理、上傳的手動流程
+# 每月 1 日早上 8 點（台灣時間）用上個月的成交量重算；也可以到 Actions →「vol-list」→「Run workflow」手動執行
+# 手動執行可以指定月份；勾「只比對不存檔」時只在執行紀錄印出和現有名單的差異
+
+name: vol-list
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "篩選月份（西元年月，例 202611）；空白 = 上個月"
+        required: false
+        default: ""
+      dry_run:
+        description: "只比對不存檔"
+        type: boolean
+        default: false
+  # 暫時：在開發分支上推送時試跑一次（只比對不存檔），合併前會拿掉
+  push:
+    branches: [claude/project-thread-p7gl0w]
+    paths: [crawler/vol_list.py, .github/workflows/vol-list.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  vol-list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 產生名單
+        env:
+          PYTHONUTF8: "1"
+          MONTH: ${{ github.event.inputs.month || (github.event_name == 'push' && '202611' || '') }}
+        run: python crawler/vol_list.py $MONTH
+
+      - name: 和舊名單逐欄比對
+        run: |
+          git diff --stat -- vol_condition.csv || true
+          git diff -- vol_condition.csv | iconv -f cp950 -t utf-8 | head -200 || true
+
+      - name: 存回結果
+        if: github.event_name != 'push' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add vol_condition.csv
+          if git diff --cached --quiet; then
+            echo "名單沒有變動"
+          else
+            git commit -m "更新成交量篩選名單 $(TZ=Asia/Taipei date '+%Y/%m/%d')"
+            git pull --rebase
+            git push
+          fi
