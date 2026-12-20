@@ -1,12 +1,15 @@
 # 每月自動產生 vol_condition.csv（crawler/vol_list.py）：取代在 XQ 執行、匯出、整理、上傳的手動流程
-# 每月 1 日早上 8 點（台灣時間）用上個月的成交量重算；也可以到 Actions →「vol-list」→「Run workflow」手動執行
+# 成交量資料來自「均線發散突破」網站（htnvt241/ma-breakout）公開的 data/stocks.json、data/px/<代號>.json
+# 每月 1～7 日早上 8 點（台灣時間）都會跑：上個月資料出齊就產生新名單，當月已產生過就直接結束
+# 資料檢查不通過時執行會失敗（GitHub 寄信通知），舊名單保留不動
+# 也可以到 Actions →「vol-list」→「Run workflow」手動執行
 # 手動執行可以指定月份；勾「只比對不存檔」時只在執行紀錄印出和現有名單的差異
 
 name: vol-list
 
 on:
   schedule:
-    - cron: "0 0 1 * *"
+    - cron: "0 0 1-7 * *"
   workflow_dispatch:
     inputs:
       month:
@@ -28,7 +31,7 @@ permissions:
 jobs:
   vol-list:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
