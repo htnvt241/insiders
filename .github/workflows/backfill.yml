@@ -1,0 +1,82 @@
+# 近 5 年觀測站申報表回補（crawler/backfill.py）
+#
+# 第一次：GitHub 網頁 Actions →「backfill」→「Run workflow」，填起日、迄日後執行。
+# 之後每段跑約 5 小時 20 分鐘，存檔後會自動接著跑下一段，直到全部抓完（不用一段一段按）。
+# 要暫停：到 Actions 取消正在跑的那一段即可；之後再按「Run workflow」（起迄日留空）會從停下的地方接續。
+#
+# 結果存在 archive/（不動網站讀的 data/），所以和每日爬蟲不會改到同一批檔案。
+
+name: backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "回補起日（民國年，例 110/12/01）；空白 = 沿用上次並接續"
+        required: false
+        default: ""
+      end:
+        description: "回補迄日（民國年，例 115/08/31）；空白 = 沿用上次並接續"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write      # 自動觸發下一段用
+
+# 回補同時只跑一段；不和每日爬蟲共用，避免每日爬蟲被卡在後面好幾小時
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      # 一定要抓 main 的最新版本（見 crawl.yml 說明）
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 回補
+        env:
+          START: ${{ github.event.inputs.start }}
+          END: ${{ github.event.inputs.end }}
+          PYTHONUTF8: "1"
+        run: |
+          python crawler/backfill.py --minutes 320 ${START:+--start "$START"} ${END:+--end "$END"}
+
+      - name: 存回結果
+        if: always()
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add archive
+          if git diff --cached --quiet; then
+            echo "沒有新資料"
+            exit 0
+          fi
+          git commit -m "回補資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+          # 每日爬蟲可能剛好也在存檔：改的是不同檔案，重新拉一次再推就好
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+
+      - name: 自動接下一段
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f .backfill_next ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/backfill.yml/dispatches" -f ref=main
+            echo "已觸發下一段"
+          else
+            echo "全部完成（或這段沒有進度），不再自動接續"
+          fi

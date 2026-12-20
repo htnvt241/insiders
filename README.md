@@ -66,11 +66,20 @@ GitHub 倉庫 → Actions → crawl → Run workflow：
 - 兩個欄位空白 = 自動模式（從上次進度接續）
 - 填入起迄日（民國年，例 `115/09/01`、`115/11/30`）= 回補該公告日期區間
 
+## 長期回補（近 5 年，供分析用）
+
+GitHub 倉庫 → Actions → backfill → Run workflow，填起日、迄日（例 `110/12/01`、`115/08/31`）。
+- 每段跑約 5 小時 20 分鐘，存檔後自動接下一段，直到抓完；由新的月份往舊的抓
+- 結果存在 `archive/filings/YYYMM.json.gz`（每份申報表完整內容＋條件判斷），進度在 `archive/progress.json`
+- 不動網站讀的 `data/`，和每日爬蟲不會撞檔
+- 要暫停就取消正在跑的那一段；之後 Run workflow（起迄日留空）會從停下的地方接續
+
 ## 程式檔案
 
 | 檔案 | 說明 |
 |---|---|
 | `crawler/crawl.py` | 爬蟲主程式 |
+| `crawler/backfill.py` | 長期回補（分段、可接續） |
 | `crawler/insider_parser.py` | 明細頁整理規則（去重複、淨額、條件、重點摘要） |
 | `crawler/test_samples.py` | 用範例公司測試整理規則 |
 | `index.html` / `assets/app.js` | 總表與資料抓取進度頁 |
@@ -78,3 +87,4 @@ GitHub 倉庫 → Actions → crawl → Run workflow：
 | `assets/signals.js` | 多空信號規則 |
 | `assets/store.js` | 備註與已讀標記（讀寫私人倉庫） |
 | `.github/workflows/crawl.yml` | 自動執行設定 |
+| `.github/workflows/backfill.yml` | 長期回補（自動接續） |

@@ -107,8 +107,8 @@ def _post(url: str, data: dict) -> str:
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
 
 
-def search_day(typek: str, day: date) -> list[dict]:
-    """查詢某市場某一天的「內部人持股異動」公告。"""
+def search_day(typek: str, day: date, strict: bool = False) -> list[dict]:
+    """查詢某市場某一天的「內部人持股異動」公告。strict=True 時重試仍失敗會丟出錯誤（不默默回傳空清單）。"""
     roc = date_to_roc(day)
     payload = dict(step="00", RADIO_CM="1", TYPEK=typek, CO_MARKET="", CO_ID="",
                    PRO_ITEM="", SUBJECT="內部人持股異動", SDATE=roc, EDATE=roc,
@@ -127,6 +127,8 @@ def search_day(typek: str, day: date) -> list[dict]:
             wait = 30 * (attempt + 1)
             print(f"  查詢失敗（{e}），{wait} 秒後重試...")
             time.sleep(wait)
+    if strict:
+        raise RuntimeError(f"{roc} {typek} 查詢失敗")
     print(f"  ✗ {roc} {typek} 查詢失敗，略過")
     return []
 
