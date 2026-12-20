@@ -101,7 +101,8 @@ def target_month(arg: str | None) -> tuple[str, str]:
     return start.isoformat(), end.isoformat()
 
 
-def build(start: str, end: str) -> list[list]:
+def build(start: str, end: str) -> tuple[list[list], dict[str, str]]:
+    """回傳 (符合條件的列, {沒過關的代號: 原因})"""
     stocks = load_stocks()
     print(f"ma-breakout 股票清單 {len(stocks)} 檔；篩選月份 {start[:7]}；"
           f"條件：最小量 ≥ {MIN_LOW} 張，且 10 日或 50 日均量 ≥ {MIN_AVG} 張")
@@ -138,24 +139,29 @@ def build(start: str, end: str) -> list[list]:
 
     names = {s[0]: s[1] for s in stocks}
     rows, no_trade = [], 0
+    why = {s[0]: "ma-breakout 讀不到日 K" for s in stocks if s[0] not in px}
     for code in sorted(px):
         vol = dict(px[code])
-        if any(d not in vol for d in month):     # 月內有停牌、零成交或還沒上市 → 視同量不足
+        gaps = [d for d in month if d not in vol]
+        if gaps:                                 # 月內有停牌、零成交或還沒上市 → 視同量不足
             no_trade += 1
+            why[code] = f"月內 {len(gaps)} 天沒有成交資料（{', '.join(gaps[:5])}）"
             continue
         low_d = min(month, key=lambda d: (vol[d], d))
         low = vol[low_d]
         if low < MIN_LOW:
+            why[code] = f"最小量 {low} 張（{low_d}）"
             continue
         hist = [v for d, v in px[code] if d <= low_d]
         a10 = sum(hist[-10:]) / len(hist[-10:])
         a50 = sum(hist[-50:]) / len(hist[-50:])
         if a10 < MIN_AVG and a50 < MIN_AVG:
+            why[code] = f"最小量 {low} 張（{low_d}），但 10 日均量 {a10:.1f}、50 日均量 {a50:.1f} 都 < {MIN_AVG}"
             continue
         rows.append([code, names.get(code, ""), "O", low_d.replace("-", ""), int(low),
                      round(a10, 2), round(a50, 2)])
     print(f"月內有缺資料（停牌、零成交、新上市）而排除：{no_trade} 檔")
-    return rows
+    return rows, why
 
 
 def write_csv(rows: list[list]) -> None:
@@ -187,12 +193,16 @@ def main() -> None:
     if not forced and old_rows and all(len(r) > 3 and r[3].startswith(ym) for r in old_rows):
         print(f"{OUT.name} 已經是 {start[:7]} 的名單，不用更新")
         return
-    rows = build(start, end)
+    rows, why = build(start, end)
     new = {r[0] for r in rows}
     print(f"符合條件 {len(rows)} 檔")
     if old:
-        print(f"和舊名單（{len(old)} 檔）比較：新增 {len(new - old)} 檔 {sorted(new - old)}")
-        print(f"{'':>16}移除 {len(old - new)} 檔 {sorted(old - new)}")
+        print(f"和舊名單（{len(old)} 檔）比較：新增 {len(new - old)} 檔、移除 {len(old - new)} 檔")
+        for r in rows:
+            if r[0] not in old:
+                print(f"  新增 {r[0]} {r[1]}：最小量 {r[4]} 張（{r[3]}），10 日均量 {r[5]}、50 日均量 {r[6]}")
+        for code in sorted(old - new):
+            print(f"  移除 {code}：{why.get(code, '不在 ma-breakout 股票清單')}")
     if not 300 <= len(rows) <= 1200:
         raise DataError(f"符合條件 {len(rows)} 檔，數量不合理")
     if old and len(old - new) > len(old) / 2:

@@ -47,10 +47,8 @@ jobs:
           MONTH: ${{ github.event.inputs.month || (github.event_name == 'push' && '202611' || '') }}
         run: python crawler/vol_list.py $MONTH
 
-      - name: 和舊名單逐欄比對
-        run: |
-          git diff --stat -- vol_condition.csv || true
-          git diff -- vol_condition.csv | iconv -f cp950 -t utf-8 | head -200 || true
+      - name: 列出新名單
+        run: iconv -f cp950 -t utf-8 vol_condition.csv || true
 
       - name: 存回結果
         if: github.event_name != 'push' && github.event.inputs.dry_run != 'true'
