@@ -25,7 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
+      # 一定要抓 main 的最新版本：排隊等前一個執行結束的工作，預設會拿「按下 Run 當時」的舊版本，
+      # 存檔時就會和前一個執行剛存的資料衝突（2026/12/19 回補因此存檔失敗）
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
