@@ -20,10 +20,6 @@ on:
         description: "只比對不存檔"
         type: boolean
         default: false
-  # 暫時：在開發分支上推送時試跑一次（只比對不存檔），合併前會拿掉
-  push:
-    branches: [claude/project-thread-p7gl0w]
-    paths: [crawler/vol_list.py, .github/workflows/vol-list.yml]
 
 permissions:
   contents: write
@@ -35,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -44,14 +40,14 @@ jobs:
       - name: 產生名單
         env:
           PYTHONUTF8: "1"
-          MONTH: ${{ github.event.inputs.month || (github.event_name == 'push' && '202611' || '') }}
+          MONTH: ${{ github.event.inputs.month }}
         run: python crawler/vol_list.py $MONTH
 
       - name: 列出新名單
         run: iconv -f cp950 -t utf-8 vol_condition.csv || true
 
       - name: 存回結果
-        if: github.event_name != 'push' && github.event.inputs.dry_run != 'true'
+        if: github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "insiders-bot"
           git config user.email "insiders-bot@users.noreply.github.com"
