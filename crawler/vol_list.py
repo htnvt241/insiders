@@ -5,21 +5,20 @@
   (1) 篩選月份內，單日最小成交量 ≥ 150 張；最小量那一天稱為「日期A」
   (2) 日期A 的 10 日均量 ≥ 200 張，或 日期A 的 50 日均量 ≥ 200 張
   均量 = 日期A 往前算 10 / 50 個交易日（含日期A）的平均成交量
-範圍：上市、上櫃普通股
+  沒有成交的日子（停牌等）和 XQ 一樣當作沒有 K 棒，不列入最小量和均量計算
+範圍：上市、上櫃普通股（證交所 ISIN 一覽表，和 crawler/companies.py 相同）
 
-資料來源：「均線發散突破」網站（htnvt241/ma-breakout）每天產生的公開資料，不另外抓證交所
-  {MA_URL}data/stocks.json      股票清單：list = [[代號, 名稱, 市場, 產業, 上市日], ...]
-  {MA_URL}data/px/<代號>.json   日 K：d0 = 第一天 YYYYMMDD、dd = 和前一筆差幾天、v = 成交張數
-  ※ ma-breakout 改了這兩個檔案的位置或格式，這支程式會在下面的資料檢查失敗、不覆蓋舊名單
+資料來源：證交所 MI_INDEX（上市每日收盤行情）、櫃買中心 dailyQuotes（上櫃每日收盤行情）
+  每月抓篩選月份加往前約 110 天（給 50 日均量用），證交所會擋太密集的請求，每次間隔 3 秒
 
 資料檢查（任何一項不通過 → 結束並回報錯誤、保留舊名單；GitHub 會寄信通知執行失敗）：
-  股票清單 ≥ 1500 檔、日 K 讀得到 ≥ 95%、資料已涵蓋整個篩選月份、
-  篩選月份交易日 15～23 天（每月 5 日以後資料還沒出齊也算失敗）、符合條件 300～1200 檔、和舊名單相比移除不超過一半
+  公司清單 ≥ 1500 檔、每個交易日上市 ≥ 800 檔且上櫃 ≥ 600 檔、篩選月份交易日 15～23 天、
+  符合條件 300～1200 檔、和舊名單相比移除不超過一半
 
 用法：
-  python crawler/vol_list.py            # 篩選月份 = 上個月（台灣時間）
-  python crawler/vol_list.py 202611     # 指定西元年月
-環境變數：OUT（輸出路徑，預設 vol_condition.csv）、MA_URL（資料網址）
+  python crawler/vol_list.py            # 篩選月份 = 上個月（台灣時間）；名單已經是那個月的就直接結束
+  python crawler/vol_list.py 202611     # 指定西元年月（一定重算）
+環境變數：OUT（輸出路徑，預設 vol_condition.csv）
 """
 import concurrent.futures as cf
 import csv
@@ -29,14 +28,16 @@ import os
 import sys
 import time
 import urllib.request
-from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from companies import fetch_companies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(os.environ.get("OUT") or ROOT / "vol_condition.csv")
-MA_URL = (os.environ.get("MA_URL") or "https://htnvt241.github.io/ma-breakout/").rstrip("/") + "/"
 MIN_LOW = 150          # 條件 (1)：單日最小成交量（張）
 MIN_AVG = 200          # 條件 (2)：10 日或 50 日均量（張）
+LOOKBACK_DAYS = 110    # 50 日均量要往前多抓約 50 個交易日
 HEADER = ["代碼", "商品", "符合條件", "最小成交量日期", "最低成交量(張)",
           "當日最低量之10均量", "當日最低量之50均量"]
 
@@ -45,122 +46,135 @@ class DataError(RuntimeError):
     """資料來源有問題：不產生新名單"""
 
 
-class NotReady(Exception):
-    """篩選月份的資料還沒出齊：這次先不做，下次排程再試"""
-
-
-def tw_today() -> dt.date:
-    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
-
-
-def get_json(url: str):
-    for attempt in range(3):
+def get_json(url: str) -> dict:
+    for attempt in range(5):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             return json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
-        except urllib.error.HTTPError as ex:
-            if ex.code == 404:
-                return None
-            err = ex
         except Exception as ex:  # noqa: BLE001
-            err = ex
-        time.sleep(5 * (attempt + 1))
-    raise err
+            if attempt == 4:
+                raise DataError(f"讀取失敗：{url}（{ex}）") from ex
+            print(f"    讀取失敗（{ex}），{15 * (attempt + 1)} 秒後重試")
+            time.sleep(15 * (attempt + 1))
+    return {}
 
 
-def load_stocks() -> list[list]:
-    js = get_json(MA_URL + "data/stocks.json")
-    lst = (js or {}).get("list") if isinstance(js, dict) else None
-    if not lst or len(lst) < 1500:
-        raise DataError(f"ma-breakout 股票清單讀不到或筆數異常（{len(lst or [])} 檔）：{MA_URL}data/stocks.json")
-    return lst
+def num(s) -> float | None:
+    try:
+        return float(str(s).replace(",", "").strip())
+    except ValueError:
+        return None
 
 
-def decode_px(js) -> list[tuple[str, int]]:
-    """日 K 檔 → [(YYYY-MM-DD, 成交張數), ...]"""
-    if not isinstance(js, dict) or not all(k in js for k in ("d0", "dd", "v")):
-        raise DataError("日 K 檔缺少 d0 / dd / v 欄位")
-    if len(js["dd"]) != len(js["v"]):
-        raise DataError("日 K 檔 dd 和 v 長度不同")
-    d = dt.datetime.strptime(str(js["d0"]), "%Y%m%d").date()
-    out = []
-    for dd, v in zip(js["dd"], js["v"]):
-        d += dt.timedelta(days=dd)
-        out.append((d.isoformat(), v))
+def pick_table(j: dict, code_names: tuple, vol_name: str):
+    """從回應的 tables 找出有「代號」和「成交股數」欄位的那一張表"""
+    tables = j.get("tables") or []
+    if not tables and j.get("fields") and j.get("data"):
+        tables = [j]
+    for t in tables:
+        fields = [str(f).strip() for f in (t.get("fields") or [])]
+        ci = next((i for i, f in enumerate(fields) if f in code_names), None)
+        vi = next((i for i, f in enumerate(fields) if vol_name in f), None)
+        if ci is not None and vi is not None and t.get("data"):
+            return ci, vi, t["data"]
+    return None
+
+
+def to_vols(t) -> dict[str, float]:
+    """{代號: 成交張數}；沒有成交（0 股）的不放，當作那天沒有 K 棒"""
+    out = {}
+    if t:
+        ci, vi, rows = t
+        for r in rows:
+            v = num(r[vi])
+            if v:
+                out[str(r[ci]).strip()] = v / 1000
     return out
 
 
-def target_month(arg: str | None) -> tuple[str, str]:
+def twse_day(d: dt.date) -> dict[str, float]:
+    j = get_json("https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX"
+                 f"?date={d:%Y%m%d}&type=ALLBUT0999&response=json")
+    time.sleep(3)
+    if str(j.get("stat", "")).upper() != "OK":
+        return {}
+    return to_vols(pick_table(j, ("證券代號",), "成交股數"))
+
+
+def tpex_day(d: dt.date) -> dict[str, float]:
+    j = get_json("https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes"
+                 f"?date={d:%Y/%m/%d}&type=EW&response=json")
+    time.sleep(3)
+    return to_vols(pick_table(j, ("代號", "證券代號"), "成交股數"))
+
+
+def target_month(arg: str | None) -> tuple[dt.date, dt.date]:
     if arg:
         y, m = int(arg[:4]), int(arg[4:6])
     else:
-        prev = tw_today().replace(day=1) - dt.timedelta(days=1)
+        today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
+        prev = today.replace(day=1) - dt.timedelta(days=1)
         y, m = prev.year, prev.month
     start = dt.date(y, m, 1)
     end = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
-    return start.isoformat(), end.isoformat()
+    return start, end
 
 
-def build(start: str, end: str) -> tuple[list[list], dict[str, str]]:
+def load_days(start: dt.date, end: dt.date) -> list[tuple[dt.date, dict[str, float]]]:
+    """[(交易日, {代號: 張數}), ...]；上市、上櫃同時抓（不同網站，互不影響）"""
+    weekdays = []
+    d = start - dt.timedelta(days=LOOKBACK_DAYS)
+    while d <= end:
+        if d.weekday() < 5:
+            weekdays.append(d)
+        d += dt.timedelta(days=1)
+    with cf.ThreadPoolExecutor(2) as ex:
+        f_tw = ex.submit(lambda: [twse_day(x) for x in weekdays])
+        f_tp = ex.submit(lambda: [tpex_day(x) for x in weekdays])
+        tw, tp = f_tw.result(), f_tp.result()
+    days = []
+    for d, a, b in zip(weekdays, tw, tp):
+        if not a and not b:              # 兩邊都沒資料 = 休市
+            continue
+        if len(a) < 800 or len(b) < 600:
+            raise DataError(f"{d} 資料不完整（上市 {len(a)} 檔、上櫃 {len(b)} 檔）")
+        days.append((d, {**b, **a}))
+    return days
+
+
+def build(start: dt.date, end: dt.date) -> tuple[list[list], dict[str, str]]:
     """回傳 (符合條件的列, {沒過關的代號: 原因})"""
-    stocks = load_stocks()
-    print(f"ma-breakout 股票清單 {len(stocks)} 檔；篩選月份 {start[:7]}；"
+    stocks = {c[0]: c[1] for c in fetch_companies()}
+    if len(stocks) < 1500:
+        raise DataError(f"公司清單筆數異常（{len(stocks)} 檔）")
+    print(f"上市櫃普通股 {len(stocks)} 檔；篩選月份 {start:%Y/%m}；"
           f"條件：最小量 ≥ {MIN_LOW} 張，且 10 日或 50 日均量 ≥ {MIN_AVG} 張")
 
-    def one(code):
-        return code, get_json(f"{MA_URL}data/px/{code}.json")
-
-    px, missing = {}, []
-    with cf.ThreadPoolExecutor(8) as ex:
-        for code, js in ex.map(one, [s[0] for s in stocks]):
-            if js is None:
-                missing.append(code)
-            else:
-                px[code] = decode_px(js)
-    print(f"日 K 讀到 {len(px)} 檔，讀不到 {len(missing)} 檔")
-    if len(px) < 0.95 * len(stocks):
-        raise DataError(f"日 K 讀不到的太多（{len(missing)} / {len(stocks)}）")
-
-    # 交易日 = 至少 30% 股票有資料的日子（和 ma-breakout 相同的判斷方式）
-    cnt = Counter(d for rows in px.values() for d, _ in rows)
-    cal = sorted(d for d, k in cnt.items() if k >= 0.3 * len(px))
-    last_wd = dt.date.fromisoformat(end)
-    while last_wd.weekday() >= 5:
-        last_wd -= dt.timedelta(days=1)
-    if not cal or cal[-1] < last_wd.isoformat():
-        msg = f"資料最新只到 {cal[-1] if cal else '無'}，還沒涵蓋整個 {start[:7]}"
-        if tw_today().isoformat()[:7] > start[:7] and tw_today().day >= 5:
-            raise DataError(msg)
-        raise NotReady(msg)
-    month = [d for d in cal if start <= d <= end]
-    print(f"{start[:7]} 交易日 {len(month)} 天：{month[0]} ～ {month[-1]}")
+    days = load_days(start, end)
+    month = [i for i, (d, _) in enumerate(days) if start <= d <= end]
+    print(f"讀取 {len(days)} 個交易日；{start:%Y/%m} 交易日 {len(month)} 天")
     if not 15 <= len(month) <= 23:
-        raise DataError(f"{start[:7]} 交易日天數異常（{len(month)} 天）")
+        raise DataError(f"{start:%Y/%m} 交易日天數異常（{len(month)} 天）")
 
-    names = {s[0]: s[1] for s in stocks}
-    rows, no_trade = [], 0
-    why = {s[0]: "ma-breakout 讀不到日 K" for s in stocks if s[0] not in px}
-    for code in sorted(px):
-        vol = dict(px[code])
-        gaps = [d for d in month if d not in vol]
-        if gaps:                                 # 月內有停牌、零成交或還沒上市 → 視同量不足
-            no_trade += 1
-            why[code] = f"月內 {len(gaps)} 天沒有成交資料（{', '.join(gaps[:5])}）"
+    rows, why = [], {}
+    for code in sorted(stocks):
+        bars = [i for i in month if code in days[i][1]]
+        if not bars:
+            why[code] = "篩選月份內沒有成交"
             continue
-        low_d = min(month, key=lambda d: (vol[d], d))
-        low = vol[low_d]
+        low_i = min(bars, key=lambda i: (days[i][1][code], i))
+        low = int(days[low_i][1][code] + 0.5)      # 張數四捨五入（和 XQ 相同）
+        low_d = f"{days[low_i][0]:%Y%m%d}"
         if low < MIN_LOW:
             why[code] = f"最小量 {low} 張（{low_d}）"
             continue
-        hist = [v for d, v in px[code] if d <= low_d]
+        hist = [int(days[i][1][code] + 0.5) for i in range(low_i + 1) if code in days[i][1]]
         a10 = sum(hist[-10:]) / len(hist[-10:])
         a50 = sum(hist[-50:]) / len(hist[-50:])
         if a10 < MIN_AVG and a50 < MIN_AVG:
             why[code] = f"最小量 {low} 張（{low_d}），但 10 日均量 {a10:.1f}、50 日均量 {a50:.1f} 都 < {MIN_AVG}"
             continue
-        rows.append([code, names.get(code, ""), "O", low_d.replace("-", ""), int(low),
-                     round(a10, 2), round(a50, 2)])
-    print(f"月內有缺資料（停牌、零成交、新上市）而排除：{no_trade} 檔")
+        rows.append([code, stocks[code], "O", low_d, low, round(a10, 2), round(a50, 2)])
     return rows, why
 
 
@@ -189,9 +203,9 @@ def main() -> None:
     old_rows = read_rows(OUT)
     old = {r[0].strip() for r in old_rows}
     # 排程每月 1～7 日每天都會跑：名單已經是這個月份算出來的（最小量日期都在篩選月份內）就不用重做
-    ym = start[:7].replace("-", "")
+    ym = f"{start:%Y%m}"
     if not forced and old_rows and all(len(r) > 3 and r[3].startswith(ym) for r in old_rows):
-        print(f"{OUT.name} 已經是 {start[:7]} 的名單，不用更新")
+        print(f"{OUT.name} 已經是 {start:%Y/%m} 的名單，不用更新")
         return
     rows, why = build(start, end)
     new = {r[0] for r in rows}
@@ -202,7 +216,7 @@ def main() -> None:
             if r[0] not in old:
                 print(f"  新增 {r[0]} {r[1]}：最小量 {r[4]} 張（{r[3]}），10 日均量 {r[5]}、50 日均量 {r[6]}")
         for code in sorted(old - new):
-            print(f"  移除 {code}：{why.get(code, '不在 ma-breakout 股票清單')}")
+            print(f"  移除 {code}：{why.get(code, '已不在上市櫃普通股清單')}")
     if not 300 <= len(rows) <= 1200:
         raise DataError(f"符合條件 {len(rows)} 檔，數量不合理")
     if old and len(old - new) > len(old) / 2:
@@ -214,8 +228,6 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-    except NotReady as ex:
-        print(f"{ex}；先不更新，下次排程再試")
     except DataError as ex:
         print(f"::error::成交量名單沒有更新，保留舊名單。原因：{ex}")
         sys.exit(1)
