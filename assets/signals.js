@@ -1,6 +1,6 @@
 // 多空信號：依每筆紀錄的「網頁整理資料」(tidy) 判斷，顯示在總表的「多空信號」欄
-// 新增規則：在 RULES 加一筆 { id, name, side: "bull"(多) | "bear"(空), level: 1~3（3 最重）, color, check(record) }
-// color 對應 style.css 的 .sig.c-<color>（例如 red = 暗紅底亮紅字）
+// 新增規則：在 RULES 加一筆 { id, name, side: "bull"(多) | "bear"(空), strength: "strong"(強) | "weak"(弱), check(record) }
+// 顏色由多空＋強弱自動決定（多 = 紅色系、空 = 綠色系），對應 style.css 的 .sig.<side>-<strength>
 // check 成立時回傳說明文字（滑鼠移上去看得到），不成立回傳 null
 (function () {
   const SPOUSE = "之配偶及未成年子女";
@@ -67,9 +67,11 @@
 
   const lots = (n) => (n >= 10000 ? fmt(Math.round(n / 1000)) : String(Math.round(n / 100) / 10));   // 股 → 張
 
+  const WEIGHT = { strong: 2, weak: 1 };   // 排序用的力道分數：強 2、弱 1
+
   const RULES = [
     {
-      id: "cluster_sell", name: "群聚賣出", side: "bear", level: 3, color: "red",
+      id: "cluster_sell", name: "群聚賣出", side: "bear", strength: "strong",
       // 賣出家族 ≥ 3 個，且全公司（所有家族加總）自有股數(集中) 淨賣出
       check(r) {
         const fam = Object.values(families(r.tidy || []));
@@ -80,7 +82,7 @@
       },
     },
     {
-      id: "pledge_high", name: "質押比例過高", side: "bear", level: 3, color: "red",
+      id: "pledge_high", name: "質押比例過高", side: "bear", strength: "strong",
       // 任一家族：累計質押 ÷ 目前持有 > 70%，而且本月有新設定質權（只是存量高、本月沒新押的不算）
       check(r) {
         const hits = pledgeFamilies(r)
@@ -99,10 +101,10 @@
       r._signals = [];
       for (const rule of RULES) {
         const why = rule.check(r);
-        if (why) r._signals.push({ id: rule.id, name: rule.name, side: rule.side, level: rule.level, color: rule.color, why });
+        if (why) r._signals.push({ id: rule.id, name: rule.name, side: rule.side, strength: rule.strength, why });
       }
-      // 排序用分數：多方加嚴重度、空方減嚴重度
-      r._signalScore = r._signals.reduce((s, x) => s + (x.side === "bull" ? x.level : -x.level), 0);
+      // 排序用分數：多方加力道、空方減力道
+      r._signalScore = r._signals.reduce((s, x) => s + (x.side === "bull" ? 1 : -1) * WEIGHT[x.strength], 0);
     }
     return r._signals;
   }
