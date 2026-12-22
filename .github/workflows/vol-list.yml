@@ -1,0 +1,61 @@
+# 每月自動產生 vol_condition.csv（crawler/vol_list.py）：取代在 XQ 執行、匯出、整理、上傳的手動流程
+# 成交量資料來自證交所、櫃買中心的每日收盤行情（每次約 1 小時，證交所會擋太密集的請求）
+# 每月 1～7 日早上 8 點（台灣時間）都會跑：當月已產生過名單就直接結束；1 日失敗的話隔天會自動再試
+# 資料檢查不通過時執行會失敗（GitHub 寄信通知），舊名單保留不動
+# 也可以到 Actions →「vol-list」→「Run workflow」手動執行
+# 手動執行可以指定月份；勾「只比對不存檔」時只在執行紀錄印出和現有名單的差異
+
+name: vol-list
+
+on:
+  schedule:
+    - cron: "0 0 1-7 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "篩選月份（西元年月，例 202611）；空白 = 上個月"
+        required: false
+        default: ""
+      dry_run:
+        description: "只比對不存檔"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  vol-list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 產生名單
+        env:
+          PYTHONUTF8: "1"
+          MONTH: ${{ github.event.inputs.month }}
+        run: python crawler/vol_list.py $MONTH
+
+      - name: 列出新名單
+        run: iconv -f cp950 -t utf-8 vol_condition.csv || true
+
+      - name: 存回結果
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add vol_condition.csv
+          if git diff --cached --quiet; then
+            echo "名單沒有變動"
+          else
+            git commit -m "更新成交量篩選名單 $(TZ=Asia/Taipei date '+%Y/%m/%d')"
+            git pull --rebase
+            git push
+          fi
