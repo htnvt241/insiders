@@ -32,6 +32,7 @@ DETAIL_URL = (
 RULE_VER = 2
 
 WATCH_TYPES = (1, 3, 5)          # 只關注的 type
+SUMMARY_TYPES = (1, 3)           # 重點摘要只列買進；5 設定質權不列（2026/12/22 用 5 年資料驗證，看不出是利多）
 THRESHOLD = 3000                 # 條件01~03 門檻
 THRESHOLD_C04 = 1000             # 條件04 門檻
 SPOUSE = "之配偶及未成年子女"
@@ -222,10 +223,10 @@ def check_conditions(persons: list[dict]) -> list[str]:
 
 
 def key_summary(persons: list[dict]) -> str:
-    """重點摘要，例如 '董/總(1,5)'；多位關鍵人物以「、」分隔。"""
+    """重點摘要，只列買進（自有集中 1、私募 3），例如 '董/總(1,3)'；多位關鍵人物以「、」分隔。"""
     parts = []
     for p in persons:
-        types = [t for t in WATCH_TYPES if p["inc"][t - 1] > 0]
+        types = [t for t in SUMMARY_TYPES if p["inc"][t - 1] > 0]
         if not types:
             continue
         titles = {_base_title(r) for r in p["raw_roles"]}
