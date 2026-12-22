@@ -73,9 +73,13 @@
     else {
       // 從總表點進來會帶資料版本 v：版本相同就沿用瀏覽器存過的檔案，不必重新下載
       const v = q.get("v");
-      const list = await (v ? fetch(`data/records/${m}.json?v=${encodeURIComponent(v)}`)
-                            : fetch(`data/records/${m}.json?t=${Date.now()}`, { cache: "no-store" })).then((r) => r.json());
-      rec = list.find((r) => r.id === id);
+      const get = (dir) => (v ? fetch(`data/${dir}/${m}.json?v=${encodeURIComponent(v)}`)
+                              : fetch(`data/${dir}/${m}.json?t=${Date.now()}`, { cache: "no-store" })).then((r) => r.json());
+      rec = (await get("records")).find((r) => r.id === id);
+      if (!rec) {                                                               // 不符合條件、但有信號而列在總表的公司
+        rec = (await get("signal_only")).records.find((r) => r.id === id);
+        if (rec) rec._signalOnly = true;
+      }
     }
   } catch (e) {}
   if (!rec) { $("#head").innerHTML = '<div class="empty">找不到這筆資料</div>'; return; }
@@ -87,7 +91,7 @@
     <div class="kv">
       <span>公告：<b>${esc(rec.announce_time)}</b></span>
       <span>主旨：<b>${esc(rec.subject)}</b></span>
-      <span>觸發條件：<b>${esc(rec.conditions.join("、") || "不符合")}</b></span>
+      <span>觸發條件：<b>${esc(rec.conditions.join("、") || (rec._signalOnly ? "只有信號" : "不符合"))}</b></span>
       <span>重點摘要：<b>${esc(rec.summary || "—")}</b></span>
     </div>
     <div class="kv" style="margin-top:6px">
@@ -123,7 +127,7 @@
     const rows = [
       [`${rec.co_id} ${rec.co_name}（${rec.market}・${rec.industry}）`],
       ["公告日期時間", rec.announce_time, "公告主旨", rec.subject],
-      ["資料年月", ym, "觸發條件", rec.conditions.join("、"), "重點摘要", rec.summary || ""],
+      ["資料年月", ym, "觸發條件", rec.conditions.join("、") || (rec._signalOnly ? "只有信號" : "不符合"), "重點摘要", rec.summary || ""],
       ["淨額：自有股數(集中)", rec.net["1"], "私募股數", rec.net["3"], "設定質權股數", rec.net["5"]],
       ["觀測站原始資料", rec.src_url],
       ["備註", $("#noteArea").value],

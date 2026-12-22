@@ -5,7 +5,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const state = {
-    status: {}, monthCache: {}, records: [],
+    status: {}, monthCache: {}, signalCache: {}, records: [], undecided: [],
     notes: Store.cached(C.NOTES_FILE), viewed: Store.cached(C.VIEWED_FILE),
     sortKey: "announce_time", sortDir: -1,
   };
@@ -41,6 +41,24 @@
     }
     return state.monthCache[k];
   }
+  // 不符合條件01～04、但有空方信號的公司（crawler/signal_only.py）；和符合條件的分開存，讀不到時總表照常顯示
+  async function loadSignalOnly(k) {
+    if (!state.signalCache[k]) {
+      try { state.signalCache[k] = await getCachedJSON(`data/signal_only/${k}.json`); }
+      catch (e) { return { records: [], undecided: [] }; }
+    }
+    return state.signalCache[k];
+  }
+
+  // 當月均價與已發行股數（「大額淨賣出」信號用）；讀不到時其他信號照常顯示
+  let marketLoading = null;
+  function loadMarket() {
+    if (!marketLoading) {
+      marketLoading = getCachedJSON("data/market.json").then((m) => Signals.setMarket(m))
+        .catch(() => { marketLoading = null; });                   // 失敗的話下次再試
+    }
+    return marketLoading;
+  }
 
   // ── 篩選與排序 ───────────────────────────────────────────────────────
   function selectedMonths() {
@@ -60,22 +78,26 @@
     window.Lookup.cancel();
     setMsg("");
     const months = selectedMonths();
-    const lists = await Promise.all(months.map(loadMonth));
+    const [lists, extras] = await Promise.all([
+      Promise.all(months.map(loadMonth)), Promise.all(months.map(loadSignalOnly)), loadMarket()]);
     if (id !== refreshId || scope() === "stock") return;          // 使用者已經換了條件
     const market = scope();
-    state.records = lists.flat().filter((r) => !market || r.market === market);
+    const listed = lists.flat(), ids = new Set(listed.map((r) => r.id));
+    state.records = [...listed, ...extras.flatMap((x) => x.records).filter((r) => !ids.has(r.id))]
+      .filter((r) => !market || r.market === market);
+    state.undecided = extras.flatMap((x) => x.undecided);
     render();
   }
 
   // 個股查詢把結果交給總表顯示
-  function setRecords(list) { state.records = list; render(); }
+  function setRecords(list) { state.records = list; state.undecided = []; render(); }
   function setMsg(text, cls = "") {
     const m = $("#lkMsg"); m.hidden = !text; m.className = "msg " + cls; m.textContent = text;
   }
 
   function sortValue(r, key) {
     if (key === "n1" || key === "n3" || key === "n5") return r.net[key.slice(1)];
-    if (key === "signal") { Signals.evaluate(r); return r._signalScore; }
+    if (key === "signal") return Signals.score(r);
     return r[key] ?? "";
   }
 
@@ -98,8 +120,15 @@
       $("#count").textContent = rows.length ? `共 ${rows.length} 個月份（符合條件 ${n} 個）` : "";
     } else {
       const nSii = rows.filter((r) => r.market === "上市").length;
-      $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）`;
+      const nOnly = rows.filter((r) => !(r.conditions && r.conditions.length)).length;   // 不符合條件01～04，因為有信號才列出
+      $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）` +
+        (nOnly ? `，其中 ${nOnly} 家只有信號` : "");
     }
+    const unsure = [...rows.filter((r) => Signals.undecided(r)).map((r) => `${r.co_id} ${r.co_name}`), ...state.undecided];
+    if (unsure.length) {
+      $("#count").textContent += `；${unsure.length} 筆缺當月均價或已發行股數，無法判斷「大額淨賣出」`;
+      $("#count").title = unsure.join("、");
+    } else $("#count").title = "";
     syncStockNote();
   }
 
@@ -128,7 +157,7 @@
     const [d, t] = r.announce_time.split(" ");
     const note = state.notes[r.co_id];
     const viewed = !!state.viewed[r.id];
-    return `<tr class="${r.conditions && r.conditions.length ? "" : "dim"}">
+    return `<tr class="${(r.conditions && r.conditions.length) || Signals.evaluate(r).length ? "" : "dim"}">
       <td class="subject">${esc(r.subject)}</td>
       <td class="time">${esc(d)}<br>${esc(t)}</td>
       <td class="c">${esc(r.co_id)}</td>
@@ -154,7 +183,7 @@
     const rows = [head], links = [];
     list.forEach((r, i) => {
       rows.push([r.subject, r.announce_time, r.co_id, r.co_name, r.market, r.industry,
-        (r.conditions || []).join("、") || "不符合",
+        (r.conditions || []).join("、") || (Signals.evaluate(r).length ? "只有信號" : "不符合"),
         Signals.evaluate(r).map((x) => x.name).join("、"), r.summary, r.net["1"], r.net["3"], r.net["5"],
         state.notes[r.co_id]?.text || "", r._href ? "（個股查詢結果，請在網站上查看）" : "整理資料", "觀測站"]);
       if (!r._href) links.push([i + 1, 13, base + tidyHref(r)]);
@@ -430,7 +459,7 @@
     });
   }
 
-  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope, showStockNote, hideStockNote };
+  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope, loadMarket, showStockNote, hideStockNote };
 
   async function init() {
     bind();

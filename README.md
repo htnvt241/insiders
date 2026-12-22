@@ -40,6 +40,12 @@ GitHub Pages 網站（index.html、detail.html）讀取 data/ 顯示
 |---|---|---|---|
 | 群聚賣出 | 空 | 強 | 自有股數(集中) 淨增減（增加−減少）< 0 的家族 ≥ 3 個，且全公司淨增減 < 0 |
 | 質押比例過高 | 空 | 強 | 任一家族累計質押 ÷ 實際自有持股 > 70%，且本月有新設定質權 |
+| 大額淨賣出 | 空 | 弱 | 全公司自有股數(集中) 淨增減 < 0，且達到任一門檻：估算金額（股數 × 當月均價）≥ 3,000 萬元，或股數 > 已發行股數的 0.03% |
+
+「大額淨賣出」看全公司淨額、不看人數，可以和「群聚賣出」同時出現。當月均價（每日收盤平均）和已發行股數不在申報表裡，
+由 `crawler/market.py` 在每次爬蟲後整理成 `data/market.json`：均價取自 `data/history`，股數來自證交所、櫃買中心的公司基本資料
+（只有最新值；總表的月份第一次寫入後就固定）。總表除了符合條件01～04 的公司，也列出「不符合條件、但有空方信號」的公司（例如只賣不買），
+由 `crawler/signal_only.py` 從完整申報表 `data/filings` 算出，存到 `data/signal_only`。缺資料而無法判斷時，總表的家數旁會註明幾筆。
 
 ## 股價 vs 內部人買賣圖：框框裡的職稱
 
@@ -89,6 +95,8 @@ GitHub 倉庫 → Actions → backfill → Run workflow，填起日、迄日（�
 | `crawler/crawl.py` | 爬蟲主程式 |
 | `crawler/backfill.py` | 長期回補（分段、可接續） |
 | `crawler/insider_parser.py` | 明細頁整理規則（去重複、淨額、條件、重點摘要） |
+| `crawler/market.py` | 產生 `data/market.json`（當月均價、已發行股數） |
+| `crawler/signal_only.py`、`run_signals.js` | 找出不符合條件、但有空方信號的公司（執行網站同一份 `signals.js`） |
 | `crawler/test_samples.py` | 用範例公司測試整理規則 |
 | `index.html` / `assets/app.js` | 總表與資料抓取進度頁 |
 | `detail.html` | 網頁整理資料頁 |

@@ -81,9 +81,23 @@ jobs:
           PYTHONUTF8: "1"
         run: python crawler/history.py --minutes 60
 
+      # 「大額淨賣出」信號要用的當月均價與已發行股數；均價取自上一步的 data/history，所以要排在後面
+      # 失敗時舊資料保留；先把其他結果存好，最後一步才讓這次執行顯示失敗（GitHub 寄信通知）
+      - name: 更新均價、已發行股數與只有信號的公司
+        id: market
+        continue-on-error: true
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          # 均價或股數更新失敗時，仍用手上的資料重算信號
+          ok=0
+          python crawler/market.py || ok=1
+          python crawler/signal_only.py || ok=1
+          exit $ok
+
       - name: 存回圖表資料
         run: |
-          git add data/history
+          git add data/history data/market.json data/signal_only
           if git diff --cached --quiet; then
             echo "圖表資料沒有變動"
           else
@@ -91,3 +105,9 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: 均價、股數或信號更新失敗時通知
+        if: steps.market.outcome == 'failure'
+        run: |
+          echo "market.py 或 signal_only.py 失敗，原因見上面「更新均價、已發行股數與只有信號的公司」；失敗的部分網站沿用舊資料"
+          exit 1
