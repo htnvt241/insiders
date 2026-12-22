@@ -96,7 +96,7 @@
   }
 
   function sortValue(r, key) {
-    if (key === "n1" || key === "n3" || key === "n5") return r.net[key.slice(1)];
+    if (key === "n1" || key === "n3" || key === "n5") return Signals.companyNet(r)[key.slice(1)];
     if (key === "signal") return Signals.score(r);
     return r[key] ?? "";
   }
@@ -157,6 +157,7 @@
     const [d, t] = r.announce_time.split(" ");
     const note = state.notes[r.co_id];
     const viewed = !!state.viewed[r.id];
+    const net = Signals.companyNet(r);
     return `<tr class="${(r.conditions && r.conditions.length) || Signals.evaluate(r).length ? "" : "dim"}">
       <td class="subject">${esc(r.subject)}</td>
       <td class="time">${esc(d)}<br>${esc(t)}</td>
@@ -165,7 +166,7 @@
       <td class="signals">${signalChips(r)}</td>
       <td class="c">${esc(r.market)}</td>
       <td class="summary">${summaryHtml(r.summary)}</td>
-      ${numCell(r.net["1"])}${numCell(r.net["3"])}${numCell(r.net["5"])}
+      ${numCell(net["1"])}${numCell(net["3"])}${numCell(net["5"])}
       <td class="note-cell"><button type="button" class="note-btn${note ? " has" : ""}"
           data-co="${esc(r.co_id)}" data-name="${esc(r.co_name)}" title="">${note ? "📝" : "＋"}</button></td>
       <td class="c"><a class="tidy${viewed ? " viewed" : ""}" data-id="${esc(r.id)}"
@@ -182,9 +183,10 @@
       "自有股數(集中)增加", "私募股數增加", "設定質權股數增加", "備註", "網頁整理資料", "觀測站原始資料連結"];
     const rows = [head], links = [];
     list.forEach((r, i) => {
+      const net = Signals.companyNet(r);
       rows.push([r.subject, r.announce_time, r.co_id, r.co_name, r.market, r.industry,
         (r.conditions || []).join("、") || (Signals.evaluate(r).length ? "只有信號" : "不符合"),
-        Signals.evaluate(r).map((x) => x.name).join("、"), r.summary, r.net["1"], r.net["3"], r.net["5"],
+        Signals.evaluate(r).map((x) => x.name).join("、"), r.summary, net["1"], net["3"], net["5"],
         state.notes[r.co_id]?.text || "", r._href ? "（個股查詢結果，請在網站上查看）" : "整理資料", "觀測站"]);
       if (!r._href) links.push([i + 1, 13, base + tidyHref(r)]);
       links.push([i + 1, 14, r.src_url]);

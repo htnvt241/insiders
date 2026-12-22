@@ -253,6 +253,65 @@ def rest_rows(persons: list[dict]) -> list[dict]:
             for p in persons if not (any(p["inc"]) or any(p["dec"]))]
 
 
+def couple_duplicates(persons: list[dict]) -> set[int]:
+    """夫妻兩人都是內部人時，同一批股票會申報兩次（本人一列、另一半的「配偶及未成年子女」又一列）。
+    回傳重複、不該再加一次的列在 persons 裡的位置。
+    ⚠️ 必須與 assets/signals.js 的 findCouples 相同邏輯（認夫妻的規則說明在那邊）；改其中一邊時另一邊也要改。"""
+    own: dict[str, list[int]] = {}
+    spouse: dict[str, list[int]] = {}
+    for i, p in enumerate(persons):
+        roles, sep, name = p["label"].partition(": ")
+        if sep:
+            own.setdefault(name, []).append(i)
+        elif roles.endswith(SPOUSE):
+            m = re.search(r"\(([^()]+)\)$", roles[: -len(SPOUSE)])
+            if m:
+                spouse.setdefault(m.group(1), []).append(i)
+
+    def sig(i: int) -> tuple:                          # before[0] 是選任當時持股，配偶列不一定有
+        p = persons[i]
+        return (*p["before"][1:], *p["inc"], *p["dec"], *p["after"])
+
+    count: dict[tuple, int] = {}
+    owners: dict[tuple, list[str]] = {}
+    for group in (own, spouse):
+        for name, idx in group.items():
+            for i in idx:
+                count[sig(i)] = count.get(sig(i), 0) + 1
+                if group is own and len(idx) == 1:
+                    owners.setdefault(sig(i), []).append(name)
+
+    def odd(s: tuple) -> bool:
+        return any(n % 1000 for n in s)
+
+    drop, done = set(), set()
+    for a, a_spouse in spouse.items():
+        if len(a_spouse) != 1 or len(own.get(a, [])) != 1 or not any(sig(a_spouse[0])):
+            continue
+        ia, isa = own[a][0], a_spouse[0]
+        for b in owners.get(sig(isa), []):
+            if a == b or (b, a) in done or len(spouse.get(b, [])) != 1:
+                continue
+            ib, isb = own[b][0], spouse[b][0]
+            sa, sb = sig(ia), sig(ib)
+            same = sig(isb) == sa
+            mutual = any(sa) and same and (odd(sa) or odd(sb) or sa != sb)
+            pa, pb, ps = persons[ia], persons[ib], persons[isb]
+            hold = [n for n in (pb["before"][1], pb["after"][0]) if n]
+            one_way = (bool(hold) and all(n % 1000 for n in hold) and count[sb] == 2
+                       and all(ps["after"][k] >= pa["after"][k] for k in (0, 3)) and ps["before"][1] >= pa["before"][1])
+            if mutual or one_way:
+                done.add((a, b))
+                drop.update((isa, isb if same else ia))
+    return drop
+
+
+def chart_rows(persons: list[dict]) -> list[dict]:
+    """「股價 vs 內部人買賣圖」用：有異動的人，夫妻互相申報的同一批股票只留一列"""
+    drop = couple_duplicates(persons)
+    return tidy_rows([p for i, p in enumerate(persons) if i not in drop])
+
+
 def analyze(page_html: str) -> dict:
     all_rows = parse_all_rows(page_html)
     persons = merge_persons([r for r in all_rows if r["kind"] == "普通股"])

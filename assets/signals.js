@@ -40,6 +40,7 @@
   //   2. 持股不是整張（上月、本月都有零股），整份申報表只有這兩列是這個數字，而且乙的配偶列不少於甲本人的持股
   //      （配偶列含未成年子女，可以比甲本人多；比甲少就不是夫妻）
   // 回傳 { couples: [[甲, 乙]], drop: 重複、不該再加一次的列 (Set) }
+  // ⚠️ 必須與 crawler/insider_parser.py 的 couple_duplicates 相同邏輯（圖表的預先計算用）；改其中一邊時另一邊也要改
   function findCouples(people) {
     const self = {}, spouse = {};
     for (const p of people) {
@@ -76,7 +77,8 @@
         if (!mutual && !oneWay) continue;
         done.add(a + "/" + b);
         couples.push([a, b]);
-        drop.add(sa).add(A);                               // 甲的配偶列 = 乙本人；乙的配偶列已包含甲本人（和未成年子女）
+        drop.add(sa);                                      // 甲的配偶列 = 乙本人
+        drop.add(sig(sb) === sig(A) ? sb : A);             // 乙的配偶列 = 甲本人；含未成年子女而比較多時，留配偶列、去掉甲本人
       }
     }
     return { couples, drop };
@@ -94,6 +96,21 @@
     const list = people.map((p, i) => ({ p, key: keys[i] })).filter((x) => !drop.has(x.p));
     memberCache.set(r, list);
     return list;
+  }
+
+  // 本月有異動的人，夫妻互相申報的同一批股票只留一列（「股價 vs 內部人買賣圖」用）
+  // 預先計算的圖表資料（data/history）沒有持股欄，爬蟲已先去掉重複，這裡會原樣回傳
+  function uniqueTidy(r) {
+    const { drop } = findCouples((r.tidy || []).concat((r.rest || []).filter((x) => !Array.isArray(x))));
+    return (r.tidy || []).filter((p) => !drop.has(p));
+  }
+
+  // 全公司淨增減（增加 − 減少），總表的三個股數欄用：{ "1": 自有股數(集中), "3": 私募股數, "5": 設定質權股數 }
+  // 紀錄裡存的 net 只去除同一人的多重身分，夫妻互相申報的同一批股票仍加了兩次，所以畫面一律用這裡算的
+  function companyNet(r) {
+    const net = { 1: 0, 3: 0, 5: 0 };
+    for (const { p } of members(r)) for (const t of [1, 3, 5]) net[t] += ((p.inc && p.inc[t - 1]) || 0) - ((p.dec && p.dec[t - 1]) || 0);
+    return net;
   }
 
   // { 家族: 自有股數(集中) 淨增減 }
@@ -234,5 +251,5 @@
   const evaluate = (r) => result(r).list;
   const score = (r) => result(r).score;
 
-  window.Signals = { evaluate, score, setMarket, addPrices, undecided, families, familyKeys, findCouples, pledgeFamilies, RULES };
+  window.Signals = { evaluate, score, setMarket, addPrices, undecided, companyNet, uniqueTidy, families, familyKeys, findCouples, pledgeFamilies, RULES };
 })();
