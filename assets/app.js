@@ -41,7 +41,7 @@
     }
     return state.monthCache[k];
   }
-  // 不符合條件01～04、但有空方信號的公司（crawler/signal_only.py）；和符合條件的分開存，讀不到時總表照常顯示
+  // 不符合條件01～04、但有多空信號的公司（crawler/signal_only.py）；和符合條件的分開存，讀不到時總表照常顯示
   async function loadSignalOnly(k) {
     if (!state.signalCache[k]) {
       try { state.signalCache[k] = await getCachedJSON(`data/signal_only/${k}.json`); }
