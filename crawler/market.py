@@ -5,7 +5,7 @@
     "updated": "2026/12/22 17:00",
     "shares_date": 已發行股數的更新日（西元 2026/12/22）,
     "shares": { "2330": 25930380458, ... },            # 全部上市櫃公司最新的已發行普通股數（個股查詢用）
-    "months": { "11511": { "2330": [當月均價, 已發行股數], ... } }   # 資料年月 → 總表裡的公司
+    "months": { "11511": { "2330": [當月均價, 已發行股數], ... } }   # 資料年月 → 有申報表的公司
   }
 
 - 均價：直接用 data/history/代號.json 的當月均價（每日收盤平均），和「股價 vs 內部人買賣圖」同一套，所以要在 history.py 之後執行
@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RECORD_DIR = ROOT / "data" / "records"
+FILING_DIR = ROOT / "data" / "filings"          # 總表月份的所有申報表（不只符合條件的）
 HIST_DIR = ROOT / "data" / "history"
 OUT = ROOT / "data" / "market.json"
 TW = timezone(timedelta(hours=8))
@@ -82,7 +82,7 @@ def main() -> int:
         print(f"已發行股數更新失敗（{ex}），沿用 {shares_date or '（沒有舊資料）'} 的股數")
 
     months, hist, lack = {}, {}, []
-    for path in sorted(RECORD_DIR.glob("*.json")):
+    for path in sorted(FILING_DIR.glob("*.json")):
         for r in load(path, []):
             co, mk = r["co_id"], f"{r['data_year']}{r['data_month']:02d}"
             if co not in hist:
