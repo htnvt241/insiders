@@ -5,7 +5,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const state = {
-    status: {}, monthCache: {}, signalCache: {}, records: [], undecided: [],
+    status: {}, monthCache: {}, signalCache: {}, records: [], undecided: [], bullUndecided: [],
     notes: Store.cached(C.NOTES_FILE), viewed: Store.cached(C.VIEWED_FILE),
     sortKey: "announce_time", sortDir: -1,
   };
@@ -45,17 +45,20 @@
   async function loadSignalOnly(k) {
     if (!state.signalCache[k]) {
       try { state.signalCache[k] = await getCachedJSON(`data/signal_only/${k}.json`); }
-      catch (e) { return { records: [], undecided: [] }; }
+      catch (e) { return { records: [], undecided: [], bull_undecided: [] }; }
     }
     return state.signalCache[k];
   }
 
-  // 當月均價與已發行股數（「大額淨賣出」信號用）；讀不到時其他信號照常顯示
+  // 信號要用、但申報表沒有的資料；讀不到時其他信號照常顯示
+  // market.json：當月均價與已發行股數（大額淨賣出）；bull.json：月營收與股價跌幅（兩個和營收有關的多方信號）
   let marketLoading = null;
   function loadMarket() {
     if (!marketLoading) {
-      marketLoading = getCachedJSON("data/market.json").then((m) => Signals.setMarket(m))
-        .catch(() => { marketLoading = null; });                   // 失敗的話下次再試
+      const get = (url, set) => getCachedJSON(url).then(set);
+      marketLoading = Promise.allSettled([
+        get("data/market.json", Signals.setMarket), get("data/bull.json", Signals.setBull),
+      ]).then((res) => { if (res.some((x) => x.status === "rejected")) marketLoading = null; });                   // 失敗的話下次再試
     }
     return marketLoading;
   }
@@ -86,11 +89,12 @@
     state.records = [...listed, ...extras.flatMap((x) => x.records).filter((r) => !ids.has(r.id))]
       .filter((r) => !market || r.market === market);
     state.undecided = extras.flatMap((x) => x.undecided);
+    state.bullUndecided = extras.flatMap((x) => x.bull_undecided || []);
     render();
   }
 
   // 個股查詢把結果交給總表顯示
-  function setRecords(list) { state.records = list; state.undecided = []; render(); }
+  function setRecords(list) { state.records = list; state.undecided = []; state.bullUndecided = []; render(); }
   function setMsg(text, cls = "") {
     const m = $("#lkMsg"); m.hidden = !text; m.className = "msg " + cls; m.textContent = text;
   }
@@ -127,8 +131,10 @@
     const unsure = [...rows.filter((r) => Signals.undecided(r)).map((r) => `${r.co_id} ${r.co_name}`), ...state.undecided];
     if (unsure.length) {
       $("#count").textContent += `；${unsure.length} 筆缺當月均價或已發行股數，無法判斷「大額淨賣出」`;
-      $("#count").title = unsure.join("、");
-    } else $("#count").title = "";
+    }
+    const bullUnsure = [...rows.filter((r) => Signals.bullUndecided(r)).map((r) => `${r.co_id} ${r.co_name}`), ...state.bullUndecided];
+    if (bullUnsure.length) $("#count").textContent += `；${bullUnsure.length} 筆的月營收還沒公布或缺股價，還無法判斷和營收有關的多方信號`;
+    $("#count").title = [unsure.length ? `大額淨賣出：${unsure.join("、")}` : "", bullUnsure.length ? `營收多方信號：${bullUnsure.join("、")}` : ""].filter(Boolean).join("\n");
     syncStockNote();
   }
 
