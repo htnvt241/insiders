@@ -43,24 +43,32 @@
   }
 
   // 各家族的持股與質押：本月有異動的人（tidy）＋沒異動但有持股/質押的人（rest）一起歸戶
-  // 回傳 [{ name, hold: 本月實際自有持有股數, pledged: 截至本月底累計設質, newPledge: 本月設定質權股數, released: 本月解除質權股數 }]
+  // 回傳 [{ name, hold: 本月實際自有持有股數, pledged: 截至本月底累計設質, newPledge: 本月設定質權股數, released: 本月解除質權股數,
+  //         prevHold: 上月實際持有股數, prevPledged: 截至上月底累計設質 }]（上月數字就在同一份申報表的 before 欄，不用另外找上月的申報表）
   function pledgeFamilies(r) {
     const tidy = r.tidy || [], rest = r.rest || [];
     const keys = familyKeys(tidy.map((p) => p.label).concat(rest.map((x) => (Array.isArray(x) ? x[0] : x.label))));
     const fam = {};
-    const get = (k) => (fam[k] = fam[k] || { name: k.startsWith("人:") ? k.slice(2) : "", hold: 0, pledged: 0, newPledge: 0, released: 0 });
+    const get = (k) => (fam[k] = fam[k] || { name: k.startsWith("人:") ? k.slice(2) : "", hold: 0, pledged: 0, newPledge: 0, released: 0, prevHold: 0, prevPledged: 0 });
     tidy.forEach((p, i) => {
       const f = get(keys[i]);
       f.hold += (p.after && p.after[0]) || 0;
       f.pledged += (p.after && p.after[3]) || 0;
+      f.prevHold += (p.before && p.before[1]) || 0;
+      f.prevPledged += (p.before && p.before[3]) || 0;
       f.newPledge += (p.inc && p.inc[4]) || 0;
       f.released += (p.dec && p.dec[4]) || 0;
     });
     rest.forEach((x, j) => {
       const f = get(keys[tidy.length + j]);
-      if (Array.isArray(x)) { f.hold += x[1] || 0; f.pledged += x[2] || 0; return; }   // 早期格式 [身分姓名, 持有, 質押]
+      if (Array.isArray(x)) {                              // 早期格式 [身分姓名, 持有, 質押]；本月沒異動，上月視為相同
+        f.hold += x[1] || 0; f.pledged += x[2] || 0; f.prevHold += x[1] || 0; f.prevPledged += x[2] || 0;
+        return;
+      }
       f.hold += (x.after && x.after[0]) || 0;
       f.pledged += (x.after && x.after[3]) || 0;
+      f.prevHold += (x.before && x.before[1]) || 0;
+      f.prevPledged += (x.before && x.before[3]) || 0;
     });
     return Object.values(fam);
   }
@@ -126,6 +134,23 @@
         if (!hits.length) return null;
         return hits.map((f) => `${f.name || "（未具名）"}家族質押 ${Math.round((f.pledged / f.hold) * 1000) / 10}%`
           + `（${lots(f.pledged)} 張／持有 ${lots(f.hold)} 張），本月新質押 ${lots(f.newPledge)} 張`).join("；")
+          + (r.rest ? "" : "（舊資料：未含本月沒異動的家族成員）");
+      },
+    },
+    {
+      id: "pledge_jump", name: "質押比例快速上升", side: "bear", strength: "weak",
+      // 任一家族：質押比例一個月內上升超過 10 個百分點，而且累計質押股數有增加（只因持股減少而上升的不算）
+      // 不管最後比例多高，可以和「質押比例過高」同時成立；上月沒有持股的，上月比例算 0%
+      check(r) {
+        const pct = (x) => Math.round(x * 1000) / 10;
+        const hits = pledgeFamilies(r)
+          .filter((f) => f.newPledge > 0 && f.pledged > f.prevPledged && f.hold > 0)
+          .map((f) => ({ ...f, now: f.pledged / f.hold, prev: f.prevHold > 0 ? f.prevPledged / f.prevHold : 0 }))
+          .filter((f) => f.now - f.prev > 0.1 + 1e-9)      // 1e-9：避免小數誤差讓剛好 10 個百分點的也成立
+          .sort((a, b) => (b.now - b.prev) - (a.now - a.prev));
+        if (!hits.length) return null;
+        return hits.map((f) => `${f.name || "（未具名）"}家族質押比例 ${pct(f.prev)}% → ${pct(f.now)}%`
+          + `，上升 ${pct(f.now - f.prev)} 個百分點（累計質押 ${lots(f.prevPledged)} → ${lots(f.pledged)} 張／持有 ${lots(f.hold)} 張）`).join("；")
           + (r.rest ? "" : "（舊資料：未含本月沒異動的家族成員）");
       },
     },
