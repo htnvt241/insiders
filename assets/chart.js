@@ -167,7 +167,7 @@
   function monthStat(rec, price) {
     let buy = 0, sell = 0;
     const people = [];
-    for (const p of rec.tidy || []) {
+    for (const p of window.Signals.uniqueTidy(rec)) {      // 夫妻都是內部人時，同一批股票只算一次
       const b = (p.inc[0] || 0) + (p.inc[2] || 0), s = (p.dec[0] || 0) + (p.dec[2] || 0);   // 第 1 項（集中）＋第 3 項（私募）
       if (!b && !s) continue;
       buy += b; sell += s;

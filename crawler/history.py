@@ -16,6 +16,7 @@
     "price_ver": 均價算法版本（要和 assets/chart.js 的 PRICE_VER 相同）,
     "searched_to": 已向觀測站查到哪一天的公告（民國年 115/12/11）,
     "months": { "11511": { "a": 公告時間, "t": [[身分姓名, 集中增加, 私募增加, 集中減少, 私募減少], ...] } },
+                 （夫妻互相申報的同一批股票只留一列，見 insider_parser.py 的 couple_duplicates）
     "prices": { "202511": { "c": 月底收盤, "a": 當月均價（每日收盤平均） } }
   }
 
@@ -37,7 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crawl import SEARCH_URL, _post, roc_to_date, date_to_roc, load_json  # noqa: E402
-from insider_parser import RULE_VER, analyze, fetch_detail_html, merge_persons, tidy_rows  # noqa: E402
+from insider_parser import RULE_VER, analyze, chart_rows, fetch_detail_html, merge_persons  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORD_DIR = ROOT / "data" / "records"
@@ -104,7 +105,7 @@ def load_local_filings(from_key: str) -> dict:
         persons = merge_persons([r for r in fl["rows"] if r["kind"] == "普通股"])
         co = out.setdefault(co_id, {"co_id": co_id, "co_name": fl["co_name"], "market": fl["market"],
                                      "months": {}, "_latest": ""})
-        co["months"][k] = {"a": fl["announce_time"], "t": compact(tidy_rows(persons))}
+        co["months"][k] = {"a": fl["announce_time"], "t": compact(chart_rows(persons))}
         if fl["announce_time"] > co["_latest"]:      # 公司名稱、市場用最新一份申報表的
             co.update(co_name=fl["co_name"], market=fl["market"], _latest=fl["announce_time"])
     return out
@@ -256,7 +257,7 @@ def update_company(co: dict, deadline: float, local: dict | None = None) -> str:
             break
         try:
             res = analyze(fetch_detail_html(co["co_id"], y, m))
-            h["months"][k] = {"a": a, "t": compact(res["tidy"])}
+            h["months"][k] = {"a": a, "t": compact(chart_rows(res["persons"]))}
             done += 1
         except Exception:
             failed += 1

@@ -59,6 +59,7 @@ GitHub Pages 網站（index.html、detail.html）讀取 data/ 顯示
 
 紅框（淨買）、綠框（淨賣）寫的是當月淨買（賣）最多那個人的職稱（程式在 `assets/chart.js` 的 `boxRole`）：
 
+- 夫妻都是內部人時，同一批股票只算一次（爬蟲 `insider_parser.py` 的 `couple_duplicates` 和網頁 `signals.js` 的 `findCouples` 規則相同，要一起改）。
 - 順位看本體職稱，只顯示這個人擁有的最高順位，該順位的職稱全部列出，依下列順序排：
   - 第一順位：董事長、副董事長、總經理、財務部門主管、會計部門主管
   - 第二順位：副總經理、大股東、協理
