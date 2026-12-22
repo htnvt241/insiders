@@ -138,6 +138,13 @@
       chartReq = { id, code, name: co ? co[1] : "", market: co ? co[2] : "", endY: cur ? ty : ty + 1, endM: tm };
     }
 
+    // 「大額淨賣出」信號要用的均價與已發行股數；沒有預先計算檔的公司就只有股數
+    const forSignals = Promise.all([
+      window.App.loadMarket(),
+      fetch(`data/history/${encodeURIComponent(code)}.json`).then((r) => (r.ok ? r.json() : null))
+        .then((h) => { if (h) Signals.addPrices(code, h.prices); }).catch(() => {}),
+    ]);
+
     const results = [];
     let preview = [];                                      // 先顯示的已存月份
     try {
@@ -146,6 +153,7 @@
       const searching = workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`);
       searching.catch(() => {});
       const saved = await Store.loadLookup(code).catch(() => ({}));
+      await forSignals;
       if (!alive()) return;
       // 先把已存、而且公告日期落在查詢區間內的月份顯示出來，不必等觀測站回應
       preview = Object.values(saved)

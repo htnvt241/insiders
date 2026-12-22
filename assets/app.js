@@ -42,6 +42,16 @@
     return state.monthCache[k];
   }
 
+  // 當月均價與已發行股數（「大額淨賣出」信號用）；讀不到時其他信號照常顯示
+  let marketLoading = null;
+  function loadMarket() {
+    if (!marketLoading) {
+      marketLoading = getCachedJSON("data/market.json").then((m) => Signals.setMarket(m))
+        .catch(() => { marketLoading = null; });                   // 失敗的話下次再試
+    }
+    return marketLoading;
+  }
+
   // ── 篩選與排序 ───────────────────────────────────────────────────────
   function selectedMonths() {
     const period = document.querySelector("input[name=period]:checked").value;
@@ -60,10 +70,10 @@
     window.Lookup.cancel();
     setMsg("");
     const months = selectedMonths();
-    const lists = await Promise.all(months.map(loadMonth));
+    const lists = await Promise.all([...months.map(loadMonth), loadMarket()]);
     if (id !== refreshId || scope() === "stock") return;          // 使用者已經換了條件
     const market = scope();
-    state.records = lists.flat().filter((r) => !market || r.market === market);
+    state.records = lists.slice(0, months.length).flat().filter((r) => !market || r.market === market);
     render();
   }
 
@@ -75,7 +85,7 @@
 
   function sortValue(r, key) {
     if (key === "n1" || key === "n3" || key === "n5") return r.net[key.slice(1)];
-    if (key === "signal") { Signals.evaluate(r); return r._signalScore; }
+    if (key === "signal") return Signals.score(r);
     return r[key] ?? "";
   }
 
@@ -100,6 +110,11 @@
       const nSii = rows.filter((r) => r.market === "上市").length;
       $("#count").textContent = `共 ${rows.length} 家（上市 ${nSii}、上櫃 ${rows.length - nSii}）`;
     }
+    const unsure = rows.filter((r) => Signals.undecided(r));
+    if (unsure.length) {
+      $("#count").textContent += `；${unsure.length} 筆缺當月均價或已發行股數，無法判斷「大額淨賣出」`;
+      $("#count").title = unsure.map((r) => `${r.co_id} ${r.co_name}`).join("、");
+    } else $("#count").title = "";
     syncStockNote();
   }
 
@@ -430,7 +445,7 @@
     });
   }
 
-  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope, showStockNote, hideStockNote };
+  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope, loadMarket, showStockNote, hideStockNote };
 
   async function init() {
     bind();

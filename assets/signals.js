@@ -67,6 +67,41 @@
 
   const lots = (n) => (n >= 10000 ? fmt(Math.round(n / 1000)) : String(Math.round(n / 100) / 10));   // 股 → 張
 
+  // 申報表沒有的資料：當月均價、已發行股數（data/market.json，由 crawler/market.py 產生）
+  // 個股查詢可以查任何月份，均價另外用 addPrices 補上（data/history/代號.json 的 prices）
+  let market = {};
+  const extraAvg = {};                                     // { "2330-11511": 當月均價 }
+  let cache = new WeakMap();                               // 紀錄 → { list, score }；資料補進來時整個重算
+  function setMarket(m) { market = m || {}; cache = new WeakMap(); }
+  function addPrices(code, prices) {
+    for (const [k, v] of Object.entries(prices || {})) if (v && v.a) extraAvg[`${code}-${+k.slice(0, 4) - 1911}${k.slice(4)}`] = v.a;
+    cache = new WeakMap();
+  }
+  function marketOf(r) {
+    const mk = `${r.data_year}${String(r.data_month).padStart(2, "0")}`;
+    const row = ((market.months || {})[mk] || {})[r.co_id] || [];
+    return {
+      avg: row[0] || extraAvg[`${r.co_id}-${mk}`] || null,
+      shares: row[1] || (market.shares || {})[r.co_id] || null,
+    };
+  }
+
+  // 大額淨賣出的兩個門檻：估算金額 ≥ 3,000 萬元，或股數 > 已發行股數的 0.03%
+  const BIG_AMOUNT = 30000000, BIG_RATIO = 0.0003;
+  // 回傳 null（不是淨賣出）或 { sold, avg, shares, amount, ratio, byAmount, byRatio }；缺均價或股數時對應的值是 null
+  function netSell(r) {
+    const total = Object.values(families(r.tidy || [])).reduce((a, b) => a + b, 0);
+    if (total >= 0) return null;
+    const sold = -total, { avg, shares } = marketOf(r);
+    const amount = avg ? sold * avg : null, ratio = shares ? sold / shares : null;
+    return { sold, avg, shares, amount, ratio, byAmount: amount !== null && amount >= BIG_AMOUNT, byRatio: ratio !== null && ratio > BIG_RATIO };
+  }
+  // 淨賣出，但缺均價或已發行股數，手上的資料又不足以判定有沒有達到門檻
+  function undecided(r) {
+    const s = netSell(r);
+    return !!s && !s.byAmount && !s.byRatio && (s.amount === null || s.ratio === null);
+  }
+
   const WEIGHT = { strong: 2, weak: 1 };   // 排序用的力道分數：強 2、弱 1
 
   const RULES = [
@@ -94,20 +129,38 @@
           + (r.rest ? "" : "（舊資料：未含本月沒異動的家族成員）");
       },
     },
+    {
+      id: "big_net_sell", name: "大額淨賣出", side: "bear", strength: "weak",
+      // 全公司自有股數(集中) 淨賣出，而且估算金額或占股本比例達到任一門檻；不看人數，可以和「群聚賣出」同時成立
+      check(r) {
+        const s = netSell(r);
+        if (!s || !(s.byAmount || s.byRatio)) return null;
+        const wan = s.amount === null ? "缺當月均價，無法估算金額"
+          : `估算 ${s.amount >= 1e6 ? fmt(Math.round(s.amount / 1e4)) : (s.amount / 1e4).toFixed(1)} 萬元（均價 ${fmt(s.avg)}）${s.byAmount ? "，≥ 3,000 萬" : ""}`;
+        const pct = s.ratio === null ? "缺已發行股數，無法算比例"
+          : `占已發行股數 ${(s.ratio * 100).toFixed(s.ratio < 0.001 ? 4 : 2)}%${s.byRatio ? "，> 0.03%" : ""}`;
+        return `全公司淨賣 ${lots(s.sold)} 張，${wan}，${pct}`;
+      },
+    },
   ];
 
-  function evaluate(r) {
-    if (!r._signals) {
-      r._signals = [];
+  // 結果記在 WeakMap，不寫進紀錄本身：個股查詢的紀錄會存到 GitHub，寫進去的話日後新增規則時會一直讀到舊結果
+  function result(r) {
+    let x = cache.get(r);
+    if (!x) {
+      const list = [];
       for (const rule of RULES) {
         const why = rule.check(r);
-        if (why) r._signals.push({ id: rule.id, name: rule.name, side: rule.side, strength: rule.strength, why });
+        if (why) list.push({ id: rule.id, name: rule.name, side: rule.side, strength: rule.strength, why });
       }
       // 排序用分數：多方加力道、空方減力道
-      r._signalScore = r._signals.reduce((s, x) => s + (x.side === "bull" ? 1 : -1) * WEIGHT[x.strength], 0);
+      x = { list, score: list.reduce((s, y) => s + (y.side === "bull" ? 1 : -1) * WEIGHT[y.strength], 0) };
+      cache.set(r, x);
     }
-    return r._signals;
+    return x;
   }
+  const evaluate = (r) => result(r).list;
+  const score = (r) => result(r).score;
 
-  window.Signals = { evaluate, families, familyKeys, pledgeFamilies, RULES };
+  window.Signals = { evaluate, score, setMarket, addPrices, undecided, families, familyKeys, pledgeFamilies, RULES };
 })();
