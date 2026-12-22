@@ -153,6 +153,7 @@
       const searching = workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`);
       searching.catch(() => {});
       const saved = await Store.loadLookup(code).catch(() => ({}));
+      for (const r of Object.values(saved)) if (r) r.summary = InsiderParser.buySummary(r.summary);   // 以前存的可能還有 (5)
       await forSignals;
       if (!alive()) return;
       // 先把已存、而且公告日期落在查詢區間內的月份顯示出來，不必等觀測站回應

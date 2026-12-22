@@ -2,6 +2,7 @@
 // ⚠️ 必須與 crawler/insider_parser.py 保持相同邏輯；修改其中一邊時另一邊也要改。
 (function () {
   const WATCH_TYPES = [1, 3, 5];
+  const SUMMARY_TYPES = [1, 3];            // 重點摘要只列買進，不列 5 設定質權（與 insider_parser.py 相同）
   const THRESHOLD = 3000, THRESHOLD_C04 = 1000;
   const SPOUSE = "之配偶及未成年子女", LEGAL_REP = "之法人代表人", NOMINEE = "利用他人名義持有者";
   const KEY_TITLES = [["董事長", "董"], ["總經理", "總"], ["會計部門主管", "會"], ["財務部門主管", "財"], ["大股東", "大"]];
@@ -106,7 +107,7 @@
     }
     const parts = [];
     for (const p of persons) {
-      const types = WATCH_TYPES.filter((t) => p.inc[t - 1] > 0);
+      const types = SUMMARY_TYPES.filter((t) => p.inc[t - 1] > 0);
       if (!types.length) continue;
       const titles = new Set(p.raw_roles.map(baseTitle));
       const abbrs = KEY_TITLES.filter(([full]) => titles.has(full) || (full === "大股東" && [...titles].some((t) => t.includes("大股東")))).map(([, ab]) => ab);
@@ -121,7 +122,16 @@
     return { net, conditions: [...conds].sort(), summary: [...new Set(parts)].join("、"), tidy, rest };
   }
 
+  // 以前存的重點摘要可能還有 5（設定質權），拿掉它：「董/總(1,5)、大(5)」→「董/總(1)」
+  function buySummary(s) {
+    const parts = (s || "").split("、").map((x) => x.replace(/\(([\d,]+)\)$/, (_, t) => {
+      const keep = t.split(",").filter((n) => SUMMARY_TYPES.includes(+n));
+      return keep.length ? `(${keep.join(",")})` : "()";
+    })).filter((x) => x && !x.endsWith("()"));
+    return [...new Set(parts)].join("、");
+  }
+
   // 整理規則版本：insider_parser.py / parser.js 的規則改了就把數字加 1，已存的個股查詢結果會自動重抓
   const RULE_VER = 2;                      // 2：整理資料改成列出所有增減的人
-  window.InsiderParser = { analyze, RULE_VER };
+  window.InsiderParser = { analyze, buySummary, RULE_VER };
 })();
