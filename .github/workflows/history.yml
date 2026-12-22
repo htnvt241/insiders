@@ -1,0 +1,57 @@
+# 手動重新產生「股價 vs 內部人買賣圖」的預先計算資料（crawler/history.py → data/history）
+# 平常不用按：每次爬蟲跑完都會自動做。爬蟲沒在跑的日子（每月 19 日以後）想立刻更新時，
+# 到 GitHub 網頁 Actions →「history」→「Run workflow」。
+
+name: history
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "最多跑幾分鐘"
+        required: false
+        default: "60"
+
+permissions:
+  contents: write
+
+# 和爬蟲共用同一組，避免同時改 data/history
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # 一定要抓 main 的最新版本（見 crawl.yml 說明）
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 預先計算圖表資料
+        env:
+          MINUTES: ${{ github.event.inputs.minutes }}
+          PYTHONUTF8: "1"
+        run: python crawler/history.py --minutes "${MINUTES:-60}"
+
+      - name: 存回圖表資料
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add data/history
+          if git diff --cached --quiet; then
+            echo "圖表資料沒有變動"
+            exit 0
+          fi
+          git commit -m "更新圖表資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
