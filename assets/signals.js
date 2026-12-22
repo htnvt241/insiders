@@ -10,7 +10,8 @@
   // 把每個人（已去除多重身分重複的人）歸成家族：本人＋配偶及未成年子女＋利用他人名義持有者
   // 家族用「本人姓名」辨識；同一個人頭替好幾個人持有時，那幾個家族合併成一個
   // 傳入身分姓名 label 的陣列，回傳每個人所屬家族的代號（同家族代號相同，"人:姓名" 或認不出本人的 "?:序號"）
-  function familyKeys(labels) {
+  // couples：[[甲, 乙], ...]，兩人都是內部人的夫妻（見 findCouples），兩家併成一家
+  function familyKeys(labels, couples = []) {
     const parent = {};
     const find = (k) => (parent[k] === undefined ? (parent[k] = k) : parent[k] === k ? k : (parent[k] = find(parent[k])));
     const union = (a, b) => { parent[find(a)] = find(b); };
@@ -29,16 +30,76 @@
       owners.forEach((o) => union("人:" + o, key));
       return key;
     });
+    couples.forEach(([a, b]) => union("人:" + a, "人:" + b));
     return keys.map(find);
   }
 
-  // { 家族: 自有股數(集中) 淨增減 }（只看本月有異動的人）
-  function families(tidy) {
-    const keys = familyKeys(tidy.map((p) => p.label));
+  // 夫妻兩人都是內部人時，同一批股票會申報兩次：本人一列、另一半的「配偶及未成年子女」又一列。
+  // 申報表沒寫配偶姓名，只能用數字認：甲的配偶列和乙本人的上月持股、增減、本月持股、質押完全相同，而且符合下列任一種
+  //   1. 乙的配偶列也和甲本人完全相同（兩邊剛好都是同樣的整張數不算，可能是巧合）
+  //   2. 持股不是整張（上月、本月都有零股），整份申報表只有這兩列是這個數字，而且乙的配偶列不少於甲本人的持股
+  //      （配偶列含未成年子女，可以比甲本人多；比甲少就不是夫妻）
+  // 回傳 { couples: [[甲, 乙]], drop: 重複、不該再加一次的列 (Set) }
+  function findCouples(people) {
+    const self = {}, spouse = {};
+    for (const p of people) {
+      const label = p.label || "", cut = label.indexOf(": ");
+      const m = cut < 0 && label.endsWith(SPOUSE) ? label.slice(0, -SPOUSE.length).match(/\(([^()]+)\)$/) : null;
+      const to = cut >= 0 ? self : m ? spouse : null, name = cut >= 0 ? label.slice(cut + 2) : m && m[1];
+      if (to && p.before && p.after) (to[name] = to[name] || []).push(p);
+    }
+    const nums = (p) => [...p.before.slice(1), ...p.inc, ...p.dec, ...p.after];   // before[0] 是選任當時持股，配偶列不一定有
+    const sig = (p) => nums(p).join(",");
+    const some = (p) => nums(p).some((n) => n);
+    const odd = (p) => nums(p).some((n) => n % 1000);
+    const oddHold = (p) => { const h = [p.before[1], p.after[0]].filter((n) => n); return h.length > 0 && h.every((n) => n % 1000); };   // 上月、本月都要有零股：整張配股後變零股的不算
+    // 數字 → 出現幾列；數字 → 有哪些本人（只有一列的）
+    const count = {}, owners = {};
+    for (const group of [self, spouse]) for (const [name, rows] of Object.entries(group)) for (const p of rows) {
+      const k = sig(p);
+      count[k] = (count[k] || 0) + 1;
+      if (group === self && rows.length === 1) (owners[k] = owners[k] || []).push(name);
+    }
+
+    const couples = [], drop = new Set(), done = new Set();
+    for (const a of Object.keys(spouse)) {
+      // 同一人有好幾列（各身分的增減不同）時不判斷，避免認錯
+      const one = (rows) => rows && rows.length === 1;
+      const sa = spouse[a][0];
+      if (!one(spouse[a]) || !one(self[a]) || !some(sa)) continue;
+      const A = self[a][0];
+      for (const b of owners[sig(sa)] || []) {
+        if (a === b || done.has(b + "/" + a) || !one(spouse[b])) continue;
+        const B = self[b][0], sb = spouse[b][0];
+        const mutual = some(A) && sig(sb) === sig(A) && (odd(A) || odd(B) || sig(A) !== sig(B));
+        const oneWay = oddHold(B) && count[sig(B)] === 2 && [0, 3].every((i) => sb.after[i] >= A.after[i]) && sb.before[1] >= A.before[1];
+        if (!mutual && !oneWay) continue;
+        done.add(a + "/" + b);
+        couples.push([a, b]);
+        drop.add(sa).add(A);                               // 甲的配偶列 = 乙本人；乙的配偶列已包含甲本人（和未成年子女）
+      }
+    }
+    return { couples, drop };
+  }
+
+  // 申報表上的每個人（tidy ＋ rest）配上所屬家族，夫妻重複申報的列已去掉：[{ p, key }]
+  const memberCache = new WeakMap();                       // 幾個規則都要用，同一筆紀錄只算一次
+  function members(r) {
+    if (memberCache.has(r)) return memberCache.get(r);
+    const people = (r.tidy || []).concat((r.rest || []).map((x) => (Array.isArray(x)
+      ? { label: x[0], before: [0, x[1] || 0, 0, x[2] || 0, 0], inc: [0, 0, 0, 0, 0], dec: [0, 0, 0, 0, 0], after: [x[1] || 0, 0, 0, x[2] || 0, 0] }
+      : x)));                                              // 早期格式 [身分姓名, 持有, 質押]；本月沒異動，上月視為相同
+    const { couples, drop } = findCouples(people);
+    const keys = familyKeys(people.map((p) => p.label), couples);
+    const list = people.map((p, i) => ({ p, key: keys[i] })).filter((x) => !drop.has(x.p));
+    memberCache.set(r, list);
+    return list;
+  }
+
+  // { 家族: 自有股數(集中) 淨增減 }
+  function families(r) {
     const net = {};
-    tidy.forEach((p, i) => {
-      net[keys[i]] = (net[keys[i]] || 0) + ((p.inc && p.inc[0]) || 0) - ((p.dec && p.dec[0]) || 0);
-    });
+    for (const { p, key } of members(r)) net[key] = (net[key] || 0) + ((p.inc && p.inc[0]) || 0) - ((p.dec && p.dec[0]) || 0);
     return net;
   }
 
@@ -46,30 +107,16 @@
   // 回傳 [{ name, hold: 本月實際自有持有股數, pledged: 截至本月底累計設質, newPledge: 本月設定質權股數, released: 本月解除質權股數,
   //         prevHold: 上月實際持有股數, prevPledged: 截至上月底累計設質 }]（上月數字就在同一份申報表的 before 欄，不用另外找上月的申報表）
   function pledgeFamilies(r) {
-    const tidy = r.tidy || [], rest = r.rest || [];
-    const keys = familyKeys(tidy.map((p) => p.label).concat(rest.map((x) => (Array.isArray(x) ? x[0] : x.label))));
     const fam = {};
-    const get = (k) => (fam[k] = fam[k] || { name: k.startsWith("人:") ? k.slice(2) : "", hold: 0, pledged: 0, newPledge: 0, released: 0, prevHold: 0, prevPledged: 0 });
-    tidy.forEach((p, i) => {
-      const f = get(keys[i]);
+    for (const { p, key: k } of members(r)) {
+      const f = fam[k] = fam[k] || { name: k.startsWith("人:") ? k.slice(2) : "", hold: 0, pledged: 0, newPledge: 0, released: 0, prevHold: 0, prevPledged: 0 };
       f.hold += (p.after && p.after[0]) || 0;
       f.pledged += (p.after && p.after[3]) || 0;
       f.prevHold += (p.before && p.before[1]) || 0;
       f.prevPledged += (p.before && p.before[3]) || 0;
       f.newPledge += (p.inc && p.inc[4]) || 0;
       f.released += (p.dec && p.dec[4]) || 0;
-    });
-    rest.forEach((x, j) => {
-      const f = get(keys[tidy.length + j]);
-      if (Array.isArray(x)) {                              // 早期格式 [身分姓名, 持有, 質押]；本月沒異動，上月視為相同
-        f.hold += x[1] || 0; f.pledged += x[2] || 0; f.prevHold += x[1] || 0; f.prevPledged += x[2] || 0;
-        return;
-      }
-      f.hold += (x.after && x.after[0]) || 0;
-      f.pledged += (x.after && x.after[3]) || 0;
-      f.prevHold += (x.before && x.before[1]) || 0;
-      f.prevPledged += (x.before && x.before[3]) || 0;
-    });
+    }
     return Object.values(fam);
   }
 
@@ -98,7 +145,7 @@
   const BIG_AMOUNT = 30000000, BIG_RATIO = 0.0003;
   // 回傳 null（不是淨賣出）或 { sold, avg, shares, amount, ratio, byAmount, byRatio }；缺均價或股數時對應的值是 null
   function netSell(r) {
-    const total = Object.values(families(r.tidy || [])).reduce((a, b) => a + b, 0);
+    const total = Object.values(families(r)).reduce((a, b) => a + b, 0);
     if (total >= 0) return null;
     const sold = -total, { avg, shares } = marketOf(r);
     const amount = avg ? sold * avg : null, ratio = shares ? sold / shares : null;
@@ -117,7 +164,7 @@
       id: "cluster_sell", name: "群聚賣出", side: "bear", strength: "strong",
       // 賣出家族 ≥ 3 個，且全公司（所有家族加總）自有股數(集中) 淨賣出
       check(r) {
-        const fam = Object.values(families(r.tidy || []));
+        const fam = Object.values(families(r));
         const sellers = fam.filter((v) => v < 0).length;
         const total = fam.reduce((a, b) => a + b, 0);
         if (sellers >= 3 && total < 0) return `${sellers} 個家族淨賣出，全公司淨賣 ${fmt(-total)} 股`;
@@ -187,5 +234,5 @@
   const evaluate = (r) => result(r).list;
   const score = (r) => result(r).score;
 
-  window.Signals = { evaluate, score, setMarket, addPrices, undecided, families, familyKeys, pledgeFamilies, RULES };
+  window.Signals = { evaluate, score, setMarket, addPrices, undecided, families, familyKeys, findCouples, pledgeFamilies, RULES };
 })();
