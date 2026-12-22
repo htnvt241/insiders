@@ -30,8 +30,11 @@
   --ic-red: #d93a3a; --ic-green: #1f9d55; --ic-line: #2b3a55; --ic-fill: #4a78b5;
   --ic-band: rgba(120,130,150,.16); --ic-hl: rgba(80,90,110,.14); --ic-zero: #9aa5b4;
   --tip-bg: #ffffff; --tip-border: #b8c2d0;
-  /* 多空信號標籤顏色（每個規則在 assets/signals.js 指定 color） */
-  --sig-red-bg: #6e1a1a; --sig-red-text: #ff9a9a;          /* 暗紅底亮紅字 */
+  /* 多空信號標籤顏色：多 = 紅色系、空 = 綠色系；強 = 深底亮字、弱 = 淡色 */
+  --sig-bull-strong-bg: #6e1a1a; --sig-bull-strong-text: #ff9a9a;
+  --sig-bull-weak-bg: #fbe3e3; --sig-bull-weak-text: #a33a3a;
+  --sig-bear-strong-bg: #0f4a26; --sig-bear-strong-text: #7df0a6;
+  --sig-bear-weak-bg: #dcf3e4; --sig-bear-weak-text: #22703f;
 }
 /* 夜間模式（預設） */
 :root[data-theme="dark"] {
@@ -51,7 +54,10 @@
   --accent: #3b78c8;
   --note: #f0b429;
   --summary: #f0b45a;
-  --sig-red-bg: #4a1c1f; --sig-red-text: #ff6b6b;
+  --sig-bull-strong-bg: #4a1c1f; --sig-bull-strong-text: #ff6b6b;
+  --sig-bull-weak-bg: #2a1f23; --sig-bull-weak-text: #c98f8f;
+  --sig-bear-strong-bg: #123d22; --sig-bear-strong-text: #3ee67a;
+  --sig-bear-weak-bg: #1a2822; --sig-bear-weak-text: #86b898;
   --dim: #5f6876; --dim-summary: #8a7656;
   --line-strong: #4a5363;
   --ac-group: #7fa7ff; --hl-red: #ff6b6b;
@@ -135,7 +141,10 @@ th .bull-t { color: #ff6b6b; }
 th .bear-t { color: #3ee67a; }
 td.signals { line-height: 1.9; }
 .sig { display: inline-block; padding: 0 8px; margin: 1px 4px 1px 0; border-radius: 999px; font-size: 12.5px; font-weight: 700; line-height: 1.7; white-space: nowrap; cursor: default; }
-.sig.c-red { background: var(--sig-red-bg); color: var(--sig-red-text); }
+.sig.bull-strong { background: var(--sig-bull-strong-bg); color: var(--sig-bull-strong-text); }
+.sig.bull-weak { background: var(--sig-bull-weak-bg); color: var(--sig-bull-weak-text); }
+.sig.bear-strong { background: var(--sig-bear-strong-bg); color: var(--sig-bear-strong-text); }
+.sig.bear-weak { background: var(--sig-bear-weak-bg); color: var(--sig-bear-weak-text); }
 a { color: var(--link); }
 a.tidy.viewed { color: var(--visited); }
 a.tidy.viewed::after { content: " ✓"; }

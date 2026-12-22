@@ -116,7 +116,7 @@
   // 多空信號標籤（規則在 assets/signals.js）
   function signalChips(r) {
     return Signals.evaluate(r).map((x) =>
-      `<span class="sig c-${x.color}" title="${x.side === "bull" ? "多方" : "空方"}・嚴重度 ${x.level}：${esc(x.why)}">${esc(x.name)}</span>`).join("");
+      `<span class="sig ${x.side}-${x.strength}" title="${x.side === "bull" ? "多方" : "空方"}・${x.strength === "strong" ? "強" : "弱"}：${esc(x.why)}">${esc(x.name)}</span>`).join("");
   }
 
   // 重點摘要只在「、」後面換行，不會把「董/總(1,5)」這種項目從中間切開
