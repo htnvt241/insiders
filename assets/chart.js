@@ -4,7 +4,8 @@
 //   畫面一次顯示 3 年（37 個月），下方有縮圖，拖動藍色方框可以左右移動
 // 資料：
 //   月股價 → FinMind 一次抓完（失敗時改逐月問證交所／櫃買中心）；已結束的月份存到私人倉庫 price/代號.json
-//   內部人 → 觀測站明細（透過 Worker），和個股查詢共用私人倉庫 lookup/代號.json
+//   內部人 → 先用 data/history/代號.json（爬蟲存好的申報表預先算好）；標 source: "local" 且爬蟲最近有跑過，
+//           就完全不問觀測站。其他情況才向觀測站查公告與明細（透過 Worker），和個股查詢共用私人倉庫 lookup/代號.json
 // 張數只算「自有股數(集中)」＋「私募股數」；金額 = 張數 × 當月均價（估算）
 (function () {
   const C = window.APP_CONFIG;
@@ -188,6 +189,20 @@
       return res.ok ? await res.json() : null;
     } catch (e) { return null; }
   }
+  // 爬蟲最近有跑過嗎？（data/status.json 的 run_time）爬蟲只在每月 1~18 日跑，所以 19 日以後只要 18 日有跑過就算
+  async function crawlFresh() {
+    try {
+      const res = await fetch("data/status.json", { cache: "no-cache" });
+      if (!res.ok) return false;
+      const m = String((await res.json()).run_time || "").match(/^(\d+)\/(\d+)\/(\d+)/);
+      if (!m) return false;
+      const run = new Date(+m[1], +m[2] - 1, +m[3]), now = twNow();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if ((today - run) / 86400000 <= 3) return true;
+      return now.getDate() > 18 && run.getFullYear() === now.getFullYear() && run.getMonth() === now.getMonth() && run.getDate() >= 18;
+    } catch (e) { return false; }
+  }
+
   function mergeHistory(st, h) {
     if (!h) return;
     if (h.rule_ver === RULE_VER) {
@@ -227,22 +242,28 @@
     redraw();
 
     // 1. 先讀之前存過的（私人倉庫＋這台裝置）和背景預先算好的（data/history），有資料就先畫出來
-    const [saved, prices, hist] = await Promise.all([
+    const [saved, prices, hist, fresh] = await Promise.all([
       Store.loadLookup(opts.code).catch(() => ({})),
       Store.loadPrices(opts.code).catch(() => ({})),
       loadHistory(opts.code),
+      crawlFresh(),
     ]);
     if (!alive()) return;
     st.recs = saved; st.prices = prices;
     mergeHistory(st, hist);
-    st.msg = "確認最新股價與申報資料…";
+    // 爬蟲每次都會抓這家公司的申報表，而且最近有跑過 → 內部人資料已是最新，不用再問觀測站
+    const localOk = !!(hist && hist.source === "local" && hist.rule_ver === RULE_VER && fresh);
+    if (localOk) {
+      st.ann = new Map(Object.entries(hist.months || {}).map(([k, v]) => [k, { announce_time: v.a }]));
+    }
+    st.msg = localOk ? "確認最新股價…" : "確認最新股價與申報資料…";
     redraw();
 
     // 2. 補抓缺少的股價與內部人資料（兩邊同時進行）
     const errors = [];
     await Promise.all([
       loadPrices(st, isOtc, alive, redraw).catch((e) => errors.push(`股價：${e.message}`)),
-      loadInsiders(st, alive, redraw).catch((e) => errors.push(`內部人：${e.message}`)),
+      localOk ? null : loadInsiders(st, alive, redraw).catch((e) => errors.push(`內部人：${e.message}`)),
     ]);
     if (!alive()) return;
     st.msg = errors.length ? `部分資料讀取失敗（${errors.join("；")}），可重新查詢再試一次` : "";

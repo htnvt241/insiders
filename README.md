@@ -73,6 +73,8 @@ GitHub 倉庫 → Actions → backfill → Run workflow，填起日、迄日（�
 - 結果存在 `archive/filings/YYYMM.json.gz`（每份申報表完整內容＋條件判斷），進度在 `archive/progress.json`
 - 不動網站讀的 `data/`，和每日爬蟲不會撞檔
 - 要暫停就取消正在跑的那一段；之後 Run workflow（起迄日留空）會從停下的地方接續
+- 「股價 vs 內部人買賣圖」的預先計算（`crawler/history.py`）直接用這些申報表和 `data/filings`，
+  名單上的公司都有 5 年資料；網頁看到資料是爬蟲產生的、且爬蟲最近有跑過，就不再向觀測站查
 
 ## 程式檔案
 
@@ -88,3 +90,4 @@ GitHub 倉庫 → Actions → backfill → Run workflow，填起日、迄日（�
 | `assets/store.js` | 備註與已讀標記（讀寫私人倉庫） |
 | `.github/workflows/crawl.yml` | 自動執行設定 |
 | `.github/workflows/backfill.yml` | 長期回補（自動接續） |
+| `.github/workflows/history.yml` | 手動重新產生圖表預先計算資料 |
