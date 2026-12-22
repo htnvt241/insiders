@@ -52,6 +52,7 @@
 <script src="assets/config.js?v=20261218c"></script>
 <script src="assets/store.js?v=20261218c"></script>
 <script src="assets/excel.js?v=20261218c"></script>
+<script src="assets/signals.js?v=20261222e"></script>
 <script src="assets/parser.js?v=20261219b"></script>
 <script src="assets/chart.js?v=20261218c"></script>
 <script>
@@ -85,7 +86,8 @@
   if (!rec) { $("#head").innerHTML = '<div class="empty">找不到這筆資料</div>'; return; }
 
   document.title = `${rec.co_id} ${rec.co_name} - 網頁整理資料`;
-  const net = (k) => `<span style="color:${rec.net[k] < 0 ? "var(--neg)" : "inherit"}">${fmt(rec.net[k])}</span>`;
+  const nets = Signals.companyNet(rec);
+  const net = (k) => `<span style="color:${nets[k] < 0 ? "var(--neg)" : "inherit"}">${fmt(nets[k])}</span>`;
   $("#head").innerHTML = `
     <h2>${esc(rec.co_id)} ${esc(rec.co_name)}　<small style="font-weight:400;color:var(--muted)">${esc(rec.market)}・${esc(rec.industry)}</small></h2>
     <div class="kv">
@@ -128,7 +130,7 @@
       [`${rec.co_id} ${rec.co_name}（${rec.market}・${rec.industry}）`],
       ["公告日期時間", rec.announce_time, "公告主旨", rec.subject],
       ["資料年月", ym, "觸發條件", rec.conditions.join("、") || (rec._signalOnly ? "只有信號" : "不符合"), "重點摘要", rec.summary || ""],
-      ["淨額：自有股數(集中)", rec.net["1"], "私募股數", rec.net["3"], "設定質權股數", rec.net["5"]],
+      ["淨額：自有股數(集中)", nets["1"], "私募股數", nets["3"], "設定質權股數", nets["5"]],
       ["觀測站原始資料", rec.src_url],
       ["備註", $("#noteArea").value],
       [],

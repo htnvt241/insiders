@@ -76,7 +76,8 @@
         if (!mutual && !oneWay) continue;
         done.add(a + "/" + b);
         couples.push([a, b]);
-        drop.add(sa).add(A);                               // 甲的配偶列 = 乙本人；乙的配偶列已包含甲本人（和未成年子女）
+        drop.add(sa);                                      // 甲的配偶列 = 乙本人
+        drop.add(sig(sb) === sig(A) ? sb : A);             // 乙的配偶列 = 甲本人；含未成年子女而比較多時，留配偶列、去掉甲本人
       }
     }
     return { couples, drop };
@@ -94,6 +95,14 @@
     const list = people.map((p, i) => ({ p, key: keys[i] })).filter((x) => !drop.has(x.p));
     memberCache.set(r, list);
     return list;
+  }
+
+  // 全公司淨增減（增加 − 減少），總表的三個股數欄用：{ "1": 自有股數(集中), "3": 私募股數, "5": 設定質權股數 }
+  // 紀錄裡存的 net 只去除同一人的多重身分，夫妻互相申報的同一批股票仍加了兩次，所以畫面一律用這裡算的
+  function companyNet(r) {
+    const net = { 1: 0, 3: 0, 5: 0 };
+    for (const { p } of members(r)) for (const t of [1, 3, 5]) net[t] += ((p.inc && p.inc[t - 1]) || 0) - ((p.dec && p.dec[t - 1]) || 0);
+    return net;
   }
 
   // { 家族: 自有股數(集中) 淨增減 }
@@ -234,5 +243,5 @@
   const evaluate = (r) => result(r).list;
   const score = (r) => result(r).score;
 
-  window.Signals = { evaluate, score, setMarket, addPrices, undecided, families, familyKeys, findCouples, pledgeFamilies, RULES };
+  window.Signals = { evaluate, score, setMarket, addPrices, undecided, companyNet, families, familyKeys, findCouples, pledgeFamilies, RULES };
 })();
