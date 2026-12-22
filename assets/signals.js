@@ -137,6 +137,23 @@
     return Object.values(fam);
   }
 
+  // 加碼達一成：淨買進 ≥ 買進前持股的 10%，而且至少 10 張；全公司合計也要淨買 ≥ 1 張
+  // 門檻用 5 年資料驗證過（2026/12/22），要改的話要重新驗證
+  const ADD_RATIO = 0.1, ADD_SHARES = 10000, NET_BUY_SHARES = 1000;
+  // 符合的家族 [{ name, bought: 自有股數(集中) 淨買, prev: 上月持股 }]，買進比例高的在前；上月沒有持股的算不出比例，不列
+  function bigAdders(r) {
+    if (Object.values(families(r)).reduce((a, b) => a + b, 0) < NET_BUY_SHARES) return [];
+    const fam = {};
+    for (const { p, key } of members(r)) {
+      const f = fam[key] = fam[key] || { name: key.startsWith("人:") ? key.slice(2) : "", bought: 0, prev: 0 };
+      f.bought += ((p.inc && p.inc[0]) || 0) - ((p.dec && p.dec[0]) || 0);
+      f.prev += (p.before && p.before[1]) || 0;
+    }
+    return Object.values(fam)
+      .filter((f) => f.bought >= ADD_SHARES && f.prev > 0 && f.bought / f.prev >= ADD_RATIO)
+      .sort((a, b) => b.bought / b.prev - a.bought / a.prev);
+  }
+
   const lots = (n) => (n >= 10000 ? fmt(Math.round(n / 1000)) : String(Math.round(n / 100) / 10));   // 股 → 張
 
   // 申報表沒有的資料：當月均價、已發行股數（data/market.json，由 crawler/market.py 產生）
@@ -229,6 +246,16 @@
         const pct = s.ratio === null ? "缺已發行股數，無法算比例"
           : `占已發行股數 ${(s.ratio * 100).toFixed(s.ratio < 0.001 ? 4 : 2)}%${s.byRatio ? "，> 0.03%" : ""}`;
         return `全公司淨賣 ${lots(s.sold)} 張，${wan}，${pct}`;
+      },
+    },
+    {
+      id: "add_10pct", name: "加碼達一成", side: "bull", strength: "weak",
+      // 任一家族：本月自有股數(集中) 淨買 ≥ 上月持股的 10%，且 ≥ 10 張；全公司合計也是淨買（≥ 1 張）
+      check(r) {
+        const hits = bigAdders(r);
+        if (!hits.length) return null;
+        return hits.map((f) => `${f.name || "（未具名）"}家族買進 ${lots(f.bought)} 張，是原持股 ${lots(f.prev)} 張的 ${fmt(Math.round((f.bought / f.prev) * 1000) / 10)}%`).join("；")
+          + (r.rest ? "" : "（舊資料：未含本月沒異動的家族成員）");
       },
     },
   ];

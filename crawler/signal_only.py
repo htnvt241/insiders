@@ -1,5 +1,5 @@
 """
-產生 data/signal_only/YYYMM.json：不符合條件01～04、但有空方信號（例如只賣不買）的公司，總表會一起列出
+產生 data/signal_only/YYYMM.json：不符合條件01～04、但有多空信號（例如只賣不買）的公司，總表會一起列出
 
   { "records": [格式同 data/records，conditions 是空的],
     "undecided": ["2330 台積電", ...] }     # 淨賣出，但缺均價或股數，無法判斷「大額淨賣出」
@@ -45,13 +45,13 @@ def main():
         res = json.loads(subprocess.run(["node", str(Path(__file__).with_name("run_signals.js"))],
                                         input=json.dumps({"market": market, "records": cands}),
                                         capture_output=True, text=True, encoding="utf-8", check=True).stdout)
-        hits = [r for r, x in zip(cands, res) if any(s["side"] == "bear" for s in x["signals"])]
+        hits = [r for r, x in zip(cands, res) if x["signals"]]
         undecided = [f"{r['co_id']} {r['co_name']}" for r, x in zip(cands, res) if x["undecided"] and r not in hits]
         text = json.dumps({"records": hits, "undecided": undecided}, ensure_ascii=False, indent=1)
         out = OUT_DIR / path.name
         if not out.exists() or out.read_text(encoding="utf-8") != text:
             out.write_text(text, encoding="utf-8")
-        print(f"{path.stem}：總表 {len(listed)} 家，另有空方信號 {len(hits)} 家，缺資料無法判斷 {len(undecided)} 家")
+        print(f"{path.stem}：總表 {len(listed)} 家，另有信號 {len(hits)} 家，缺資料無法判斷 {len(undecided)} 家")
 
 
 if __name__ == "__main__":
