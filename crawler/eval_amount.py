@@ -23,7 +23,9 @@ import vol_list as V  # noqa: E402
 from companies import fetch_companies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-MONTHS = [(2026, m) for m in range(6, 12)]
+import os
+QUICK = os.environ.get("QUICK") == "1"     # 只算 11 月、印出完整名單、不抓申報表
+MONTHS = [(2026, 11)] if QUICK else [(2026, m) for m in range(6, 12)]
 THRESHOLDS = [500, 1000, 2000, 3000, 5000, 10000]   # 萬元
 MAIN = 2000
 
@@ -147,7 +149,7 @@ def mops_added(codes: set[str]) -> dict:
 def main():
     comp = {c[0]: c for c in fetch_companies()}
     fin = {k for k, c in comp.items() if "金融" in c[3]}
-    days = load_days(date(2026, 3, 1), date(2026, 11, 30))
+    days = load_days(date(2026, 9, 1) if QUICK else date(2026, 3, 1), date(2026, 11, 30))
     print(f"交易日 {len(days)} 天，公司 {len(comp)}（金融保險 {len(fin)}）")
     out = {"months": {}}
     prev = {}
@@ -186,6 +188,13 @@ def main():
             print("剔除：", json.dumps(out["nov"]["removed"][:40], ensure_ascii=False))
             nov_added_nonfin = set(added) - fin
             nov_removed_nonfin = set(removed) - fin
+            for t in THRESHOLDS:
+                lst = sorted(c for c, s in st.items() if s["min_ma10_amt"] >= t)
+                print(f"LIST {t} " + ",".join(lst))
+            print("LIST cur " + ",".join(sorted(cur)))
+            print("LIST fin " + ",".join(sorted(fin)))
+    if QUICK:
+        return
     out["mops_added"] = mops_added(nov_added_nonfin)
     print("新增公司 115/11 申報表：", json.dumps(out["mops_added"], ensure_ascii=False))
     out["removed_nonfin"] = sorted(nov_removed_nonfin)

@@ -18,6 +18,7 @@ jobs:
       - name: 評估
         env:
           PYTHONUTF8: "1"
+          QUICK: "1"
         run: python crawler/eval_amount.py
       - uses: actions/upload-artifact@v4
         if: always()
