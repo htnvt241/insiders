@@ -1,0 +1,26 @@
+# 暫時：評估成交金額條件（crawler/eval_amount.py），只在開發分支推送時執行，不存檔；評估完會刪掉
+name: eval-amount
+on:
+  push:
+    branches: [claude/project-thread-p7gl0w]
+    paths: [crawler/eval_amount.py, .github/workflows/eval-amount.yml]
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 評估
+        env:
+          PYTHONUTF8: "1"
+        run: python crawler/eval_amount.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-amount
+          path: eval_amount.json
