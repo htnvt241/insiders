@@ -1,0 +1,45 @@
+# 暫時：重抓 eval-daily 失敗的區段（重試更多次、一次只跑一段），評估完會刪掉
+name: eval-daily-retry
+on:
+  push:
+    branches: [claude/project-thread-p7gl0w]
+    paths: [.github/workflows/eval-daily-retry.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        span:
+          - "2023-10-01 2024-03-31"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓資料
+        env:
+          PYTHONUTF8: "1"
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import sys, time
+          sys.path.insert(0, "crawler")
+          import vol_list as V
+          orig = V.get_json
+          def patient(url):
+              for k in range(6):
+                  try:
+                      return orig(url)
+                  except V.DataError as e:
+                      print(f"    多次失敗，等 {120 * (k + 1)} 秒再試：{e}")
+                      time.sleep(120 * (k + 1))
+              return orig(url)
+          V.get_json = patient
+          import eval_daily
+          sys.argv = ["eval_daily.py", *"${{ matrix.span }}".split()]
+          eval_daily.main()
