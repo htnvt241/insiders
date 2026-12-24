@@ -277,6 +277,7 @@ table.note-box textarea:focus { outline: 2px solid var(--accent); outline-offset
 .ic-svg .bear-weak rect { fill: var(--sig-bear-weak-bg); } .ic-svg .bear-weak text { fill: var(--sig-bear-weak-text); }
 .ic-svg .ic-toggle { cursor: pointer; } .ic-svg .ic-toggle path { fill: var(--link); } .ic-svg .ic-toggle text { fill: var(--link); }
 .ic-tipsig { margin-top: 4px; }
+.ic-tip > :not(.ic-tipsig) + .ic-tipsig { border-top: 1px dashed var(--muted); margin-top: 7px; padding-top: 7px; }   /* 買賣資料和多空信號之間的間隔線 */
 .ic-tip {
   position: absolute; z-index: 5; min-width: 230px; max-width: 340px; padding: 8px 10px;
   background: var(--tip-bg); color: var(--text); border: 1px solid var(--tip-border); border-radius: 4px; box-shadow: 0 3px 10px rgba(0,0,0,.25);
