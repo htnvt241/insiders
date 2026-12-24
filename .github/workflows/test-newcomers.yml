@@ -1,33 +1,10 @@
-# 暫時（第 2 次）：測試新名單與新進公司補抓（不存檔），合併前會刪掉
+# 暫時（第 3 次，只測補抓與信號）：測試新名單與新進公司補抓（不存檔），合併前會刪掉
 name: test-newcomers
 on:
   push:
     branches: [claude/project-thread-p7gl0w]
     paths: [.github/workflows/test-newcomers.yml]
 jobs:
-  t:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - name: 名單
-        env: { PYTHONUTF8: "1", OUT: new.csv }
-        run: |
-          python crawler/vol_list.py 202611
-          python - <<'PY'
-          import csv
-          old={r[0] for r in list(csv.reader(open('vol_condition.csv',encoding='cp950')))[1:]}
-          new=list(csv.reader(open('new.csv',encoding='cp950')))
-          print(new[0]); print(new[1:4])
-          codes={r[0] for r in new[1:]}
-          print('rows',len(codes),'added',len(codes-old),'removed',len(old-codes))
-          PY
-          cp new.csv vol_condition.csv
-      - name: 缺口
-        env: { PYTHONUTF8: "1" }
-        run: python crawler/newcomers.py --dry-run | head -3
   n:
     runs-on: ubuntu-latest
     timeout-minutes: 90

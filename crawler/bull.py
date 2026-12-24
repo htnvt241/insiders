@@ -215,6 +215,7 @@ def main() -> int:
             continue
         # 剛加入成交量名單的公司：先用 stock_data.py 替名單外公司算好的同一套數字（data/stock/代號.json）
         prev = row.get(co) or stock_bull(co, roc_key(i)) or [None] * 4
+        row[co] = list(prev)
         if i in fresh or None in prev[:3]:
             new = [revenue.growth(co, i, 3), revenue.growth(co, i, 12), revenue.new_high(co, i)]
             row[co] = [n if n is not None else p for n, p in zip(new, prev)] + [prev[3]]
