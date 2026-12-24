@@ -8,9 +8,6 @@ name: stock-data
 
 on:
   workflow_dispatch:
-  push:                           # 暫時：在分支上產生第一批資料，合併前移除
-    branches: [claude/project-thread-q7bqfn]
-    paths: [crawler/stock_data.py]
   schedule:
     - cron: "23 18 1-19 * *"        # 台灣時間每月 2～20 日 02:23（上月月底股數、陸續公布的月營收）
 
