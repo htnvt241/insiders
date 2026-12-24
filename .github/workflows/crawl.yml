@@ -5,8 +5,13 @@
 #   2. GitHub 內建排程（schedule）—— 備案，GitHub 常延遲數小時
 #   3. 在 GitHub 網頁 Actions 頁面手動按「Run workflow」
 #
-# 只在每月 1~18 日的台灣時間 11:00、20:00 執行。
-# GitHub 排程用 UTC 時間：台灣 11:00 = UTC 03:00，台灣 20:00 = UTC 12:00。
+# 只在每月 1~18 日的台灣時間 11:00、15:00、20:00 執行。
+# GitHub 排程用 UTC 時間：台灣 11:00 = UTC 03:00，15:00 = UTC 07:00，20:00 = UTC 12:00。
+# 改時間要改兩個地方：這裡的 schedule，和 cron-job.org 上的排程（準時的是後者）。
+#
+# 分成兩個工作，讓內部人申報永遠優先：
+#   crawl  ：抓申報、存檔，總表馬上看得到
+#   charts ：之後才算圖表和信號（最多約 1 小時）；還沒跑完也不會擋住下一次的 crawl
 
 name: crawl
 
@@ -23,18 +28,19 @@ on:
         default: ""
   schedule:
     - cron: "0 3 1-18 * *"
+    - cron: "0 7 1-18 * *"
     - cron: "0 12 1-18 * *"
 
 permissions:
   contents: write
 
-# 同一時間只跑一個；cron-job.org 與 GitHub 排程同時觸發時，後來的會排隊等前一個結束
-concurrency:
-  group: crawl
-  cancel-in-progress: false
-
 jobs:
   crawl:
+    # 抓申報同一時間只跑一個；cron-job.org 與 GitHub 排程同時觸發時，後來的會排隊等前一個結束
+    # 排隊設在個別工作上（不是整個 workflow），下一次的 crawl 才不用等上一次的 charts
+    concurrency:
+      group: crawl
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -67,13 +73,35 @@ jobs:
           git add data
           if git diff --cached --quiet; then
             echo "沒有新資料"
-          else
-            git commit -m "更新資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
-            git pull --rebase
-            git push
+            exit 0
           fi
+          git commit -m "更新資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+          # 另一次執行的 charts 可能剛好也在存檔：改的是不同檔案，重新拉一次再推就好
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
 
-      # 「股價 vs 內部人買賣圖」背景預先計算：替總表裡的公司預先抓好 3 年資料（data/history）
+  charts:
+    needs: crawl
+    # 和 history.yml 共用同一組，避免同時改 data/history
+    concurrency:
+      group: charts
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # 抓 main 的最新版本，才會包含上面 crawl 剛存的申報
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 「股價 vs 內部人買賣圖」背景預先計算：替總表裡的公司預先抓好 5 年資料（data/history）
       # 每次最多 60 分鐘，沒做完的下次接著做；失敗不影響上面已存好的爬蟲結果
       - name: 預先計算圖表資料
         continue-on-error: true
@@ -99,14 +127,20 @@ jobs:
 
       - name: 存回圖表資料
         run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
           git add data/history data/market.json data/bull.json data/signal_only data/chart_signals
           if git diff --cached --quiet; then
             echo "圖表資料沒有變動"
-          else
-            git commit -m "更新圖表資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
-            git pull --rebase
-            git push
+            exit 0
           fi
+          git commit -m "更新圖表資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+          # 下一次執行的 crawl 可能剛好也在存檔：改的是不同檔案，重新拉一次再推就好
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
 
       - name: 信號資料更新失敗時通知
         if: steps.market.outcome == 'failure'
