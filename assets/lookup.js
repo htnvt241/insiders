@@ -7,6 +7,7 @@
   const LK_KEY = "insiders_lookup_";       // 查詢結果暫存在瀏覽器，供「網頁整理資料」頁讀取
   // 整理規則版本放在 parser.js（InsiderParser.RULE_VER），圖表也共用
   const RULE_VER = window.InsiderParser.RULE_VER;
+  const MAX_MONTHS = 24;                   // 指定年月區間最長幾個月
   let companies = null, selected = null, runId = 0;
 
   const pad = (n) => String(n).padStart(2, "0");
@@ -84,11 +85,25 @@
     const [fy, fm] = f.split("-").map(Number), [ty, tm] = t.split("-").map(Number);
     const months = (ty - fy) * 12 + (tm - fm) + 1;
     if (months < 1) throw new Error("起始年月不可晚於結束年月");
-    if (months > 12) throw new Error(`區間最長 12 個月（目前選了 ${months} 個月）`);
+    if (months > MAX_MONTHS) throw new Error(`區間最長 ${MAX_MONTHS / 12} 年（${MAX_MONTHS} 個月），目前選了 ${months} 個月`);
     if (ty * 12 + tm > now.getFullYear() * 12 + now.getMonth() + 1) throw new Error("結束年月不可超過本月");
     if (fy < 2013) throw new Error("觀測站只提供 102 年（2013 年）以後的資料");
     const end = new Date(ty, tm, 0);                       // 當月最後一天
     return { s: roc(new Date(fy, fm - 1, 1)), e: roc(end > now ? now : end) };
+  }
+
+  // 查公告清單：觀測站一次最多查約 1 年，超過就分段（每段 12 個月）依序查再合併；任何一段失敗就算整個查詢失敗
+  async function searchAll(code, range, alive) {
+    const [sy, sm] = range.s.split("/").map(Number);
+    const data = [];
+    for (let i = 0; ; i += 12) {
+      const s = roc(new Date(sy + 1911, sm - 1 + i, 1));
+      if (s > range.e || !alive()) return data;
+      if (i) await new Promise((r) => setTimeout(r, 400));   // 放慢速度，避免觀測站封鎖
+      const segEnd = roc(new Date(sy + 1911, sm - 1 + i + 12, 0));
+      const j = await workerGet(`/search?co=${encodeURIComponent(code)}&s=${s}&e=${segEnd < range.e ? segEnd : range.e}`);
+      data.push(...(j.data || []));
+    }
   }
 
   async function workerGet(path) {
@@ -151,7 +166,7 @@
     try {
       msg(`查詢 ${code} ${co ? co[1] : ""} 在 ${range.s} ～ ${range.e} 的公告…`);
       // 問觀測站「有哪些公告」要 2～5 秒，所以同時先讀之前存過的結果（GitHub 私人倉庫＋這台裝置）
-      const searching = workerGet(`/search?co=${encodeURIComponent(code)}&s=${range.s}&e=${range.e}`);
+      const searching = searchAll(code, range, alive);
       searching.catch(() => {});
       const saved = await Store.loadLookup(code).catch(() => ({}));
       for (const r of Object.values(saved)) if (r) r.summary = InsiderParser.buySummary(r.summary);   // 以前存的可能還有 (5)
@@ -166,9 +181,9 @@
         setRecords([...preview]);
         msg(`先顯示已存的 ${preview.length} 個月份，同時向觀測站確認有沒有新公告或更正…`);
       }
-      const j = await searching;
+      const found = await searching;
       if (!alive()) return;
-      const rows = (j.data || []).filter((r) => (r.AN_NAME || "").includes("內部人持股異動"));
+      const rows = found.filter((r) => (r.AN_NAME || "").includes("內部人持股異動"));
       if (!rows.length) { setRecords([]); msg(`${code} ${co ? co[1] : ""} 在這段期間沒有內部人持股異動公告`, "ok"); return; }
 
       // 同一資料月份只保留最新一筆公告
