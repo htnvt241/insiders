@@ -143,6 +143,7 @@
       window.App.loadMarket(),
       fetch(`data/history/${encodeURIComponent(code)}.json`).then((r) => (r.ok ? r.json() : null))
         .then((h) => { if (h) Signals.addPrices(code, h.prices); }).catch(() => {}),
+      window.InsiderChart.loadSignals(code),               // 過去各月的已發行股數；名單外公司的營收與跌幅
     ]);
 
     const results = [];

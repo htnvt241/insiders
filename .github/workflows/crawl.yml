@@ -111,7 +111,7 @@ jobs:
 
       # 信號要用的當月均價、已發行股數、月營收（讀公開倉庫 tw-stock-data）與股價跌幅；均價取自上一步的 data/history，所以要排在後面
       # 失敗時舊資料保留；先把其他結果存好，最後一步才讓這次執行顯示失敗（GitHub 寄信通知）
-      - name: 更新均價、股數、營收、跌幅與只有信號的公司
+      - name: 更新均價、股數、營收、跌幅與多空信號
         id: market
         continue-on-error: true
         env:
@@ -122,13 +122,14 @@ jobs:
           python crawler/market.py || ok=1
           python crawler/bull.py || ok=1
           python crawler/signal_only.py || ok=1
+          python crawler/chart_signals.py || ok=1
           exit $ok
 
       - name: 存回圖表資料
         run: |
           git config user.name "insiders-bot"
           git config user.email "insiders-bot@users.noreply.github.com"
-          git add data/history data/market.json data/bull.json data/signal_only
+          git add data/history data/market.json data/bull.json data/signal_only data/chart_signals
           if git diff --cached --quiet; then
             echo "圖表資料沒有變動"
             exit 0
@@ -144,5 +145,5 @@ jobs:
       - name: 信號資料更新失敗時通知
         if: steps.market.outcome == 'failure'
         run: |
-          echo "market.py、bull.py 或 signal_only.py 失敗，原因見上面「更新均價、股數、營收、跌幅與只有信號的公司」；失敗的部分網站沿用舊資料"
+          echo "market.py、bull.py、signal_only.py 或 chart_signals.py 失敗，原因見上面「更新均價、股數、營收、跌幅與多空信號」；失敗的部分網站沿用舊資料"
           exit 1
