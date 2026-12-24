@@ -15,9 +15,9 @@ on:
 permissions:
   contents: write
 
-# 和爬蟲共用同一組，避免同時改 data/history
+# 和 crawl.yml 的 charts 工作共用同一組，避免同時改 data/history；不會擋住爬蟲抓申報
 concurrency:
-  group: crawl
+  group: charts
   cancel-in-progress: false
 
 jobs:
