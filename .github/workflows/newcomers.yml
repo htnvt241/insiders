@@ -1,0 +1,101 @@
+# 成交量名單新進公司補抓（crawler/newcomers.py）：名單換新後，把新加入公司的近 5 年申報表補齊
+#
+# 平常不用按：vol-list 每月更新名單、名單有變動時會自動觸發這裡；每月 8 日另外檢查一次（漏掉的會補）。
+# 做法：先找出名單上「還沒抓過」的公司，一家一家向觀測站補抓。每段最多約 4 小時，沒做完會自動接下一段。
+# 全部補完後自動觸發 history（重算圖表、均價、多空信號），總表、圖表、信號就會出現這些公司。
+#
+# 不擋每日爬蟲：
+#   - 每月 1～18 日爬蟲時段（11:00、15:00、20:00 前後）自動暫停，不和爬蟲同時向觀測站查詢
+#   - 和爬蟲用不同的排隊群組；只有最後寫 data/ 的幾秒會碰到總表的檔案（也避開爬蟲時段），推不上去就重拉最新的 main 再合併一次
+# 和 backfill.yml 共用排隊群組（兩個都寫 archive/）。
+
+name: newcomers
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 7 * *"        # 台灣時間每月 8 日 02:00
+
+permissions:
+  contents: write
+  actions: write      # 自動觸發下一段、history 用
+
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+
+jobs:
+  newcomers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      # 一定要抓 main 的最新版本（見 crawl.yml 說明）
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 補抓
+        env:
+          PYTHONUTF8: "1"
+        run: python crawler/newcomers.py --minutes 240 --pending "$RUNNER_TEMP/pending.json"
+
+      - name: 存回 archive
+        if: always()
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          git add archive
+          if git diff --cached --quiet; then
+            echo "archive 沒有變動"
+            exit 0
+          fi
+          git commit -m "補抓新進名單公司 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+          # archive/ 只有這裡和 backfill 會改（同一個排隊群組），重新拉一次再推就好
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+
+      # 總表月份（data/filings、data/records）：每次都在最新的 main 上合併，不會蓋掉爬蟲剛存的申報
+      - name: 寫進總表
+        if: always()
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          [ -f "$RUNNER_TEMP/pending.json" ] || { echo "沒有要寫進總表的申報"; exit 0; }
+          python crawler/newcomers.py --wait      # 爬蟲時段（最多約 1.5 小時）先等，避免和爬蟲同時存 data/
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python crawler/newcomers.py --merge "$RUNNER_TEMP/pending.json"
+            git add data/filings data/records
+            if git diff --cached --quiet; then
+              echo "總表沒有變動"
+              exit 0
+            fi
+            git commit -q -m "總表加入新進名單公司 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+            git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+
+      - name: 接下一段、更新圖表
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 總表月份補完、或全部補完時：觸發 history 重算圖表、均價與多空信號（和爬蟲的 charts 同一個排隊群組）
+          if [ -f .newcomers_charts ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/history.yml/dispatches" -f ref=main
+            echo "已觸發 history 重算圖表與多空信號"
+          fi
+          if [ -f .newcomers_next ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/newcomers.yml/dispatches" -f ref=main
+            echo "還沒補完，已觸發下一段"
+          else
+            echo "這次沒有要接續的"
+          fi

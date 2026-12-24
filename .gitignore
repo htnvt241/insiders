@@ -3,3 +3,6 @@ __pycache__/
 .claude/
 _test/
 .backfill_next
+.newcomers_next
+.newcomers_pending.json
+.newcomers_charts

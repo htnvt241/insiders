@@ -150,6 +150,35 @@ def to_announcement(r: dict, market: str) -> dict | None:
 
 
 # ── 主流程 ─────────────────────────────────────────────────────────────
+def save_result(month_file, a: dict, result: dict) -> bool:
+    """把一份申報表的分析結果寫進 data/filings 與 data/records（month_file(資料夾, 公告年月) 回傳該月的 list）。
+    符合條件01～04 回傳 True。crawler/newcomers.py 補抓新進名單公司時也用這裡，格式才會一致。"""
+    rid = f"{a['co_id']}-{a['data_year']}{a['data_month']:02d}"
+    mk = month_key(a["announce_time"])
+    src = detail_url(a["co_id"], a["data_year"], a["data_month"])
+    # 完整申報表：每一份都存（同一家公司同一資料月份只留最新一份）
+    filings = month_file(FILING_DIR, mk)
+    filings[:] = [f for f in filings if f["id"] != rid]
+    filings.append({"id": rid, **a, "rows": result["rows"], "src_url": src})
+    # 移除同一家公司同一資料月份的舊紀錄（更正公告會取代舊的）
+    recs = month_file(RECORD_DIR, mk)
+    recs[:] = [r for r in recs if r["id"] != rid]
+    if not result["conditions"]:
+        return False
+    recs.append({
+        "id": rid,
+        **a,
+        "net": {str(k): v for k, v in result["net"].items()},
+        "conditions": result["conditions"],
+        "summary": result["summary"],
+        "tidy": [{"label": p["label"], "before": p["before"], "inc": p["inc"],
+                  "dec": p["dec"], "after": p["after"]} for p in result["tidy"]],
+        "rest": result["rest"],
+        "src_url": src,
+    })
+    return True
+
+
 def month_key(announce_time: str) -> str:
     """'115/12/03 16:58:10' → '11512'"""
     y, mth = announce_time.split("/")[:2]
@@ -215,9 +244,6 @@ def crawl(start: date, end: date, last_times: dict | None):
             files[(folder, mk)] = load_json(folder / f"{mk}.json", [])
         return files[(folder, mk)]
 
-    def month_records(mk: str) -> list:
-        return month_file(RECORD_DIR, mk)
-
     def flush():
         for (folder, mk), recs in files.items():
             recs.sort(key=lambda r: roc_dt(r["announce_time"]), reverse=True)
@@ -226,35 +252,15 @@ def crawl(start: date, end: date, last_times: dict | None):
     def process(a: dict, label: str) -> bool:
         """抓一筆明細並更新紀錄；成功回傳 True。"""
         nonlocal matched
-        rid = f"{a['co_id']}-{a['data_year']}{a['data_month']:02d}"
         print(f"{label} {a['co_id']} {a['co_name']} {a['announce_time']}", end="", flush=True)
         try:
             result = analyze(fetch_detail_html(a["co_id"], a["data_year"], a["data_month"]))
         except Exception as e:
             print(f" → 失敗（{e}）")
             return False
-        # 完整申報表：每一份都存（同一家公司同一資料月份只留最新一份）
-        filings = month_file(FILING_DIR, month_key(a["announce_time"]))
-        filings[:] = [f for f in filings if f["id"] != rid]
-        filings.append({"id": rid, **a, "rows": result["rows"],
-                        "src_url": detail_url(a["co_id"], a["data_year"], a["data_month"])})
-        # 移除同一家公司同一資料月份的舊紀錄（更正公告會取代舊的）
-        recs = month_records(month_key(a["announce_time"]))
-        recs[:] = [r for r in recs if r["id"] != rid]
-        if result["conditions"]:
+        if save_result(month_file, a, result):
             matched += 1
             print(f" → ★ {result['conditions']} {result['summary']}")
-            month_records(month_key(a["announce_time"])).append({
-                "id": rid,
-                **a,
-                "net": {str(k): v for k, v in result["net"].items()},
-                "conditions": result["conditions"],
-                "summary": result["summary"],
-                "tidy": [{"label": p["label"], "before": p["before"], "inc": p["inc"],
-                          "dec": p["dec"], "after": p["after"]} for p in result["tidy"]],
-                "rest": result["rest"],
-                "src_url": detail_url(a["co_id"], a["data_year"], a["data_month"]),
-            })
         else:
             print(" → 不符合")
         return True
