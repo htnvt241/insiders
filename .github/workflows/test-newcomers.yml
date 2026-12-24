@@ -1,4 +1,4 @@
-# 暫時：測試新名單與新進公司補抓（不存檔），合併前會刪掉
+# 暫時（第 2 次）：測試新名單與新進公司補抓（不存檔），合併前會刪掉
 name: test-newcomers
 on:
   push:
@@ -28,6 +28,18 @@ jobs:
       - name: 缺口
         env: { PYTHONUTF8: "1" }
         run: python crawler/newcomers.py --dry-run | head -3
+  n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 名單加兩家
+        run: printf '3008,x,O\r\n2383,x,O\r\n' >> vol_condition.csv
+      - name: 缺口
+        env: { PYTHONUTF8: "1" }
+        run: python crawler/newcomers.py --dry-run | head -5
       - name: 補抓兩家
         env: { PYTHONUTF8: "1" }
         run: |

@@ -46,15 +46,17 @@ class DataError(RuntimeError):
 
 
 def get_json(url: str) -> dict:
-    for attempt in range(5):
+    # 櫃買中心偶爾會連續幾分鐘回 522（伺服器逾時），所以重試等久一點（最多約 12 分鐘）
+    for attempt in range(8):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             return json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
         except Exception as ex:  # noqa: BLE001
-            if attempt == 4:
+            if attempt == 7:
                 raise DataError(f"讀取失敗：{url}（{ex}）") from ex
-            print(f"    讀取失敗（{ex}），{15 * (attempt + 1)} 秒後重試")
-            time.sleep(15 * (attempt + 1))
+            wait = min(30 * (attempt + 1), 150)
+            print(f"    讀取失敗（{ex}），{wait} 秒後重試")
+            time.sleep(wait)
     return {}
 
 
