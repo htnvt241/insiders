@@ -4,6 +4,7 @@
 //   畫面一次顯示 3 年（37 個月），下方有縮圖，拖動藍色方框可以左右移動
 // 資料：
 //   月股價 → FinMind 一次抓完（失敗時改逐月問證交所／櫃買中心）；已結束的月份存到私人倉庫 price/代號.json
+//   多空信號 → data/chart_signals/代號.json（爬蟲有申報表的公司，已預先算好）；其他公司用查到的申報表當場判斷（data/stock/代號.json 提供營收、跌幅、股數）
 //   內部人 → 先用 data/history/代號.json（爬蟲存好的申報表預先算好）；標 source: "local" 且爬蟲最近有跑過，
 //           就完全不問觀測站。其他情況才向觀測站查公告與明細（透過 Worker），和個股查詢共用私人倉庫 lookup/代號.json
 // 張數只算「自有股數(集中)」＋「私募股數」；金額 = 張數 × 當月均價（估算）
@@ -203,6 +204,23 @@
     } catch (e) { return false; }
   }
 
+  // 各月多空信號要的資料，圖表和個股查詢共用。回傳 data/chart_signals/代號.json（爬蟲有申報表的公司），沒有就是 null
+  // 申報表不齊全、或不在名單上的公司，另外讀 data/stock/代號.json，才能當場判斷和營收有關的信號
+  async function loadSignals(code) {
+    const get = (dir) => fetch(`data/${dir}/${encodeURIComponent(code)}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const sig = await get("chart_signals");
+    if (sig) window.Signals.addStock(code, sig);
+    if (!sig || !sig.full) {
+      const stock = await get("stock");
+      if (stock) window.Signals.addStock(code, stock);
+    }
+    return sig;
+  }
+  // 當場判斷「大額淨賣出」要用的當月均價
+  function givePrices(st) {
+    window.Signals.addPrices(st.code, Object.fromEntries(Object.entries(st.prices).map(([k, p]) => [k, { a: p.avg }])));
+  }
+
   function mergeHistory(st, h) {
     if (!h) return;
     if (h.rule_ver === RULE_VER) {
@@ -234,7 +252,7 @@
     const isOtc = /櫃|otc/i.test(opts.market || "");
     const st = {
       code: opts.code, name: opts.name || "", start, end, now: nowIdx(),
-      prices: {}, recs: {}, ann: null, msg: "載入中…", msgCls: "",
+      prices: {}, recs: {}, ann: null, sig: null, histAnn: {}, msg: "載入中…", msgCls: "",
     };
     el.hidden = false;
     el.classList.add("ic-box");
@@ -242,17 +260,22 @@
     redraw();
 
     // 1. 先讀之前存過的（私人倉庫＋這台裝置）和背景預先算好的（data/history），有資料就先畫出來
-    const [saved, prices, hist, fresh] = await Promise.all([
+    const [saved, prices, hist, fresh, sig] = await Promise.all([
       Store.loadLookup(opts.code).catch(() => ({})),
       Store.loadPrices(opts.code).catch(() => ({})),
       loadHistory(opts.code),
       crawlFresh(),
+      loadSignals(opts.code),
     ]);
     if (!alive()) return;
     st.recs = saved; st.prices = prices;
     mergeHistory(st, hist);
+    st.sig = sig;
+    if (hist && hist.rule_ver === RULE_VER) for (const [k, v] of Object.entries(hist.months || {})) st.histAnn[k] = v.a;
+    givePrices(st);
     // 爬蟲每次都會抓這家公司的申報表，而且最近有跑過 → 內部人資料已是最新，不用再問觀測站
-    const localOk = !!(hist && hist.source === "local" && hist.rule_ver === RULE_VER && fresh);
+    // （剛加入成交量名單的公司只有最近幾個月的申報表，sig.full 是 false，較早的月份仍要向觀測站查）
+    const localOk = !!(hist && hist.source === "local" && hist.rule_ver === RULE_VER && fresh && !(sig && !sig.full));
     if (localOk) {
       st.ann = new Map(Object.entries(hist.months || {}).map(([k, v]) => [k, { announce_time: v.a }]));
     }
@@ -328,6 +351,7 @@
       }
     } finally {
       st.priceMsg = "";
+      givePrices(st);
       if (Object.keys(fresh).length) Store.savePrices(st.code, st.name, fresh).catch(() => {});
     }
     redraw();
@@ -400,6 +424,51 @@
   let W = 1000, X0 = 70, X1 = 905;
   const Y = { legend: 22, boxTop: 34, boxH: 46, pTop: 100, pBot: 300, bBoxTop: 312, bTop: 384, bBot: 470, xLab: 494, yLab: 516 };
   const H = 524;
+  const ROW = 21, BARS = 86, BARS_MIN = 56, PRICE_MIN = 200;   // 信號每列高度；柱圖高度（空間不夠時縮小）；股價區希望保留的高度
+  const BARS_KEY = "insiders_chart_bars";                // 買賣柱圖收合與否，記在這台裝置
+  const barsOpen = () => { try { return localStorage.getItem(BARS_KEY) !== "0"; } catch (e) { return true; } };
+  // 圖上只寫第一個字；兩個「質押」信號首字相同，快速上升加箭頭；缺資料而無法判斷的寫「？」
+  const sigChar = (g) => (g.id === "pledge_jump" ? "質↑" : g.name[0]);
+  const LACK = {
+    big_net_sell: "缺當月均價或已發行股數，無法判斷「大額淨賣出」",
+    revenue: "月營收還沒公布或缺股價，無法判斷「逆勢買＋營收加速」「營收新高＋買進」",
+  };
+  // 某個月的多空信號 { list: [{ id, name, side, strength, why }], lack: [無法判斷的說明], fail: 信號資料讀不到 }
+  //   ・爬蟲有申報表的月份：用預先算好的 data/chart_signals（預先計算的圖表資料沒有持股與質押，網頁無法自己算）
+  //   ・其他（向觀測站查來的完整申報表）：當場用總表同一套規則判斷
+  function monthSignals(st, k, rec) {
+    const none = { list: [], lack: [] };
+    if (!rec) return none;
+    const h = st.histAnn[k];
+    if (rec._hist || (st.sig && h && rec.announce_time <= h)) {
+      if (!st.sig) return { ...none, fail: true };
+      const list = (st.sig.months[k] || []).map(([id, why]) => ({ ...window.Signals.RULES.find((r) => r.id === id), why })).filter((g) => g.name);
+      return { list, lack: (st.sig.lack[k] || []).map((x) => LACK[x]) };
+    }
+    const r = { ...rec, co_id: st.code, data_year: +k.slice(0, -2), data_month: +k.slice(-2) };
+    const lack = [];
+    if (window.Signals.undecided(r)) lack.push(LACK.big_net_sell);
+    if (window.Signals.bullUndecided(r)) lack.push(LACK.revenue);
+    return { list: window.Signals.evaluate(r), lack };
+  }
+  // 圖上由下往上的順序：空方、多方、無法判斷
+  function sigTags(m) {
+    const by = (side) => m.sigs.list.filter((g) => g.side === side).map((g) => ({ cls: `${g.side}-${g.strength}`, t: sigChar(g) }));
+    return [...by("bear"), ...by("bull"), ...(m.sigs.lack.length ? [{ cls: "unknown", t: "？" }] : [])];
+  }
+  // 整張圖的總高度固定：信號列、柱圖、下方綠框要用的高度先扣掉，剩下的都給股價
+  function layout(vis, hasSellBox, open) {
+    const rows = Math.max(1, ...vis.map((m) => sigTags(m).length));
+    Y.sBot = 476; Y.sTop = Y.sBot - rows * ROW;
+    Y.bBot = Y.sTop - 7;
+    const gap = hasSellBox ? 12 + Y.boxH + (open ? 22 : 10) : open ? 30 : 24;
+    let bars = open ? BARS : 0;
+    const price = () => Y.bBot - bars - gap - Y.pTop;
+    if (open && price() < PRICE_MIN) bars = Math.max(BARS_MIN, bars - (PRICE_MIN - price()));
+    Y.bTop = Y.bBot - bars;
+    Y.pBot = Y.bTop - gap;
+    Y.bBoxTop = Y.pBot + 12;
+  }
   const FS = 15;                                         // 圖裡的字體大小（像素），要和 style.css 的 .ic-svg text 相同
   const MIN_SHARE = 0.05;                                // 淨額未達全圖最大淨額的 5% 就不畫框框
   // 估計文字寬度（中文字約 1 個字高、英數約 0.6 個字高），太寬時壓縮到框框寬度內
@@ -443,7 +512,7 @@
     const months = [];
     for (let i = st.start; i <= st.end; i++) {
       const k = rocKey(i), rec = st.recs[k], price = st.prices[wKey(i)] || null;
-      months.push({ i, k, rec, price, reported: !!rec, stat: rec ? monthStat(rec, price) : null });
+      months.push({ i, k, rec, price, reported: !!rec, stat: rec ? monthStat(rec, price) : null, sigs: monthSignals(st, k, rec) });
     }
     // 尚未申報：確認過公告清單後，仍然沒有資料的月份（還沒上市、也沒有任何申報的早期月份除外）
     const firstKnown = months.find((m) => m.reported || (m.price && m.price.close));
@@ -476,6 +545,10 @@
     const vStart = st.vEnd - span, n = span + 1, step = (X1 - X0) / (n - 1);
     const x = (i) => X0 + (i - vStart) * step;
     const vis = months.filter((m) => m.i >= vStart && m.i <= st.vEnd);
+    const showBars = barsOpen();
+    const nets = vis.filter((m) => m.stat && m.stat.net !== 0 && m.price && m.price.close);
+    const top1 = Math.max(1, ...nets.map((m) => Math.abs(m.stat.netAmt)));
+    layout(vis, nets.some((m) => m.stat.net < 0 && -m.stat.netAmt >= top1 * MIN_SHARE), showBars);
     // 股價座標
     const closes = vis.filter((m) => m.price && m.price.close).map((m) => m.price.close);
     let svg = "";
@@ -494,8 +567,8 @@
       }
       for (const r of runs) {
         const xa = x(r.from) - step / 2, xb = x(r.to) + step / 2, xc = (xa + xb) / 2;
-        svg += `<rect x="${xa}" y="${Y.pTop - 8}" width="${xb - xa}" height="${Y.bBot - Y.pTop + 8}" fill="${BAND}"/>`;
-        svg += `<text x="${xc}" y="${Y.bTop + 20}" class="ic-pend" text-anchor="middle">尚未</text><text x="${xc}" y="${Y.bTop + 40}" class="ic-pend" text-anchor="middle">申報</text>`;
+        svg += `<rect x="${xa}" y="${Y.pTop - 8}" width="${xb - xa}" height="${Y.sBot - Y.pTop + 8}" fill="${BAND}"/>`;
+        svg += `<text x="${xc}" y="${Y.pTop + 14}" class="ic-pend" text-anchor="middle">尚未</text><text x="${xc}" y="${Y.pTop + 34}" class="ic-pend" text-anchor="middle">申報</text>`;
       }
       // 格線與股價刻度
       for (const t of ticks) {
@@ -562,6 +635,7 @@
       svg += `<text x="${(X0 + X1) / 2}" y="${(Y.pTop + Y.pBot) / 2}" text-anchor="middle" class="ic-axis">這段期間抓不到股價資料</text>`;
     }
 
+    if (showBars) {
     // 下方柱子：每月買進（紅、往上）與賣出（綠、往下）金額
     const maxBuy = Math.max(0, ...vis.map((m) => (m.stat ? m.stat.buyAmt : 0)));
     const maxSell = Math.max(0, ...vis.map((m) => (m.stat ? m.stat.sellAmt : 0)));
@@ -586,6 +660,26 @@
     // 最大賣出金額標在柱子右邊（放下面會壓到月份數字）
     if (maxSellM) svg += `<text x="${x(maxSellM.i) + bw / 2 + 3}" y="${Math.min(y0 + maxSellM.stat.sellAmt * k, Y.bBot) - 2}" text-anchor="start" class="ic-bl" style="fill:${GREEN}">${fmtWan(maxSellM.stat.sellAmt)}</text>`;
     svg += `<text x="${X1 + step / 2 + 10}" y="${Y.bTop + 10}" class="ic-axis">買進 ↑</text><text x="${X1 + step / 2 + 10}" y="${Y.bBot}" class="ic-axis">賣出 ↓</text>`;
+    }
+    // 收合／展開買賣柱圖的三角形
+    const ty = showBars ? Y.bTop + 14 : Y.bBot - 4;
+    svg += `<g class="ic-toggle" role="button" tabindex="0" aria-expanded="${showBars}"><title>${showBars ? "收合" : "展開"}買賣金額柱圖</title>
+      <rect x="0" y="${ty - 16}" width="${X0 - step / 2 - 4}" height="22" fill="transparent"/>
+      <path d="${showBars ? `M4,${ty - 10}h12l-6,9z` : `M6,${ty - 12}v12l9,-6z`}"/><text x="20" y="${ty}">金額</text></g>`;
+
+    // 多空信號：每月一欄，由下往上疊
+    svg += `<rect x="${X0 - step / 2}" y="${Y.sTop - 3}" width="${X1 - X0 + step}" height="${Y.sBot - Y.sTop + 4}" class="ic-sigbg"/>`;
+    svg += `<text x="${X0 - step / 2 - 6}" y="${Y.sBot - 5}" text-anchor="end" class="ic-axis">信號</text>`;
+    let any = false;
+    for (const m of vis) {
+      sigTags(m).forEach((g, j) => {
+        any = true;
+        const w = Math.min(step - 3, g.t.length > 1 ? 29 : 23), y = Y.sBot - (j + 1) * ROW + 1;
+        svg += `<g class="ic-sig ${g.cls}"><rect x="${x(m.i) - w / 2}" y="${y}" width="${w}" height="${ROW - 2}" rx="4"/><text x="${x(m.i)}" y="${y + 14.5}" text-anchor="middle">${g.t}</text></g>`;
+      });
+    }
+    const failed = vis.some((m) => m.sigs.fail);
+    if (!any && !st.msg) svg += `<text x="${(X0 + X1) / 2}" y="${Y.sBot - 5}" text-anchor="middle" class="ic-pend">${failed ? "多空信號資料讀取失敗，請重新整理網頁再試" : "這段期間沒有多空信號"}</text>`;
 
     // 橫軸：月份與年份
     for (const m of vis) {
@@ -607,11 +701,11 @@
     for (const m of vis) {
       svg += `<rect class="ic-hit" data-i="${m.i}" x="${x(m.i) - step / 2}" y="${Y.pTop - 8}" width="${step}" height="${Y.yLab - Y.pTop + 8}" fill="transparent"/>`;
     }
-    svg += `<rect class="ic-hl" x="0" y="${Y.pTop - 8}" width="${step}" height="${Y.bBot - Y.pTop + 8}" fill="${HL}" visibility="hidden" pointer-events="none"/>`;
+    svg += `<rect class="ic-hl" x="0" y="${Y.pTop - 8}" width="${step}" height="${Y.sBot - Y.pTop + 8}" fill="${HL}" visibility="hidden" pointer-events="none"/>`;
 
     return svg;
     };
-    const plain = `白線是月底收盤價；紅點是內部人當月淨買、綠點是淨賣，圓越大金額越大。上方紅框、下方綠框是淨買（淨賣）金額最大的前 ${BOXES} 個月，寫的是買（賣）最多那個人的職位、當月均價與淨額（「等 N 人」表示金額是 N 位內部人的合計）。下方柱子是每月買進（紅）與賣出（綠）的金額。張數只算「自有股數(集中)」與「私募股數」；金額 = 張數 × 當月均價（每日收盤價的平均），是估算值（私募的實際價格通常比市價低）。灰色區塊是觀測站還沒有申報資料的月份（內部人每月 15 日前申報上個月）。滑鼠停在某個月份上 1 秒，會顯示當月的詳細資料。圖下方的縮圖是近 5 年的股價走勢，拖動藍色方框可以左右移動，看不同的 3 年；框框、刻度和柱子高度會依畫面上的 3 年重新計算，「近 6／12 個月」則固定以最近申報月份計算。`;
+    const plain = `白線是月底收盤價；紅點是內部人當月淨買、綠點是淨賣，圓越大金額越大。上方紅框、下方綠框是淨買（淨賣）金額最大的前 ${BOXES} 個月，寫的是買（賣）最多那個人的職位、當月均價與淨額（「等 N 人」表示金額是 N 位內部人的合計）。下方柱子是每月買進（紅）與賣出（綠）的金額，按左邊的三角形可以收合，把空間讓給股價。最下面一列是各月的多空信號，規則和顏色與總表相同，只寫第一個字：群＝群聚賣出、質＝質押比例過高、質↑＝質押比例快速上升、大＝大額淨賣出、逆＝逆勢買＋營收加速、營＝營收新高＋買進、加＝加碼達一成；「？」是缺資料、無法判斷。信號畫在交易發生的月份，但申報表要到下個月才公告。張數只算「自有股數(集中)」與「私募股數」；金額 = 張數 × 當月均價（每日收盤價的平均），是估算值（私募的實際價格通常比市價低）。灰色區塊是觀測站還沒有申報資料的月份（內部人每月 15 日前申報上個月）。滑鼠停在某個月份上 1 秒，會顯示當月的詳細資料。圖下方的縮圖是近 5 年的股價走勢，拖動藍色方框可以左右移動，看不同的 3 年；框框、刻度和柱子高度會依畫面上的 3 年重新計算，「近 6／12 個月」則固定以最近申報月份計算。`;
     const open = el.dataset.plainOpen === "1";
     const hasNav = st.end - st.start > span;              // 資料比 3 年長才需要下方縮圖
     el.innerHTML = `${head}
@@ -635,7 +729,7 @@
         const box = svgEl.getBoundingClientRect(), r = rect.getBoundingClientRect();
         const left = r.left - box.left + r.width + 8;
         tip.style.left = (left + tip.offsetWidth > box.width ? Math.max(0, r.left - box.left - tip.offsetWidth - 8) : left) + "px";
-        tip.style.top = Math.max(0, box.height * 0.32) + "px";
+        tip.style.top = Math.max(0, Math.min(box.height * 0.32, box.height - tip.offsetHeight)) + "px";
       };
       const hideTip = () => { clearTimeout(timer); tip.hidden = true; hl.setAttribute("visibility", "hidden"); };
       for (const rect of mainEl.querySelectorAll(".ic-hit")) {
@@ -644,6 +738,9 @@
         rect.addEventListener("click", () => { clearTimeout(timer); showTip(rect); });   // 手機：點一下就顯示
       }
       svgEl.addEventListener("mouseleave", hideTip);
+      const tg = mainEl.querySelector(".ic-toggle");
+      const flip = () => { try { localStorage.setItem(BARS_KEY, barsOpen() ? "0" : "1"); } catch (e) {} paintMain(); };
+      if (tg) { tg.addEventListener("click", flip); tg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }); }
     };
     paintMain();
 
@@ -711,15 +808,21 @@
     if (m.pending) return `<b>${ym}</b><div>${priceLine}</div><div class="muted">尚未申報（觀測站還沒有這個月的申報資料）</div>`;
     if (!m.stat) return `<b>${ym}</b><div>${priceLine}</div>${st.ann ? "" : '<div class="muted">資料確認中…</div>'}`;
     const s = m.stat;
-    if (!s.buy && !s.sell) return `<b>${ym}</b><div>${priceLine}</div><div class="muted">本月內部人沒有集中市場或私募的買賣</div>`;
+    // 申報表是下個月才公告，當月還看不到，所以把公告日寫出來
+    const ann = String(m.rec.announce_time || "").match(/^(\d+)\/(\d+)\/(\d+)/);
+    const title = `<b>${ym}</b>${ann ? `<span class="muted">　申報表 ${+ann[1] + 1911}/${ann[2]}/${ann[3]} 公告</span>` : ""}`;
+    const sigs = m.sigs.list.map((g) => `<div class="ic-tipsig"><span class="sig ${g.side}-${g.strength}">${esc(g.name)}</span> ${esc(g.why)}</div>`).join("")
+      + m.sigs.lack.map((t) => `<div class="ic-tipsig muted">？ ${t}</div>`).join("")
+      + (m.sigs.fail ? '<div class="ic-tipsig muted">多空信號資料讀取失敗</div>' : "");
+    if (!s.buy && !s.sell) return `${title}<div>${priceLine}</div><div class="muted">本月內部人沒有集中市場或私募的買賣</div>${sigs}`;
     const amt = (v) => (s.avg ? `≈ ${fmtWan(v)}` : "");
     const word = s.net > 0 ? "淨買" : s.net < 0 ? "淨賣" : "買賣相抵";
-    return `<b>${ym}</b><div>${priceLine}</div>
+    return `${title}<div>${priceLine}</div>
       <div>內部人買進 ${fmtZhang(s.buy)} 張 ${amt(s.buyAmt)}</div>
       <div>內部人賣出 ${fmtZhang(s.sell)} 張 ${amt(s.sellAmt)}</div>
       <div class="${s.net > 0 ? "up" : s.net < 0 ? "down" : ""}">${word} ${fmtZhang(Math.abs(s.net))} 張 ${amt(Math.abs(s.netAmt))}</div>
-      ${s.top ? `<div>${s.net > 0 ? "買" : "賣"}最多：${esc(personText(s.top.label))} ${word} ${fmtZhang(Math.abs(s.top.net))} 張</div>` : ""}`;
+      ${s.top ? `<div>${s.net > 0 ? "買" : "賣"}最多：${esc(personText(s.top.label))} ${word} ${fmtZhang(Math.abs(s.top.net))} 張</div>` : ""}${sigs}`;
   }
 
-  window.InsiderChart = { show, hide, idxOf, nowIdx };
+  window.InsiderChart = { show, hide, idxOf, nowIdx, loadSignals };
 })();

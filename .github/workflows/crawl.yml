@@ -69,8 +69,12 @@ jobs:
             echo "沒有新資料"
           else
             git commit -m "更新資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
-            git pull --rebase
-            git push
+            # 剛好有別的工作同時存檔時會被拒絕，重試幾次，才不會讓剛抓到的資料晚一輪才上線
+            for i in 1 2 3 4; do
+              git pull --rebase && git push && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi
 
       # 「股價 vs 內部人買賣圖」背景預先計算：替總表裡的公司預先抓好 3 年資料（data/history）
@@ -83,7 +87,7 @@ jobs:
 
       # 信號要用的當月均價、已發行股數、月營收（讀公開倉庫 tw-stock-data）與股價跌幅；均價取自上一步的 data/history，所以要排在後面
       # 失敗時舊資料保留；先把其他結果存好，最後一步才讓這次執行顯示失敗（GitHub 寄信通知）
-      - name: 更新均價、股數、營收、跌幅與只有信號的公司
+      - name: 更新均價、股數、營收、跌幅與多空信號
         id: market
         continue-on-error: true
         env:
@@ -94,21 +98,26 @@ jobs:
           python crawler/market.py || ok=1
           python crawler/bull.py || ok=1
           python crawler/signal_only.py || ok=1
+          python crawler/chart_signals.py || ok=1
           exit $ok
 
       - name: 存回圖表資料
         run: |
-          git add data/history data/market.json data/bull.json data/signal_only
+          git add data/history data/market.json data/bull.json data/signal_only data/chart_signals
           if git diff --cached --quiet; then
             echo "圖表資料沒有變動"
           else
             git commit -m "更新圖表資料 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
-            git pull --rebase
-            git push
+            # 剛好有別的工作同時存檔時會被拒絕，重試幾次，才不會讓剛抓到的資料晚一輪才上線
+            for i in 1 2 3 4; do
+              git pull --rebase && git push && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi
 
       - name: 信號資料更新失敗時通知
         if: steps.market.outcome == 'failure'
         run: |
-          echo "market.py、bull.py 或 signal_only.py 失敗，原因見上面「更新均價、股數、營收、跌幅與只有信號的公司」；失敗的部分網站沿用舊資料"
+          echo "market.py、bull.py、signal_only.py 或 chart_signals.py 失敗，原因見上面「更新均價、股數、營收、跌幅與多空信號」；失敗的部分網站沿用舊資料"
           exit 1

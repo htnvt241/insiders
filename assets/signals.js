@@ -166,6 +166,19 @@
     for (const [k, v] of Object.entries(prices || {})) if (v && v.a) extraAvg[`${code}-${+k.slice(0, 4) - 1911}${k.slice(4)}`] = v.a;
     cache = new WeakMap();
   }
+  // 某家公司過去各月的已發行股數，以及名單外公司的營收與跌幅（data/chart_signals、data/stock 的代號.json）
+  const extraShares = {}, extraBull = {};                  // { "3008": [["11012", 股數], ...] }、{ "3008": { "11511": [...] } }
+  function addStock(code, j) {
+    if (j.shares && j.shares.length) extraShares[code] = j.shares;
+    if (j.bull) extraBull[code] = j.bull;
+    cache = new WeakMap();
+  }
+  // 那個月有效的股數：只記有變動的月份，所以取不晚於 mk 的最後一筆
+  function sharesAt(code, mk) {
+    let n = null;
+    for (const [k, v] of extraShares[code] || []) { if (k > mk) break; n = v; }
+    return n;
+  }
   // 多方信號要的月營收年增率、營收新高、股價跌幅（data/bull.json，由 crawler/bull.py 產生，只有全公司淨買 ≥ 1 張的公司）
   let bull = {};
   function setBull(b) { bull = b || {}; cache = new WeakMap(); }
@@ -174,7 +187,7 @@
     const bought = Object.values(families(r)).reduce((a, b) => a + b, 0);
     if (bought < NET_BUY_SHARES) return null;
     const mk = `${r.data_year}${String(r.data_month).padStart(2, "0")}`;
-    const [short, long, high, drop] = ((bull.months || {})[mk] || {})[r.co_id] || [null, null, null, null];
+    const [short, long, high, drop] = ((bull.months || {})[mk] || {})[r.co_id] || (extraBull[r.co_id] || {})[mk] || [null, null, null, null];
     return { bought, short, long, high, drop };
   }
   const known = (v) => v !== null && v !== undefined;
@@ -197,7 +210,7 @@
     const row = ((market.months || {})[mk] || {})[r.co_id] || [];
     return {
       avg: row[0] || extraAvg[`${r.co_id}-${mk}`] || null,
-      shares: row[1] || (market.shares || {})[r.co_id] || null,
+      shares: row[1] || sharesAt(r.co_id, mk) || (market.shares || {})[r.co_id] || null,
     };
   }
 
@@ -322,5 +335,5 @@
   const evaluate = (r) => result(r).list;
   const score = (r) => result(r).score;
 
-  window.Signals = { evaluate, score, setMarket, setBull, addPrices, undecided, bullUndecided, companyNet, uniqueTidy, families, familyKeys, findCouples, pledgeFamilies, RULES };
+  window.Signals = { evaluate, score, setMarket, setBull, addPrices, addStock, undecided, bullUndecided, companyNet, uniqueTidy, families, familyKeys, findCouples, pledgeFamilies, RULES };
 })();

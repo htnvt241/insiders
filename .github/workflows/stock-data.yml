@@ -1,0 +1,65 @@
+# 「股價 vs 內部人買賣圖」各月多空信號要用的資料：過去各月已發行股數、名單外公司的營收與股價跌幅
+# （crawler/stock_data.py → data/shares.json、data/stock）
+#
+# 刻意和爬蟲分開：排在半夜、用自己的排隊群組，慢或失敗都不會延誤總表的內部人異動，也不會卡住下一次爬蟲。
+# 平常不用按；想立刻更新時到 GitHub 網頁 Actions →「stock-data」→「Run workflow」。
+
+name: stock-data
+
+on:
+  workflow_dispatch:
+  push:                           # 暫時：在分支上產生第一批資料，合併前移除
+    branches: [claude/project-thread-q7bqfn]
+    paths: [crawler/stock_data.py]
+  schedule:
+    - cron: "23 18 1-19 * *"        # 台灣時間每月 2～20 日 02:23（上月月底股數、陸續公布的月營收）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-data
+  cancel-in-progress: false
+
+jobs:
+  stock-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 更新股數、營收與跌幅
+        id: update
+        continue-on-error: true
+        env:
+          PYTHONUTF8: "1"
+        run: python crawler/stock_data.py
+
+      # 部分失敗時，已完成的照樣存；最後一步才讓這次執行顯示失敗（GitHub 寄信通知）
+      - name: 存回結果
+        run: |
+          git config user.name "insiders-bot"
+          git config user.email "insiders-bot@users.noreply.github.com"
+          for f in data/shares.json data/stock; do if [ -e "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then
+            echo "沒有新資料"
+            exit 0
+          fi
+          git commit -m "更新股數、營收與跌幅 $(TZ=Asia/Taipei date '+%Y/%m/%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+
+      - name: 更新失敗時通知
+        if: steps.update.outcome == 'failure'
+        run: |
+          echo "stock_data.py 有項目失敗，原因見上面「更新股數、營收與跌幅」；失敗的部分網站沿用舊資料"
+          exit 1

@@ -78,17 +78,20 @@ def save(path: Path, obj):
 
 
 # ── 爬蟲已存好的完整申報表 → 每家公司、每個資料月份的最新一份 ─────────────
+def read_filings(path: Path) -> list[dict]:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def load_local_filings(from_key: str) -> dict:
     """回傳 {co_id: {"co_name", "market", "months": {資料年月 11511: {"a": 公告時間, "t": 圖表資料}}}}"""
     best: dict[tuple, dict] = {}
     for folder in FILING_DIRS:
         for path in sorted(folder.glob("*.json*")):
             try:
-                if path.suffix == ".gz":
-                    with gzip.open(path, "rt", encoding="utf-8") as f:
-                        filings = json.load(f)
-                else:
-                    filings = json.loads(path.read_text(encoding="utf-8"))
+                filings = read_filings(path)
             except Exception as ex:
                 print(f"讀取 {path.name} 失敗（{ex}），略過")
                 continue
