@@ -68,12 +68,20 @@ def main():
             market["months"][mk][co] = [row[0] or avg, row[1] or shares_at(shares["rows"].get(co, []), mk)]
     market["shares"] = {}
 
+    # 多方信號的營收與跌幅：data/bull.json 沒有的月份（例如剛加入成交量名單的公司的舊月份），
+    # 用 stock_data.py 替名單外公司算好的同一套數字（data/stock/代號.json）
+    bull = load(DATA / "bull.json", {})
+    bull_months = bull.setdefault("months", {})
+    for co in by_co:
+        for mk, row in load(DATA / "stock" / f"{co}.json", {}).get("bull", {}).items():
+            bull_months.setdefault(mk, {}).setdefault(co, row)
+
     items = sorted(latest.items())
     out = {co: {"full": False, "shares": shares["rows"].get(co, []), "months": {}, "lack": {}} for co in sorted(by_co)}
     for n in range(0, len(items), 5000):                 # 分批，避免一次佔用太多記憶體
         part = items[n:n + 5000]
         res = json.loads(subprocess.run(["node", str(Path(__file__).with_name("run_signals.js"))],
-                                        input=json.dumps({"market": market, "bull": load(DATA / "bull.json", {}),
+                                        input=json.dumps({"market": market, "bull": bull,
                                                           "records": [to_record(f) for _, f in part]}),
                                         capture_output=True, text=True, encoding="utf-8", check=True).stdout)
         for ((co, mk), _), x in zip(part, res):

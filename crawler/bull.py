@@ -176,6 +176,16 @@ def net_buy(rows: list[dict]) -> int:
     return sum(p["inc"][0] - p["dec"][0] for n, p in enumerate(persons) if n not in drop)
 
 
+_stock: dict[str, dict] = {}
+
+
+def stock_bull(co: str, mk: str):
+    if co not in _stock:
+        _stock[co] = load(DATA / "stock" / f"{co}.json", {}).get("bull", {})
+    row = _stock[co].get(mk)
+    return list(row) if row else None
+
+
 def load(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
@@ -203,7 +213,9 @@ def main() -> int:
         if net_buy(f["rows"]) < NET_BUY:
             row.pop(co, None)
             continue
-        prev = row.get(co) or [None] * 4
+        # 剛加入成交量名單的公司：先用 stock_data.py 替名單外公司算好的同一套數字（data/stock/代號.json）
+        prev = row.get(co) or stock_bull(co, roc_key(i)) or [None] * 4
+        row[co] = list(prev)
         if i in fresh or None in prev[:3]:
             new = [revenue.growth(co, i, 3), revenue.growth(co, i, 12), revenue.new_high(co, i)]
             row[co] = [n if n is not None else p for n, p in zip(new, prev)] + [prev[3]]

@@ -1,5 +1,7 @@
 # 每月自動產生 vol_condition.csv（crawler/vol_list.py）：取代在 XQ 執行、匯出、整理、上傳的手動流程
-# 成交量資料來自證交所、櫃買中心的每日收盤行情（每次約 1 小時，證交所會擋太密集的請求）
+# 條件：上個月「10 日平均成交金額」的最小值 ≥ 2,000 萬元（2026-12-24 起，原本是張數條件）
+# 成交資料來自證交所、櫃買中心的每日收盤行情（每次約 20 分鐘；櫃買網站不穩時會一直重試，曾花 1 小時）
+# 名單有變動時自動觸發 newcomers：把新加入公司的近 5 年申報表補齊（不擋每日爬蟲）
 # 每月 1～7 日早上 8 點（台灣時間）都會跑：當月已產生過名單就直接結束；1 日失敗的話隔天會自動再試
 # 資料檢查不通過時執行會失敗（GitHub 寄信通知），舊名單保留不動
 # 也可以到 Actions →「vol-list」→「Run workflow」手動執行
@@ -23,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # 觸發 newcomers 用
 
 jobs:
   vol-list:
@@ -47,6 +50,7 @@ jobs:
         run: iconv -f cp950 -t utf-8 vol_condition.csv || true
 
       - name: 存回結果
+        id: save
         if: github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "insiders-bot"
@@ -58,4 +62,13 @@ jobs:
             git commit -m "更新成交量篩選名單 $(TZ=Asia/Taipei date '+%Y/%m/%d')"
             git pull --rebase
             git push
+            echo "changed=1" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: 補抓新進公司
+        if: steps.save.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/newcomers.yml/dispatches" -f ref=main
+          echo "已觸發 newcomers（補抓新加入名單公司的近 5 年申報表）"
