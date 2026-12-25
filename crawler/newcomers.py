@@ -55,6 +55,10 @@ class TimeUp(Exception):
     pass
 
 
+class SearchDown(Exception):
+    """觀測站一直查不到（例如 2026/12/25 清晨連線逾時）：先存檔，以失敗結束讓 GitHub 寄信，每月 8 日的排程會再補"""
+
+
 def now_tw() -> datetime:
     return datetime.now(TW).replace(tzinfo=None)
 
@@ -225,13 +229,23 @@ def run(args):
             flush()
         return True
 
-    got, failed, finished, early = 0, [], False, False
+    got, failed, finished, early, down = 0, [], False, False, False
     recent_start = archive_end + timedelta(days=1)
 
     def company(co: str, first: date) -> tuple[int, int]:
         """查 first～今天的公告，還沒存過的抓明細；回傳 (公告份數, 補抓份數)"""
         nonlocal got
-        anns = search_all(co, companies[co]["market"], first, today, deadline)
+        for attempt in range(4):                              # 觀測站暫時連不上：等 10 分鐘再試，最多約 30 分鐘
+            try:
+                anns = search_all(co, companies[co]["market"], first, today, deadline)
+                break
+            except TimeUp:
+                raise
+            except Exception as e:
+                if attempt == 3 or time.time() + 600 > deadline:
+                    raise SearchDown(f"{co} 公告查詢一直失敗（{e}）")
+                print(f"   {co} 公告查詢失敗（{e}），10 分鐘後再試", flush=True)
+                time.sleep(600)
         n_got = 0
         for a in anns:
             if a in have:
@@ -276,6 +290,10 @@ def run(args):
             time.sleep(random.uniform(DELAY_MIN * 2, DELAY_MAX * 2))
         state["failed"] = left + failed
         finished = True
+    except SearchDown as e:
+        print(f"\n::error::{e}；已補的先存檔，下次執行會從這家公司接著補")
+        state["failed"] = state["failed"] + failed
+        down = True
     except TimeUp:
         print("\n總表月份補完，先存檔、更新總表，5 年舊資料下一段接著補" if early else "\n時間到，先存檔，下次接著補")
         state["failed"] = state["failed"] + failed
@@ -293,6 +311,8 @@ def run(args):
     if (finished or early) and state.pop("charts_due", False):
         CHARTS_FLAG.write_text("charts\n")
         save_json(STATE_FILE, state)
+    if down:
+        sys.exit(1)
 
 
 def merge(path: Path):
