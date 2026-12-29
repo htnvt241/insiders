@@ -54,7 +54,7 @@
     chooseStock();
   }
 
-  // 切換到「股票代號」單選（當月會自動查詢；指定年月區間要按「查詢」）
+  // 切換到「股票代號」單選（當月、近半年／近一年會自動查詢；指定年月區間要按「查詢」）
   function chooseStock() {
     const rd = $("#rdStock");
     if (!rd.checked) rd.checked = true;
@@ -62,23 +62,24 @@
   }
 
   // 選了個股或改了日期：
-  //   當月 → 有股票代號就直接查詢
+  //   當月、近半年／近一年 → 有股票代號就直接查詢
   //   指定年月區間 → 先清空表格，等使用者按「查詢」才連線
   function prepare() {
     cancel();
     setRecords([]);
     const code = selected?.code || ($("#lkCode").value.trim().match(/^[0-9A-Za-z]{4,6}/) || [""])[0];
-    const current = document.querySelector("input[name=period]:checked").value === "current";
-    if (code && current) { run(); return; }
+    const auto = window.App.period() !== "range";
+    if (code && auto) { run(); return; }
     if (code) msg("請按「查詢」開始抓取資料");
-    else msg(current ? "請輸入股票代號，從清單選取公司後會自動查詢" : "請輸入股票代號，從清單選取公司後按「查詢」");
+    else msg(auto ? "請輸入股票代號，從清單選取公司後會自動查詢" : "請輸入股票代號，從清單選取公司後按「查詢」");
   }
 
   // ── 查詢區間 ─────────────────────────────────────────────────────────
   function getRange() {
     const now = twNow();
-    if (document.querySelector("input[name=period]:checked").value === "current") {
-      return { s: roc(new Date(now.getFullYear(), now.getMonth(), 1)), e: roc(now) };
+    if (window.App.period() !== "range") {                // 當月，或含本月的近 6／12 個月
+      const n = window.App.period() === "recent" ? window.App.recentCount() : 1;
+      return { s: roc(new Date(now.getFullYear(), now.getMonth() - n + 1, 1)), e: roc(now) };
     }
     const f = $("#monthFrom").value, t = $("#monthTo").value;     // "2026-03"
     if (!f || !t) throw new Error("請選擇起訖年月");
@@ -146,9 +147,9 @@
     if (co && /金融/.test(co[3])) { msg(`${code} ${co[1]} 屬於金融保險業，不在分析範圍內`, "err"); return; }
     let range;
     try { range = getRange(); } catch (e) { msg(e.message, "err"); return; }
-    // 圖的「迄」：當月 → 本月；指定區間 → 迄年月往後一年（超過本月時，圖表會自動改成本月）
+    // 圖的「迄」：當月、近半年／近一年 → 本月；指定區間 → 迄年月往後一年（超過本月時，圖表會自動改成本月）
     {
-      const now = twNow(), cur = document.querySelector("input[name=period]:checked").value === "current";
+      const now = twNow(), cur = window.App.period() !== "range";
       const [ty, tm] = cur ? [now.getFullYear(), now.getMonth() + 1] : $("#monthTo").value.split("-").map(Number);
       chartReq = { id, code, name: co ? co[1] : "", market: co ? co[2] : "", endY: cur ? ty : ty + 1, endM: tm };
     }

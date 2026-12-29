@@ -64,9 +64,17 @@
   }
 
   // ── 篩選與排序 ───────────────────────────────────────────────────────
+  const period = () => document.querySelector("input[name=period]:checked").value;   // current/recent/range
+  // 近半年＝含本月共 6 個月、近一年＝含本月共 12 個月；回傳第一個月的代碼
+  const recentCount = () => +$("#recentMonths").value || 6;
+  function recentStartKey() {
+    const cur = currentMonthKey();
+    const n = +cur.slice(0, 3) * 12 + +cur.slice(3) - recentCount();   // 從 0 起算的月份序號
+    return `${Math.floor(n / 12)}${String((n % 12) + 1).padStart(2, "0")}`;
+  }
   function selectedMonths() {
-    const period = document.querySelector("input[name=period]:checked").value;
-    if (period === "current") return [currentMonthKey()];
+    if (period() === "current") return [currentMonthKey()];
+    if (period() === "recent") return (state.status.months || []).filter((m) => m >= recentStartKey() && m <= currentMonthKey());
     if (!$("#monthFrom").value || !$("#monthTo").value) return [];
     let a = ymToKey($("#monthFrom").value), b = ymToKey($("#monthTo").value);
     if (a > b) [a, b] = [b, a];
@@ -81,6 +89,11 @@
     window.Lookup.cancel();
     setMsg("");
     const months = selectedMonths();
+    // 總表還沒有那麼久以前的資料時講清楚，避免以為已經是完整的半年或一年
+    const first = [...(state.status.months || [])].sort()[0];
+    if (period() === "recent" && first && first > recentStartKey()) {
+      setMsg(`總表的資料從 ${monthLabel(first)}公告開始，目前還不滿${recentCount() === 12 ? "一年" : "半年"}`);
+    }
     const [lists, extras] = await Promise.all([
       Promise.all(months.map(loadMonth)), Promise.all(months.map(loadSignalOnly)), loadMarket()]);
     if (id !== refreshId || scope() === "stock") return;          // 使用者已經換了條件
@@ -210,9 +223,10 @@
       exportRows(list, `個股查詢_${list[0].co_id}${list[0].co_name}_${ExcelExport.stamp()}.xlsx`, "個股查詢");
       return;
     }
-    const period = document.querySelector("input[name=period]:checked").value === "current"
-      ? currentMonthKey() : `${ymToKey($("#monthFrom").value)}-${ymToKey($("#monthTo").value)}`;
-    exportRows(list, `內部人持股異動_${period}_${ExcelExport.stamp()}.xlsx`, "符合條件總表");
+    const range = period() === "current" ? currentMonthKey()
+      : period() === "recent" ? `${recentStartKey()}-${currentMonthKey()}`
+      : `${ymToKey($("#monthFrom").value)}-${ymToKey($("#monthTo").value)}`;
+    exportRows(list, `內部人持股異動_${range}_${ExcelExport.stamp()}.xlsx`, "符合條件總表");
   }
 
   // ── 備註：滑鼠移過顯示、點擊編輯 ─────────────────────────────────────
@@ -388,8 +402,15 @@
     }));
     document.querySelectorAll("input[name=period]").forEach((el) => el.addEventListener("change", () => {
       $("#rangeBox").hidden = el.value !== "range" || !el.checked;
+      // 點圓鈕＝近半年；改選其他日期時，選單回到提示文字，之後選哪一項都會觸發查詢
+      $("#recentMonths").value = el.value === "recent" ? String(recentCount()) : "";
       refresh();
     }));
+    $("#recentMonths").addEventListener("change", () => {
+      $("#rdRecent").checked = true;
+      $("#rangeBox").hidden = true;
+      refresh();
+    });
     document.querySelectorAll("input[name=market]").forEach((el) => el.addEventListener("change", refresh));
     $("#monthFrom").addEventListener("change", refresh);
     $("#monthTo").addEventListener("change", refresh);
@@ -467,7 +488,7 @@
     });
   }
 
-  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope, loadMarket, showStockNote, hideStockNote };
+  window.App = { rowHtml, exportRows, esc, fmt, setRecords, setMsg, refresh, scope, period, recentCount, loadMarket, showStockNote, hideStockNote };
 
   async function init() {
     bind();
