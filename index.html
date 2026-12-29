@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>內部人持股異動</title>
 <script src="assets/theme.js?v=20261218c"></script>
-<link rel="stylesheet" href="assets/style.css?v=20261224b">
+<link rel="stylesheet" href="assets/style.css?v=20261229a">
 </head>
 <body>
 <header class="top">
@@ -41,6 +41,12 @@
       <div class="group">
         <span class="label">公告日期：</span>
         <label><input type="radio" name="period" value="current" checked> 當月</label>
+        <span class="recent-pick"><input type="radio" name="period" value="recent" id="rdRecent" aria-label="近半年或近一年">
+          <select id="recentMonths" aria-label="近半年或近一年">
+            <option value="" hidden disabled selected>近半年／近一年</option>
+            <option value="6">近半年</option>
+            <option value="12">近一年</option>
+          </select></span>
         <label><input type="radio" name="period" value="range"> 指定年月區間</label>
         <span id="rangeBox" hidden>
           <input type="month" id="monthFrom"> ～ <input type="month" id="monthTo">
@@ -142,9 +148,9 @@
 <script src="assets/store.js?v=20261218c"></script>
 <script src="assets/excel.js?v=20261218c"></script>
 <script src="assets/signals.js?v=20261224a"></script>
-<script src="assets/app.js?v=20261223b"></script>
+<script src="assets/app.js?v=20261229a"></script>
 <script src="assets/parser.js?v=20261219b"></script>
 <script src="assets/chart.js?v=20261224a"></script>
-<script src="assets/lookup.js?v=20261224b"></script>
+<script src="assets/lookup.js?v=20261229a"></script>
 </body>
 </html>
