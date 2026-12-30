@@ -172,6 +172,15 @@
     return String(s ?? "").split("、").map((p) => `<span class="nw">${esc(p)}</span>`).join("、<wbr>");
   }
 
+  // 財報圖表（6 張圖）：連到價值線報告站，圖示和「財報公告追蹤」網站相同。
+  // 網址的 view、t 兩個參數由 value-line-report 的 docs/財報圖表-規格.md 規定；沒有資料的股票由那邊顯示說明
+  const FIN_URL = "https://htnvt241.github.io/value-line-report/?view=fin&t=";
+  function finLink(r) {
+    return `<a class="fin" href="${esc(FIN_URL + encodeURIComponent(r.co_id))}" target="_blank" rel="noopener"
+          title="看財報圖表（6 張圖，開新分頁）" aria-label="${esc(r.co_name || r.co_id)}的財報圖表"><svg width="32" height="16" viewBox="0 0 32 16"
+          fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="7.5" height="6" rx=".8"/><rect x="12.25" y="5" width="7.5" height="10" rx=".8"/><rect x="22.5" y="1" width="7.5" height="14" rx=".8"/></svg></a>`;
+  }
+
   function rowHtml(r) {
     const [d, t] = r.announce_time.split(" ");
     const note = state.notes[r.co_id];
@@ -191,6 +200,7 @@
       <td class="c"><a class="tidy${viewed ? " viewed" : ""}" data-id="${esc(r.id)}"
           href="${esc(tidyHref(r))}" target="_blank" rel="noopener">整理資料</a></td>
       <td class="c"><a href="${esc(r.src_url)}" target="_blank" rel="noopener">觀測站</a></td>
+      <td class="fin-cell">${finLink(r)}</td>
     </tr>`;
   }
 

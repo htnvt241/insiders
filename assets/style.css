@@ -130,6 +130,8 @@ table.main td { padding: 6px 6px; border-top: 1px solid var(--line); vertical-al
 table.main tbody tr:nth-child(even) td { background: var(--stripe); }
 table.main tbody tr:hover td { background: var(--hover); }
 td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.main td.num { padding-left: 2px; padding-right: 4px; white-space: nowrap; }   /* 股數不從中間斷行 */
+@media (max-width: 1500px) { table.main td.num { font-size: 13px; } }   /* 筆電：八位數的股數也放得下 */
 td.c { text-align: center; }
 td.num.neg { color: var(--neg); }
 td.subject { font-size: 13px; }
@@ -146,6 +148,10 @@ td.signals { line-height: 1.9; }
 .sig.bear-strong { background: var(--sig-bear-strong-bg); color: var(--sig-bear-strong-text); }
 .sig.bear-weak { background: var(--sig-bear-weak-bg); color: var(--sig-bear-weak-text); }
 a { color: var(--link); }
+/* 財報圖表小圖像：整塊都可以點 */
+table.main td.fin-cell { padding: 0; text-align: center; }
+a.fin { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 32px; border-radius: 4px; color: var(--muted); vertical-align: middle; }
+a.fin:hover, a.fin:focus-visible { color: var(--link); background: var(--th-soft); }
 a.tidy.viewed { color: var(--visited); }
 a.tidy.viewed::after { content: " ✓"; }
 .empty { padding: 30px; text-align: center; color: var(--muted); }
