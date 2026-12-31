@@ -161,7 +161,10 @@ table.main tbody tr.dim td.summary { color: var(--dim-summary); }
 
 /* 個股查詢：股票代號提示清單 */
 .ac-wrap { position: relative; }
-.ac-wrap input { width: 230px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.ac-wrap input { width: 230px; padding: 5px 30px 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.ac-clear { position: absolute; right: 1px; top: 1px; bottom: 1px; width: 28px; padding: 0; border: 0; background: none; color: var(--link); font-weight: 700; cursor: pointer; }
+.ac-clear:hover { color: var(--neg); background: none; }
+.ac-wrap input:placeholder-shown + .ac-clear { display: none; }
 .ac-list {
   position: absolute; z-index: 40; top: 100%; left: 0; margin-top: 2px; width: 290px; max-height: 320px; overflow-y: auto;
   background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.18);
