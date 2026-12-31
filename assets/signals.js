@@ -182,28 +182,31 @@
   // 多方信號要的月營收年增率、營收新高、股價跌幅（data/bull.json，由 crawler/bull.py 產生，只有全公司淨買 ≥ 1 張的公司）
   let bull = {};
   function setBull(b) { bull = b || {}; cache = new WeakMap(); }
-  // 回傳 null（不是淨買，不用看）或 { bought: 全公司淨買, short, long, high, drop }；還沒公布或缺資料的項目是 null
+  // 回傳 null（不是淨買，不用看）或 { bought: 全公司淨買, short, long, high, drop, prev: 上個月的 short }；還沒公布或缺資料的項目是 null 或 undefined
   function bullOf(r) {
     const bought = Object.values(families(r)).reduce((a, b) => a + b, 0);
     if (bought < NET_BUY_SHARES) return null;
     const mk = `${r.data_year}${String(r.data_month).padStart(2, "0")}`;
-    const [short, long, high, drop] = ((bull.months || {})[mk] || {})[r.co_id] || (extraBull[r.co_id] || {})[mk] || [null, null, null, null];
-    return { bought, short, long, high, drop };
+    const [short, long, high, drop, prev] = ((bull.months || {})[mk] || {})[r.co_id] || (extraBull[r.co_id] || {})[mk] || [];
+    return { bought, short, long, high, drop, prev };
   }
   const known = (v) => v !== null && v !== undefined;
-  // 營收加速：近 3 個月營收年增率 > 近 12 個月營收年增率
+  // 營收回溫：近 3 個月營收年增率 > 近 12 個月營收年增率
   const speedUp = (b) => known(b.short) && known(b.long) && b.short > b.long;
   // 淨買，但營收還沒公布或缺股價，手上的資料又不足以判定兩個多方信號
   function bullUndecided(r) {
     const b = bullOf(r);
     if (!b) return false;
-    if (known(b.short) && known(b.long) && !speedUp(b)) return false;                       // 營收沒加速，兩個都不會成立
+    if (known(b.short) && known(b.long) && !speedUp(b)) return false;                       // 營收沒回溫，兩個都不會成立
     const noDrop = known(b.drop) && b.drop > DROP, noHigh = known(b.high) && !b.high;
     if (noDrop && noHigh) return false;
     return !(known(b.short) && known(b.long) && known(b.high) && known(b.drop));
   }
   const growth = (v) => `${v > 0 ? "+" : ""}${Math.round(v * 1000) / 10}%`;
   const speedText = (b) => `近 3 個月營收年增率 ${growth(b.short)}，高於近 12 個月的 ${growth(b.long)}`;
+  // 只是說明，不影響信號成不成立；四捨五入到 0.1% 後相同的不算下降
+  const fallText = (b) => (known(b.prev) && Math.round(b.short * 1000) < Math.round(b.prev * 1000)
+    ? `；短期比上個月下降（近 3 個月年增率 ${growth(b.prev)} → ${growth(b.short)}）` : "");
 
   function marketOf(r) {
     const mk = `${r.data_year}${String(r.data_month).padStart(2, "0")}`;
@@ -288,12 +291,12 @@
       },
     },
     {
-      id: "dip_buy", name: "逆勢買＋營收加速", side: "bull", strength: "strong",
+      id: "dip_buy", name: "逆勢買＋營收回溫", side: "bull", strength: "strong",
       // 全公司淨買 ≥ 1 張；當月股價曾從近 60 個交易日高點跌 18% 以上；近 3 個月營收年增率 > 近 12 個月
       check(r) {
         const b = bullOf(r);
         if (!b || !known(b.drop) || b.drop > DROP || !speedUp(b)) return null;
-        return `股價從近 60 個交易日高點最多跌 ${Math.round(-b.drop * 1000) / 10}%，全公司仍淨買 ${lots(b.bought)} 張；${speedText(b)}`;
+        return `股價從近 60 個交易日高點最多跌 ${Math.round(-b.drop * 1000) / 10}%，全公司仍淨買 ${lots(b.bought)} 張；${speedText(b)}${fallText(b)}`;
       },
     },
     {

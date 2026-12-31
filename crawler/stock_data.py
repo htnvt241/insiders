@@ -8,7 +8,7 @@
   data/stock/代號.json   沒有預先算好信號的公司（主要是成交量名單外的），由網頁當場判斷信號時讀取
     { "to": 股價跌幅已算到哪個資料月份,
       "shares": 同上的 rows 一列,
-      "bull": { "11511": [短期年增率, 長期年增率, 創12個月新高 1/0, 最大跌幅], ... } }     # 和 data/bull.json 同一套算法
+      "bull": { "11511": [短期年增率, 長期年增率, 創12個月新高 1/0, 最大跌幅, 上個月的短期年增率], ... } }     # 和 data/bull.json 同一套算法
 
 - 已發行股數：證交所、櫃買中心「外資及陸資持股統計」每日表裡的發行股數，取每月最後一個交易日
 - 月營收：公開倉庫 htnvt241/tw-stock-data（跨倉庫依賴，檢查規則見 bull.py 的 Revenue）
@@ -143,14 +143,17 @@ def update_stocks(cos: dict[str, str], shares: dict, start: int, last: int) -> l
         bull = {}
         for i in window:
             k = roc_key(i)
-            prev = f.get("bull", {}).get(k) or [None] * 4
-            row = list(prev)
+            prev = f.get("bull", {}).get(k) or [None] * 5
+            row = list(prev) + [None] * (5 - len(prev))
             if None in prev[:3] or i > last - KEEP_FRESH:               # 公司可能更正最近的營收；更舊的固定不變
                 new = [revenue.growth(co, i, 3), revenue.growth(co, i, 12), revenue.new_high(co, i)]
                 row[:3] = [n if n is not None else p for n, p in zip(new, prev)]
             if co in todo and i >= todo[co] and prices[co]:
                 row[3] = max_drop(prices[co], days, i)
-            if any(v is not None for v in row):
+            if row[4] is None or i > last - KEEP_FRESH:
+                before = revenue.growth(co, i - 1, 3)
+                row[4] = before if before is not None else row[4]
+            if any(v is not None for v in row[:4]):
                 bull[k] = row
         to = f.get("to")
         if co in todo:
