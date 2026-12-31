@@ -1,14 +1,15 @@
 """
-產生 data/bull.json：多方信號「逆勢買＋營收加速」「營收新高＋買進」需要、但申報表裡沒有的資料
+產生 data/bull.json：多方信號「逆勢買＋營收回溫」「營收新高＋買進」需要、但申報表裡沒有的資料
 
   {
     "updated": "2026/12/23 11:40",
     "revenue_month": "202611",                     # 月營收已齊全到哪個月（西元）
-    "months": { "11511": { "2330": [短期年增率, 長期年增率, 創12個月新高 1/0, 最大跌幅], ... } }
+    "months": { "11511": { "2330": [短期年增率, 長期年增率, 創12個月新高 1/0, 最大跌幅, 上個月的短期年增率], ... } }
   }
 
 只列全公司自有股數(集中) 淨買 ≥ 1 張的公司（兩個信號都要求淨買）。還沒公布或算不出來的項目是 null，不會當成「不符合」。
 - 短期年增率：近 3 個月營收合計 ÷ 去年同期合計 − 1；長期年增率：近 12 個月（0.25 = 25%）
+- 上個月的短期年增率：只用來在說明文字加註「短期比上個月下降」，不影響信號
 - 最大跌幅：當月每天的收盤價，和「月初往前 60 個交易日起、到當天為止」的最高收盤價相比，取跌最多的一天（−0.2 = 跌 20%）
 
 ⚠️ 跨倉庫依賴：月營收來自公開倉庫 htnvt241/tw-stock-data 的 data/revenue/（格式見那邊的 README）。
@@ -214,11 +215,14 @@ def main() -> int:
             row.pop(co, None)
             continue
         # 剛加入成交量名單的公司：先用 stock_data.py 替名單外公司算好的同一套數字（data/stock/代號.json）
-        prev = row.get(co) or stock_bull(co, roc_key(i)) or [None] * 4
-        row[co] = list(prev)
+        prev = row.get(co) or stock_bull(co, roc_key(i)) or [None] * 5
+        row[co] = list(prev) + [None] * (5 - len(prev))
         if i in fresh or None in prev[:3]:
             new = [revenue.growth(co, i, 3), revenue.growth(co, i, 12), revenue.new_high(co, i)]
-            row[co] = [n if n is not None else p for n, p in zip(new, prev)] + [prev[3]]
+            row[co] = [n if n is not None else p for n, p in zip(new, prev)] + [prev[3], row[co][4]]
+        if i in fresh or row[co][4] is None:
+            before = revenue.growth(co, i - 1, 3)
+            row[co][4] = before if before is not None else row[co][4]
         if row[co][3] is None and i >= fresh[0]:
             todo.setdefault(co, []).append(i)
 
