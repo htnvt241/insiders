@@ -248,7 +248,7 @@
       },
     },
     {
-      id: "pledge_high", name: "質押比例過高", side: "bear", strength: "strong",
+      id: "pledge_high", name: "質押比例過高", side: "bear", strength: "weak",
       // 任一家族：累計質押 ÷ 目前持有 > 70%，而且本月有新設定質權（只是存量高、本月沒新押的不算）
       check(r) {
         const hits = pledgeFamilies(r)
