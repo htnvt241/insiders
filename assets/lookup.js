@@ -279,6 +279,13 @@
     }
     if (e.key === "Escape") $("#lkList").hidden = true;
   });
+  // 輸入框右側的 X：只清掉輸入內容，畫面上的查詢結果不動
+  $("#lkClear").addEventListener("mousedown", (e) => e.preventDefault());   // 游標留在輸入框
+  $("#lkClear").addEventListener("click", () => {
+    $("#lkCode").value = "";
+    showList();                                            // 內容是空的：取消已選的公司並收起清單
+    $("#lkCode").focus();
+  });
   $("#lkList").addEventListener("mousedown", (e) => {
     const it = e.target.closest(".ac-item");
     if (it) { e.preventDefault(); pick(it); }
