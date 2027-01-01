@@ -302,6 +302,17 @@ def update_status(last_times: dict | None):
     save_json(STATUS_FILE, status)
 
 
+def auto_start(last: dict, today: date) -> date:
+    """自動模式從哪一天開始抓：兩個市場中較早的進度日（同一天會靠時間過濾），沒有進度就從本月 1 日。
+    排程只在每月 1~18 日跑，所以 1 日要接回上個月，19 日以後的申報才不會漏；最早只回到上個月 1 日。"""
+    month_first = today.replace(day=1)
+    starts = [roc_to_date(v) for v in last.values() if v]
+    if len(starts) < 2:
+        return month_first
+    prev_first = (month_first - timedelta(days=1)).replace(day=1)
+    return max(min(starts), prev_first)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", help="回補起日（民國年，例 115/09/01）")
@@ -334,10 +345,7 @@ def main():
 
     status = load_json(STATUS_FILE, {})
     last = {"sii": status.get("sii_last_time", ""), "otc": status.get("otc_last_time", "")}
-    month_first = today.replace(day=1)
-    starts = [roc_to_date(v) for v in last.values() if v]
-    # 從兩個市場中較早的進度日開始（同一天會靠時間過濾），但不早於本月 1 日
-    start = max(min(starts), month_first) if len(starts) == 2 else month_first
+    start = auto_start(last, today)
     print(f"【自動模式】{date_to_roc(start)} ~ {date_to_roc(today)}")
     new_last = crawl(start, today, last)
     update_status(new_last)
